@@ -10,16 +10,16 @@
 .oc-head {
   width: 100%; display: grid; grid-template-columns: 1.2fr 1.4fr auto auto 30px;
   align-items: center; gap: 24px; padding: 24px 28px;
-  background: none; border: none; cursor: pointer; text-align: left; color: var(--brown);
+  background: none; border: none; cursor: pointer; text-align: start; color: var(--brown);
 }
 .oc-label { display: block; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
-.oc-id strong { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 500; }
+.oc-id strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; }
 .oc-meta { display: flex; flex-direction: column; font-size: 0.85rem; opacity: 0.65; }
 .oc-status {
   padding: 6px 16px; border-radius: 50px; font-size: 0.75rem; letter-spacing: 1px;
   background: rgba(184, 148, 90, 0.14); color: #8a6a3a;
 }
-.oc-total { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.oc-total { font-family: var(--font-display); font-size: 1.3rem; }
 .oc-arrow { font-size: 1.3rem; color: var(--gold); transition: transform 0.4s ease; line-height: 0.5; }
 .order-card.open .oc-arrow { transform: rotate(180deg); }
 
@@ -38,12 +38,12 @@
   flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(160deg, #4a2f2a, #2b1b18); color: #e6c99a;
-  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+  font-family: var(--font-display); font-size: 1.3rem;
 }
 .oc-item-info { flex: 1; }
-.oc-item-info h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; }
+.oc-item-info h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; }
 .oc-item-info p { font-size: 0.8rem; opacity: 0.6; }
-.oc-item-info .oc-msg { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); opacity: 1; margin-top: 4px; }
+.oc-item-info .oc-msg { font-family: var(--font-display); font-style: italic; color: var(--gold); opacity: 1; margin-top: 4px; }
 
 .oc-footer {
   display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
@@ -64,3 +64,5 @@
   .oc-status { grid-row: 2; justify-self: start; }
   .oc-inner { padding: 0 20px; }
 }
+
+[data-theme="dark"] .oc-status { color: #e0c08e; }

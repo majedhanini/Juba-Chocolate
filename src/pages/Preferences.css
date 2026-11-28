@@ -20,7 +20,7 @@
 /* السؤال */
 .question { flex: 1; text-align: center; animation: slideIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .q-number {
-  font-family: 'Playfair Display', serif; font-style: italic;
+  font-family: var(--font-display); font-style: italic;
   font-size: 1.1rem; color: var(--gold);
 }
 .question h1 {
@@ -54,7 +54,7 @@
 .milk .swatch  { background: radial-gradient(circle at 35% 30%, #c08a62, #7a4e35); }
 .white .swatch { background: radial-gradient(circle at 35% 30%, #fffaf0, #ecdcc2); }
 
-.type-card h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 6px; }
+.type-card h4 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; margin-bottom: 6px; }
 .type-card p { font-size: 0.82rem; font-weight: 300; opacity: 0.65; }
 
 /* الاختيارات */
@@ -97,7 +97,7 @@
 
 @media (max-width: 700px) {
   .type-grid { grid-template-columns: 1fr; gap: 16px; }
-  .type-card { display: flex; align-items: center; gap: 18px; padding: 20px; text-align: left; }
+  .type-card { display: flex; align-items: center; gap: 18px; padding: 20px; text-align: start; }
   .swatch { width: 50px; height: 50px; margin: 0; flex-shrink: 0; }
   .progress { margin-bottom: 40px; }
 }
@@ -108,3 +108,7 @@
   .q-hint { margin-bottom: 32px; }
   .q-nav { margin-top: 48px; }
 }
+
+[dir="rtl"] .next-btn:hover:not(:disabled) span { transform: translateX(-5px); }
+[dir="rtl"] .question { animation-name: slideInRtl; }
+@keyframes slideInRtl { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: none; } }

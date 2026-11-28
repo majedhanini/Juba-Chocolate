@@ -9,6 +9,7 @@
 .choco-card.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 148, 90, 0.2), 0 20px 45px rgba(62, 39, 35, 0.1); }
 
 .choco-img {
+  --img-bg: linear-gradient(160deg, #efe3d3, #dcc5ad);
   position: relative; height: 190px;
   background: linear-gradient(160deg, #efe3d3, #dcc5ad) center / cover no-repeat;
 }
@@ -16,8 +17,8 @@
   position: absolute; top: 14px; padding: 6px 14px; border-radius: 50px;
   font-size: 0.72rem; letter-spacing: 1px; backdrop-filter: blur(6px);
 }
-.match { left: 14px; background: rgba(253, 249, 244, 0.9); color: var(--brown); }
-.qty-badge { right: 14px; background: var(--gold); color: var(--white); animation: popIn 0.35s ease; }
+.match { inset-inline-start: 14px; background: rgba(253, 249, 244, 0.9); color: #3e2723; }
+.qty-badge { inset-inline-end: 14px; background: var(--gold); color: var(--white); animation: popIn 0.35s ease; }
 
 .choco-info { padding: 20px 22px 22px; }
 .choco-type { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
@@ -26,7 +27,7 @@
 .tags span { font-size: 0.72rem; padding: 4px 12px; border-radius: 50px; background: rgba(184, 148, 90, 0.12); }
 
 .choco-bottom { display: flex; justify-content: space-between; align-items: center; }
-.price { font-family: 'Playfair Display', serif; font-size: 1.15rem; }
+.price { font-family: var(--font-display); font-size: 1.15rem; }
 
 .stepper {
   display: flex; align-items: center; gap: 4px;
@@ -39,3 +40,5 @@
 }
 .stepper button:hover:not(:disabled) { background: var(--brown); color: var(--white); }
 .stepper button:disabled { opacity: 0.25; cursor: not-allowed; }
+
+[data-theme="dark"] .choco-img { --img-bg: linear-gradient(160deg, #3a2820, #24170f); }

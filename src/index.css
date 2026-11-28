@@ -1,20 +1,45 @@
 :root {
-  --cream: #f6eee4;
-  --brown: #3e2723;
+  --cream: #f6eee4;   /* خلفية الصفحة */
+  --brown: #3e2723;   /* لون الكلام والأزرار */
   --pink: #c9a09a;
   --pink-dark: #a87c76;
   --gold: #b8945a;
-  --white: #fdf9f4;
+  --white: #fdf9f4;   /* خلفية الكروت */
+
+  --font-display: 'Playfair Display', 'Amiri', serif;
+  --font-body: 'Poppins', 'Tajawal', sans-serif;
+  color-scheme: light;
 }
+
+/* ===== الوضع الداكن: بني شوكولاتة + ذهبي ===== */
+[data-theme="dark"] {
+  --cream: #160e0b;
+  --white: #221713;
+  --brown: #f1e5d4;
+  --pink: #c99a92;
+  --pink-dark: #d4a59d;
+  --gold: #c9a46a;
+  color-scheme: dark;
+}
+
+/* ===== العربي ===== */
+[dir="rtl"] {
+  --font-display: 'Amiri', 'Playfair Display', serif;
+  --font-body: 'Tajawal', 'Poppins', sans-serif;
+}
+/* الحروف العربية لازم تضل موصولة، والمائل مش حلو بالعربي */
+[dir="rtl"] body * { letter-spacing: 0 !important; }
+[dir="rtl"] em, [dir="rtl"] i { font-style: normal; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   background: var(--cream);
   color: var(--brown);
+  transition: background-color 0.5s ease, color 0.5s ease;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -27,7 +52,7 @@ body {
 main { flex: 1; }
 
 h1, h2, h3, h4, .logo {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
 }
 
 button, input, textarea, select {

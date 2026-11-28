@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
 import ChocolateCard from "../components/ChocolateCard";
 import { KEYS, getStep, setStep } from "../utils/storage";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./Recommendations.css";
 
 const boxSizes = [
@@ -22,6 +24,7 @@ function score(item, prefs, occasion) {
 
 export default function Recommendations() {
   const navigate = useNavigate();
+  const { t, tv } = useSettings();
   const prefs = getStep(KEYS.preferences, {});
   const occasion = getStep(KEYS.occasion, "");
 
@@ -65,11 +68,12 @@ export default function Recommendations() {
   return (
     <section className="recs">
       <header className="recs-head">
-        <span className="recs-step">Step 03</span>
+        <span className="recs-step">{t("recs.step")}</span>
         <h1>
-          Build Their <em>Perfect Box</em>
+          {t("recs.title1")}
+          <em>{t("recs.title2")}</em>
         </h1>
-        <p>Choose a size, then fill it with the chocolates that match them.</p>
+        <p>{t("recs.text")}</p>
       </header>
 
       <div className="size-row">
@@ -80,8 +84,8 @@ export default function Recommendations() {
             onClick={() => changeSize(b)}
           >
             <span className="size-num">{b.size}</span>
-            <span className="size-label">{b.label}</span>
-            <span className="size-price">from ${b.base}</span>
+            <span className="size-label">{tv(b.label)}</span>
+            <span className="size-price">{t("recs.from", { x: b.base })}</span>
           </button>
         ))}
       </div>
@@ -90,9 +94,9 @@ export default function Recommendations() {
         <div>
           {results.length === 0 ? (
             <div className="recs-empty">
-              <p>No matches yet. Try choosing different preferences.</p>
+              <p>{t("recs.empty")}</p>
               <button onClick={() => navigate("/preferences")}>
-                ← Change Preferences
+                <Arrow back /> {t("recs.changePrefs")}
               </button>
             </div>
           ) : (
@@ -114,9 +118,9 @@ export default function Recommendations() {
         </div>
 
         <aside className="box-preview">
-          <h3>Your {box.label} Box</h3>
+          <h3>{t("recs.yourBox", { x: tv(box.label) })}</h3>
           <p className="box-count">
-            {pieces.length} / {box.size} pieces
+            {t("recs.pieces", { n: pieces.length, total: box.size })}
           </p>
 
           <div className={`box-grid size-${box.size}`}>
@@ -127,8 +131,12 @@ export default function Recommendations() {
                   key={i}
                   type="button"
                   className={`slot ${c ? "filled " + c.type.toLowerCase() : ""}`}
-                  title={c ? `${c.name} (click to remove)` : "Empty"}
-                  aria-label={c ? `Remove ${c.name}` : "Empty slot"}
+                  title={c ? tv(c.name) : t("recs.emptySlot")}
+                  aria-label={
+                    c
+                      ? t("recs.removePiece", { x: tv(c.name) })
+                      : t("recs.emptySlot")
+                  }
                   disabled={!c}
                   onClick={() => remove(c.id)}
                 ></button>
@@ -137,13 +145,15 @@ export default function Recommendations() {
           </div>
 
           <div className="box-total">
-            <span>Total</span>
+            <span>{t("recs.total")}</span>
             <strong>${total.toFixed(2)}</strong>
           </div>
 
           <button className="box-btn" disabled={!full} onClick={goNext}>
-            {full ? "Continue" : `Add ${box.size - pieces.length} more`}{" "}
-            <span>→</span>
+            {full
+              ? t("recs.continue")
+              : t("recs.addMore", { n: box.size - pieces.length })}{" "}
+            <Arrow />
           </button>
         </aside>
       </div>

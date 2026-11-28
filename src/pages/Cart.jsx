@@ -8,6 +8,8 @@ import {
   getOrders,
   saveOrders,
 } from "../utils/storage";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./Cart.css";
 
 const delivery = 3;
@@ -21,6 +23,7 @@ const Field = ({ label, id, ...props }) => (
 
 export default function Cart() {
   const navigate = useNavigate();
+  const { t, tv } = useSettings();
   const [cart, setCart] = useState(() => getStep(KEYS.cart, []));
   const [info, setInfo] = useState({ name: "", phone: "", address: "" });
 
@@ -63,9 +66,11 @@ export default function Cart() {
     return (
       <section className="cart-empty">
         <span className="empty-icon">🎁</span>
-        <h2>Your cart is empty</h2>
-        <p>Let's create something sweet for someone special.</p>
-        <button onClick={() => navigate("/occasion")}>Start Your Box →</button>
+        <h2>{t("cart.emptyTitle")}</h2>
+        <p>{t("cart.emptyText")}</p>
+        <button onClick={() => navigate("/occasion")}>
+          {t("cart.emptyBtn")} <Arrow />
+        </button>
       </section>
     );
   }
@@ -73,9 +78,10 @@ export default function Cart() {
   return (
     <section className="cart">
       <header className="cart-head">
-        <span className="cart-step">Step 05</span>
+        <span className="cart-step">{t("cart.step")}</span>
         <h1>
-          Your <em>Cart</em>
+          {t("cart.title1")}
+          <em>{t("cart.title2")}</em>
         </h1>
       </header>
 
@@ -88,77 +94,88 @@ export default function Cart() {
               style={{ "--delay": `${i * 0.1}s` }}
             >
               <div className="ci-box">
-                <span>{item.size}</span>pcs
+                <span>{item.size}</span>
+                {t("cart.pcs")}
               </div>
               <div className="ci-info">
-                <h3>{item.label} Box</h3>
+                <h3>{t("cart.box", { x: tv(item.label) })}</h3>
                 <p>
-                  {item.occasion || "Gift"} · {item.ribbon} ribbon
+                  {item.occasion ? tv(item.occasion) : t("cart.gift")} ·{" "}
+                  {t("cart.ribbon", { x: tv(item.ribbon) })}
                 </p>
-                {item.to && <p className="ci-to">To: {item.to}</p>}
-                {item.message && <p className="ci-msg">"{item.message}"</p>}
+                {item.to && (
+                  <p className="ci-to">{t("cart.to", { x: item.to })}</p>
+                )}
+                {item.message && (
+                  <p className="ci-msg">
+                    "<bdi>{item.message}</bdi>"
+                  </p>
+                )}
               </div>
               <div className="ci-side">
                 <strong>${item.total.toFixed(2)}</strong>
-                <button onClick={() => removeItem(item.id)}>Remove</button>
+                <button onClick={() => removeItem(item.id)}>
+                  {t("cart.remove")}
+                </button>
               </div>
             </div>
           ))}
           <button className="add-more" onClick={() => navigate("/occasion")}>
-            + Add another box
+            {t("cart.addAnother")}
           </button>
         </div>
 
         <aside className="checkout">
-          <h3>Delivery Details</h3>
+          <h3>{t("cart.details")}</h3>
           <Field
             id="c-name"
-            label="Full Name"
+            label={t("cart.name")}
             autoComplete="name"
-            placeholder="Your name"
+            placeholder={t("cart.namePh")}
             value={info.name}
             onChange={set("name")}
           />
           <Field
             id="c-phone"
-            label="Phone"
+            label={t("cart.phone")}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             placeholder="059 000 0000"
+            dir="ltr"
             value={info.phone}
             onChange={set("phone")}
           />
           <Field
             id="c-address"
-            label="Address"
+            label={t("cart.address")}
             autoComplete="street-address"
-            placeholder="City, street"
+            placeholder={t("cart.addressPh")}
             value={info.address}
             onChange={set("address")}
           />
 
           <div className="co-row">
-            <span>Subtotal</span>
+            <span>{t("cart.subtotal")}</span>
             <span>${subtotal.toFixed(2)}</span>
           </div>
           <div className="co-row">
-            <span>Delivery</span>
+            <span>{t("cart.delivery")}</span>
             <span>${delivery.toFixed(2)}</span>
           </div>
           <div className="co-total">
-            <span>Total</span>
+            <span>{t("cart.total")}</span>
             <strong>${total.toFixed(2)}</strong>
           </div>
 
           {info.phone.trim() && !phoneOk && (
-            <p className="co-error">Please enter a valid phone number.</p>
+            <p className="co-error">{t("cart.badPhone")}</p>
           )}
 
           <button className="order-btn" disabled={!ready} onClick={placeOrder}>
-            Place Order <span>→</span>
+            {t("cart.place")} <Arrow />
           </button>
-          <p className="co-note">Cash on delivery</p>
+          <p className="co-note">{t("cart.cod")}</p>
         </aside>
       </div>
     </section>

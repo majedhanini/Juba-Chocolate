@@ -24,16 +24,16 @@
   background: linear-gradient(160deg, #4a2f2a, #2b1b18); color: #e6c99a;
   font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
 }
-.ci-box span { font-family: 'Playfair Display', serif; font-size: 2rem; letter-spacing: 0; color: var(--white); }
+.ci-box span { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0; color: #fdf9f4; }
 
 .ci-info { flex: 1; }
 .ci-info h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 4px; }
 .ci-info p { font-size: 0.85rem; opacity: 0.65; }
 .ci-to { margin-top: 8px; opacity: 0.85 !important; }
-.ci-msg { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); opacity: 1 !important; }
+.ci-msg { font-family: var(--font-display); font-style: italic; color: var(--gold); opacity: 1 !important; }
 
 .ci-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-.ci-side strong { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.ci-side strong { font-family: var(--font-display); font-size: 1.3rem; }
 .ci-side button {
   background: none; border: none; cursor: pointer; font-size: 0.78rem;
   color: var(--pink-dark); letter-spacing: 1px; transition: opacity 0.3s;
@@ -72,7 +72,7 @@
   display: flex; justify-content: space-between; align-items: baseline;
   margin: 12px 0 22px; padding-top: 14px; border-top: 1px solid rgba(184, 148, 90, 0.2);
 }
-.co-total strong { font-family: 'Playfair Display', serif; font-size: 1.7rem; }
+.co-total strong { font-family: var(--font-display); font-size: 1.7rem; }
 
 .order-btn {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;

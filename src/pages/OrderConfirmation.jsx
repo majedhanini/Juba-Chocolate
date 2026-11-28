@@ -1,21 +1,29 @@
 import { useNavigate } from "react-router-dom";
 import { KEYS, getStep } from "../utils/storage";
+import { ribbons } from "../data/ribbons";
+import { useSettings } from "../settings/context";
+import GiftBox3D from "../components/GiftBox3D";
 import "./OrderConfirmation.css";
 
 export default function OrderConfirmation() {
   const navigate = useNavigate();
+  const { t } = useSettings();
   const order = getStep(KEYS.lastOrder);
 
   if (!order) {
     return (
       <section className="confirm">
-        <h2>No recent order</h2>
+        <h2>{t("confirm.none")}</h2>
         <button className="cf-btn" onClick={() => navigate("/")}>
-          Back to Home
+          {t("confirm.home")}
         </button>
       </section>
     );
   }
+
+  // أول علبة فيها رسالة هي اللي بتطلع من الهدية
+  const gift = order.items.find((x) => x.message) || order.items[0] || {};
+  const ribbon = ribbons.find((r) => r.name === gift.ribbon)?.color;
 
   return (
     <section className="confirm">
@@ -25,45 +33,52 @@ export default function OrderConfirmation() {
         ))}
       </div>
 
-      <div className="check-circle">
-        <span className="check-mark"></span>
-      </div>
+      <GiftBox3D
+        ribbon={ribbon}
+        to={gift.to ? t("confirm.dear", { x: gift.to }) : ""}
+        message={gift.message || t("confirm.defaultMsg")}
+        sign={t("custom.sign")}
+        hint={t("confirm.tapBox")}
+      />
 
-      <span className="cf-tag">Order Confirmed</span>
+      <span className="cf-tag">{t("confirm.tag")}</span>
       <h1>
-        Thank you, <em>{order.customer.name.split(" ")[0] || "you"}</em>
+        {t("confirm.thanks")}
+        <em>{order.customer.name.split(" ")[0]}</em>
       </h1>
-      <p className="cf-sub">Your sweet gift is being prepared with love.</p>
+      <p className="cf-sub">{t("confirm.sub")}</p>
 
       <div className="cf-card">
         <div className="cf-row">
-          <span>Order Number</span>
-          <strong>#{order.id}</strong>
+          <span>{t("confirm.number")}</span>
+          <strong>
+            <bdi>#{order.id}</bdi>
+          </strong>
         </div>
         <div className="cf-row">
-          <span>Date</span>
+          <span>{t("confirm.date")}</span>
           <span>{order.date}</span>
         </div>
         <div className="cf-row">
-          <span>Boxes</span>
+          <span>{t("confirm.boxes")}</span>
           <span>{order.items.length}</span>
         </div>
         <div className="cf-row">
-          <span>Deliver to</span>
+          <span>{t("confirm.deliverTo")}</span>
           <span>{order.customer.address}</span>
         </div>
         <div className="cf-row total">
-          <span>Total</span>
+          <span>{t("confirm.total")}</span>
           <strong>${order.total.toFixed(2)}</strong>
         </div>
       </div>
 
       <div className="cf-actions">
         <button className="cf-btn" onClick={() => navigate("/my-orders")}>
-          View My Orders
+          {t("confirm.viewOrders")}
         </button>
         <button className="cf-btn ghost" onClick={() => navigate("/")}>
-          Back to Home
+          {t("confirm.home")}
         </button>
       </div>
     </section>

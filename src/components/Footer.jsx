@@ -1,21 +1,23 @@
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { useSettings } from "../settings/context";
 import "./Footer.css";
 
 export default function Footer() {
+  const { t } = useSettings();
   return (
     <footer className="footer">
       <div className="footer-content">
         {/* Brand */}
         <div className="footer-brand">
           <h3 className="logo">
-            Juba <span>Chocolate</span>
+            {t("footer.brand")} <span>{t("footer.brandAccent")}</span>
           </h3>
-          <p>A Little Box, A Lot of Love.</p>
+          <p>{t("footer.tagline")}</p>
         </div>
 
         {/* Social Media */}
         <div className="footer-social">
-          <h4>Follow Us</h4>
+          <h4>{t("footer.follow")}</h4>
           <div className="social-icons">
             <a
               href="https://www.instagram.com/"
@@ -39,7 +41,8 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Juba Chocolate. All rights reserved.
+        © {new Date().getFullYear()} {t("footer.brand")}{" "}
+        {t("footer.brandAccent")}. {t("footer.rights")}
       </div>
     </footer>
   );

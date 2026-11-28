@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router-dom";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./Home.css";
 
 export default function Home() {
   const navigate = useNavigate();
+  const { t } = useSettings();
 
   return (
     <section className="hero">
@@ -17,16 +20,16 @@ export default function Home() {
       </div>
 
       <div className="hero-content">
-        <span className="hero-tag">Luxury Chocolate Gifts</span>
+        <span className="hero-tag">{t("home.tag")}</span>
         <h1>
-          A Little Box,
-          <em>A Lot of Love.</em>
+          {t("home.title1")}
+          <em>{t("home.title2")}</em>
         </h1>
         <span className="hero-divider"></span>
-        <p>Create a chocolate gift that's made just for someone special.</p>
+        <p>{t("home.text")}</p>
         <button className="hero-btn" onClick={() => navigate("/occasion")}>
-          <span>Start Your Sweet Journey</span>
-          <span className="arrow">→</span>
+          <span>{t("home.cta")}</span>
+          <Arrow />
         </button>
       </div>
     </section>

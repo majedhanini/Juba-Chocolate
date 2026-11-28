@@ -26,7 +26,7 @@
 /* Logo */
 
 .navbar .logo {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 700;
   color: #FFFCF7;
@@ -43,6 +43,7 @@
   display: flex;
   gap: 32px;
   align-items: center;
+  margin-inline-start: auto;
 }
 
 .nav-links a {
@@ -59,7 +60,7 @@
 .nav-links a::after {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   bottom: -3px;
 
   width: 0;
@@ -119,6 +120,54 @@
   transform: translateY(-2px);
 }
 
+/* اللغة والثيم */
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: 26px;
+}
+
+.tool-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 252, 247, 0.45);
+  background: rgba(255, 252, 247, 0.08);
+  color: #FFFCF7;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s ease;
+}
+
+.tool-btn:hover {
+  background: #FFFCF7;
+  color: #422820;
+  transform: translateY(-2px);
+}
+
+.lang-btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: 'Tajawal', 'Poppins', sans-serif;
+}
+
+/* النافبار بالوضع الداكن */
+[data-theme="dark"] .navbar {
+  background: linear-gradient(115deg, #1c110d 0%, #33221a 55%, #5a4334 100%);
+  border-bottom-color: rgba(214, 184, 134, 0.18);
+}
+
+@media (max-width: 768px) {
+  [data-theme="dark"] .nav-links {
+    background: linear-gradient(115deg, #1c110d 0%, #33221a 55%, #5a4334 100%);
+    border-bottom-color: rgba(214, 184, 134, 0.18);
+  }
+}
+
 /* Mobile Menu */
 
 .menu-btn {
@@ -143,8 +192,19 @@
     font-size: 1.45rem;
   }
 
+  .nav-tools {
+    margin-inline-start: auto;
+    gap: 8px;
+  }
+
+  .tool-btn {
+    width: 34px;
+    height: 34px;
+  }
+
   .menu-btn {
     display: block;
+    margin-inline-start: 6px;
   }
 
   .nav-links {

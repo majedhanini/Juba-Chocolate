@@ -1,3 +1,4 @@
+import { useSettings } from "../settings/context";
 import "./ChocolateCard.css";
 
 export default function ChocolateCard({
@@ -9,6 +10,7 @@ export default function ChocolateCard({
   full,
   index = 0,
 }) {
+  const { t, tv } = useSettings();
   return (
     <div
       className={`choco-card ${qty ? "on" : ""}`}
@@ -17,19 +19,21 @@ export default function ChocolateCard({
       <div
         className="choco-img"
         style={{
-          backgroundImage: `url(${item.image}), linear-gradient(160deg, #efe3d3, #dcc5ad)`,
+          backgroundImage: `url(${item.image}), var(--img-bg)`,
         }}
       >
-        <span className="match">{match}% match</span>
+        <span className="match">{t("recs.match", { n: match })}</span>
         {qty > 0 && <span className="qty-badge">×{qty}</span>}
       </div>
 
       <div className="choco-info">
-        <span className="choco-type">{item.type} Chocolate</span>
-        <h3>{item.name}</h3>
+        <span className="choco-type">
+          {t("recs.chocolate", { x: tv(item.type) })}
+        </span>
+        <h3>{tv(item.name)}</h3>
         <div className="tags">
           {item.flavors.map((f) => (
-            <span key={f}>{f}</span>
+            <span key={f}>{tv(f)}</span>
           ))}
         </div>
         <div className="choco-bottom">
@@ -38,7 +42,7 @@ export default function ChocolateCard({
             <button
               onClick={onRemove}
               disabled={!qty}
-              aria-label={`Remove one ${item.name}`}
+              aria-label={t("recs.removeOne", { x: tv(item.name) })}
             >
               −
             </button>
@@ -46,7 +50,7 @@ export default function ChocolateCard({
             <button
               onClick={onAdd}
               disabled={full}
-              aria-label={`Add one ${item.name}`}
+              aria-label={t("recs.addOne", { x: tv(item.name) })}
             >
               +
             </button>

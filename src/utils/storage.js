@@ -9,6 +9,7 @@ export const KEYS = {
   cart: "juba-cart",
   lastOrder: "juba-last-order",
   orders: "juba-orders",
+  prefill: "juba-prefill", // اقتراح من العجلة أو الاختبار لصفحة التفضيلات
 };
 
 const read = (store, key, fallback) => {

@@ -1,0 +1,48 @@
+.play { max-width: 1000px; margin: 0 auto; padding: 60px 6% 100px; }
+
+.play-head { text-align: center; margin-bottom: 40px; animation: rise 0.8s ease backwards; }
+.play-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+.play-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
+.play-head h1 em { color: var(--gold); }
+.play-head p { font-weight: 300; opacity: 0.65; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+/* التبويبات */
+.play-tabs {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  width: min(440px, 100%); margin: 0 auto 50px; padding: 5px;
+  border-radius: 50px; background: var(--white);
+  border: 1px solid rgba(184, 148, 90, 0.25);
+  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.06);
+}
+.play-tabs button {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 10px; border: none; background: none; border-radius: 50px;
+  color: var(--brown); font-size: 0.9rem; transition: color 0.4s ease;
+}
+.play-tabs button svg { font-size: 1.2rem; }
+.play-tabs button.on { color: var(--white); }
+.tab-ink {
+  position: absolute; top: 5px; bottom: 5px; width: calc(50% - 5px);
+  inset-inline-start: 5px; border-radius: 50px; background: var(--brown);
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.tab-ink.on-quiz { transform: translateX(100%); }
+[dir="rtl"] .tab-ink.on-quiz { transform: translateX(-100%); }
+
+.play-panel { animation: rise 0.6s ease backwards; }
+
+/* أزرار مشتركة */
+.play-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 32px; border: none; border-radius: 50px;
+  background: var(--brown); color: var(--white); font-size: 0.9rem; letter-spacing: 1px;
+  box-shadow: 0 12px 30px rgba(62, 39, 35, 0.18); transition: all 0.35s ease;
+}
+.play-btn:hover { background: var(--gold); transform: translateY(-3px); }
+.play-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px; padding: 4px 0; border: none; background: none;
+  color: var(--brown); opacity: 0.6; font-size: 0.85rem; transition: opacity 0.3s;
+}
+.play-link:hover { opacity: 1; }

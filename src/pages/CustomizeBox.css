@@ -1,6 +1,6 @@
 .custom { max-width: 1200px; margin: 0 auto; padding: 60px 6% 100px; }
 
-.custom-head { text-align: center; margin-bottom: 55px; animation: rise 0.8s ease both; }
+.custom-head { text-align: center; margin-bottom: 55px; animation: rise 0.8s ease backwards; }
 .custom-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
 .custom-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
 .custom-head h1 em { color: var(--gold); }
@@ -9,9 +9,9 @@
 .custom-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
 
 /* الفورم */
-.custom-form { animation: rise 0.8s ease 0.1s both; }
+.custom-form { animation: rise 0.8s ease 0.1s backwards; }
 .field { margin-bottom: 30px; }
-.field label {
+.field label, .field-label {
   display: flex; justify-content: space-between; margin-bottom: 12px;
   font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
 }
@@ -59,7 +59,7 @@
 .cart-btn:hover span { transform: translateX(5px); }
 
 /* المعاينة */
-.preview { position: sticky; top: 100px; display: flex; flex-direction: column; align-items: center; gap: 40px; animation: rise 0.8s ease 0.2s both; }
+.preview { position: sticky; top: 100px; display: flex; flex-direction: column; align-items: center; gap: 40px; animation: rise 0.8s ease 0.2s backwards; }
 
 .gift { position: relative; width: 240px; height: 200px; margin-top: 40px; animation: floaty 4s ease-in-out infinite; }
 .gift-body, .gift-lid {
@@ -91,15 +91,20 @@
 .note-sign { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.9rem; color: var(--gold); margin-top: 18px; }
 
 .custom-empty { text-align: center; padding: 120px 6%; }
+.custom-empty h2 { font-size: 2rem; font-weight: 500; }
 .custom-empty button {
   margin-top: 20px; padding: 14px 34px; border: none; border-radius: 50px; cursor: pointer;
   background: var(--brown); color: var(--white);
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
 @keyframes floaty { 50% { transform: translateY(-12px); } }
 
 @media (max-width: 900px) {
   .custom-layout { grid-template-columns: 1fr; }
   .preview { position: static; order: -1; }
+}
+
+@media (max-width: 480px) {
+  .custom-layout { gap: 40px; }
+  .note-card { padding: 28px 22px; }
 }

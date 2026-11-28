@@ -1,10 +1,16 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
+import { HiOutlineShoppingBag } from "react-icons/hi2";
+import { KEYS, getStep } from "../utils/storage";
 import "./Navbar.css";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+
+  // useLocation بخلي النافبار يتحدث مع كل صفحة، فعدد السلة بضل صح
+  useLocation();
+  const cartCount = getStep(KEYS.cart, []).length;
 
   return (
     <nav className="navbar">
@@ -12,7 +18,12 @@ export default function Navbar() {
         Juba <span>Chocolate</span>
       </NavLink>
 
-      <button className="menu-btn" onClick={() => setOpen(!open)}>
+      <button
+        className="menu-btn"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+      >
         {open ? "✕" : "☰"}
       </button>
 
@@ -21,16 +32,14 @@ export default function Navbar() {
           Home
         </NavLink>
         <NavLink to="/occasion" onClick={close}>
-          Find a Gift
-        </NavLink>
-        <NavLink to="/customize" onClick={close}>
           Build a Box
         </NavLink>
         <NavLink to="/my-orders" onClick={close}>
           My Orders
         </NavLink>
         <NavLink to="/cart" className="cart-link" onClick={close}>
-          Cart 🛍️
+          <HiOutlineShoppingBag size={17} /> Cart
+          {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
         </NavLink>
       </div>
     </nav>

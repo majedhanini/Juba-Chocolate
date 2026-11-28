@@ -3,13 +3,18 @@ import "./OrderCard.css";
 
 export default function OrderCard({ order, index, onDelete }) {
   const [open, setOpen] = useState(false);
+  const [sure, setSure] = useState(false); // ضغطتين عشان ما ينحذف بالغلط
 
   return (
     <div
       className={`order-card ${open ? "open" : ""}`}
       style={{ "--delay": `${index * 0.1}s` }}
     >
-      <button className="oc-head" onClick={() => setOpen(!open)}>
+      <button
+        className="oc-head"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
         <div className="oc-id">
           <span className="oc-label">Order</span>
           <strong>#{order.id}</strong>
@@ -47,8 +52,12 @@ export default function OrderCard({ order, index, onDelete }) {
               <span>Deliver to:</span> {order.customer.name} ·{" "}
               {order.customer.phone} · {order.customer.address}
             </p>
-            <button className="oc-delete" onClick={() => onDelete(order.id)}>
-              Delete order
+            <button
+              className={`oc-delete ${sure ? "sure" : ""}`}
+              onClick={() => (sure ? onDelete(order.id) : setSure(true))}
+              onBlur={() => setSure(false)}
+            >
+              {sure ? "Tap again to delete" : "Delete order"}
             </button>
           </div>
         </div>

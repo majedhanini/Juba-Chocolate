@@ -1,6 +1,6 @@
 .cart { max-width: 1200px; margin: 0 auto; padding: 60px 6% 100px; }
 
-.cart-head { text-align: center; margin-bottom: 50px; animation: rise 0.8s ease both; }
+.cart-head { text-align: center; margin-bottom: 50px; animation: rise 0.8s ease backwards; }
 .cart-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
 .cart-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin-top: 10px; }
 .cart-head h1 em { color: var(--gold); }
@@ -14,7 +14,7 @@
   border: 1px solid rgba(184, 148, 90, 0.15); margin-bottom: 18px;
   box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
   transition: all 0.4s ease;
-  animation: rise 0.7s ease both; animation-delay: var(--delay);
+  animation: rise 0.7s ease backwards; animation-delay: var(--delay);
 }
 .cart-item:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(62, 39, 35, 0.1); }
 
@@ -53,7 +53,7 @@
   background: var(--white); border-radius: 28px; padding: 32px;
   border: 1px solid rgba(184, 148, 90, 0.2);
   box-shadow: 0 20px 50px rgba(62, 39, 35, 0.08);
-  animation: rise 0.8s ease 0.2s both;
+  animation: rise 0.8s ease 0.2s backwards;
 }
 .checkout h3 { font-size: 1.4rem; font-weight: 500; margin-bottom: 22px; }
 
@@ -82,10 +82,11 @@
 }
 .order-btn:hover:not(:disabled) { background: var(--gold); transform: translateY(-2px); }
 .order-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.co-error { font-size: 0.78rem; color: var(--pink-dark); margin: -10px 0 14px; }
 .co-note { text-align: center; font-size: 0.75rem; opacity: 0.55; margin-top: 12px; }
 
 /* سلة فاضية */
-.cart-empty { text-align: center; padding: 120px 6%; animation: rise 0.8s ease both; }
+.cart-empty { text-align: center; padding: 120px 6%; animation: rise 0.8s ease backwards; }
 .empty-icon { font-size: 3.5rem; display: block; margin-bottom: 20px; }
 .cart-empty h2 { font-size: 2.2rem; font-weight: 500; }
 .cart-empty p { opacity: 0.65; margin: 10px 0 28px; font-weight: 300; }
@@ -95,11 +96,17 @@
 }
 .cart-empty button:hover { background: var(--gold); }
 
-@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 900px) {
   .cart-layout { grid-template-columns: 1fr; }
   .checkout { position: static; }
   .cart-item { flex-wrap: wrap; }
   .ci-side { flex-direction: row; width: 100%; justify-content: space-between; align-items: center; }
+}
+
+@media (max-width: 520px) {
+  .cart-item { padding: 18px; gap: 16px; }
+  .ci-box { width: 70px; height: 70px; }
+  .ci-box span { font-size: 1.6rem; }
+  .checkout { padding: 24px; }
 }

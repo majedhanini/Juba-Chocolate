@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
 import ChocolateCard from "../components/ChocolateCard";
+import { KEYS, getStep, setStep } from "../utils/storage";
 import "./Recommendations.css";
 
 const boxSizes = [
@@ -21,16 +22,24 @@ function score(item, prefs, occasion) {
 
 export default function Recommendations() {
   const navigate = useNavigate();
-  const prefs = JSON.parse(localStorage.getItem("juba-preferences") || "{}");
-  const occasion = localStorage.getItem("juba-occasion") || "";
-  const [box, setBox] = useState(boxSizes[1]);
-  const [pieces, setPieces] = useState([]);
+  const prefs = getStep(KEYS.preferences, {});
+  const occasion = getStep(KEYS.occasion, "");
 
   // مؤقتاً: بنشيل بس اللي فيها مكونات ممنوعة، والباقي مرتب حسب المطابقة
   const results = chocolates
     .filter((c) => !c.allergens.some((a) => prefs.avoid?.includes(a)))
     .map((c) => ({ ...c, match: score(c, prefs, occasion) }))
     .sort((a, b) => b.match - a.match);
+
+  // لو رجع من صفحة التغليف، بنرجّعله البوكس اللي عمله
+  // (وبنشيل أي قطعة صارت ممنوعة لو غيّر الحساسية)
+  const saved = getStep(KEYS.box);
+  const [box, setBox] = useState(
+    boxSizes.find((b) => b.size === saved?.size) || boxSizes[1],
+  );
+  const [pieces, setPieces] = useState(() =>
+    (saved?.pieces || []).filter((id) => results.some((c) => c.id === id)),
+  );
 
   const full = pieces.length >= box.size;
   const qtyOf = (id) => pieces.filter((x) => x === id).length;
@@ -46,13 +55,10 @@ export default function Recommendations() {
 
   const findChoco = (id) => chocolates.find((c) => c.id === id);
   const total =
-    box.base + pieces.reduce((sum, id) => sum + findChoco(id).price, 0);
+    box.base + pieces.reduce((sum, id) => sum + (findChoco(id)?.price || 0), 0);
 
   const goNext = () => {
-    localStorage.setItem(
-      "juba-box",
-      JSON.stringify({ size: box.size, label: box.label, pieces, total }),
-    );
+    setStep(KEYS.box, { size: box.size, label: box.label, pieces, total });
     navigate("/customize");
   };
 
@@ -117,12 +123,15 @@ export default function Recommendations() {
             {Array.from({ length: box.size }).map((_, i) => {
               const c = pieces[i] && findChoco(pieces[i]);
               return (
-                <div
+                <button
                   key={i}
+                  type="button"
                   className={`slot ${c ? "filled " + c.type.toLowerCase() : ""}`}
-                  title={c?.name}
-                  onClick={() => c && remove(c.id)}
-                ></div>
+                  title={c ? `${c.name} (click to remove)` : "Empty"}
+                  aria-label={c ? `Remove ${c.name}` : "Empty slot"}
+                  disabled={!c}
+                  onClick={() => remove(c.id)}
+                ></button>
               );
             })}
           </div>

@@ -3,7 +3,7 @@
   border: 1px solid rgba(184, 148, 90, 0.15);
   box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
-  animation: rise 0.7s ease both; animation-delay: var(--delay);
+  animation: rise 0.7s ease backwards; animation-delay: var(--delay);
 }
 .order-card:hover, .order-card.open { border-color: rgba(184, 148, 90, 0.4); box-shadow: 0 20px 45px rgba(62, 39, 35, 0.1); }
 
@@ -26,7 +26,8 @@
 /* الفتح بنعومة */
 .oc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
 .order-card.open .oc-body { grid-template-rows: 1fr; }
-.oc-inner { overflow: hidden; padding: 0 28px; }
+.oc-inner { overflow: hidden; padding: 0 28px; visibility: hidden; transition: visibility 0.5s; }
+.order-card.open .oc-inner { visibility: visible; }
 .order-card.open .oc-inner { padding-bottom: 24px; }
 
 .oc-item {
@@ -54,8 +55,8 @@
   color: var(--pink-dark); transition: opacity 0.3s;
 }
 .oc-delete:hover { opacity: 0.6; }
+.oc-delete.sure { color: #9c3b33; font-weight: 500; opacity: 1; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 700px) {
   .oc-head { grid-template-columns: 1fr auto; gap: 12px; padding: 20px; }

@@ -1,6 +1,6 @@
 .recs { max-width: 1300px; margin: 0 auto; padding: 60px 5% 100px; }
 
-.recs-head { text-align: center; margin-bottom: 45px; animation: rise 0.8s ease both; }
+.recs-head { text-align: center; margin-bottom: 45px; animation: rise 0.8s ease backwards; }
 .recs-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
 .recs-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
 .recs-head h1 em { color: var(--gold); }
@@ -23,7 +23,7 @@
 
 /* التقسيم */
 .recs-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
-.recs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 280px)); gap: 24px; }
+.recs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
 .recs-empty { text-align: center; padding: 60px 0; }
 .recs-empty p { opacity: 0.7; }
 .recs-empty button {
@@ -52,11 +52,12 @@
 .size-12 { grid-template-columns: repeat(4, 1fr); }
 
 .slot {
-  aspect-ratio: 1; border-radius: 50%;
+  aspect-ratio: 1; border-radius: 50%; padding: 0; background: transparent;
   border: 1px dashed rgba(230, 201, 154, 0.3);
   transition: all 0.3s ease;
 }
 .slot.filled { border: none; cursor: pointer; animation: drop 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); box-shadow: inset -3px -4px 8px rgba(0,0,0,0.25), 0 4px 8px rgba(0,0,0,0.3); }
+.slot:disabled { cursor: default; }
 .slot.filled:hover { transform: scale(0.9); opacity: 0.7; }
 .slot.dark  { background: radial-gradient(circle at 35% 30%, #6b4235, #2b1b18); }
 .slot.milk  { background: radial-gradient(circle at 35% 30%, #c08a62, #7a4e35); }
@@ -77,10 +78,18 @@
 .box-btn:hover:not(:disabled) { background: var(--gold); transform: translateY(-2px); }
 .box-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { transform: translateY(-20px) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 @media (max-width: 950px) {
   .recs-layout { grid-template-columns: 1fr; }
   .box-preview { position: static; order: -1; }
+}
+
+@media (max-width: 520px) {
+  .size-row { gap: 10px; flex-wrap: nowrap; }
+  .size-card { flex: 1; width: auto; padding: 16px 6px; }
+  .size-num { font-size: 1.6rem; }
+  .size-label { letter-spacing: 1px; font-size: 0.68rem; }
+  .box-preview { padding: 22px; }
+  .recs-grid { grid-template-columns: 1fr; }
 }

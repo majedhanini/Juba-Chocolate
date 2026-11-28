@@ -1,50 +1,61 @@
-import { useState, createElement } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  KEYS,
+  getStep,
+  setStep,
+  removeStep,
+  getOrders,
+  saveOrders,
+} from "../utils/storage";
 import "./Cart.css";
 
 const delivery = 3;
 
-const Field = ({ label, ...props }) => (
+const Field = ({ label, id, ...props }) => (
   <div className="c-field">
-    <label>{label}</label>
-    {createElement("input", { className: "c-input", ...props })}
+    <label htmlFor={id}>{label}</label>
+    <input id={id} className="c-input" {...props} />
   </div>
 );
 
 export default function Cart() {
   const navigate = useNavigate();
-  const [cart, setCart] = useState(
-    JSON.parse(sessionStorage.getItem("juba-cart") || "[]"),
-  );
+  const [cart, setCart] = useState(() => getStep(KEYS.cart, []));
   const [info, setInfo] = useState({ name: "", phone: "", address: "" });
 
   const save = (c) => {
     setCart(c);
-    sessionStorage.setItem("juba-cart", JSON.stringify(c));
+    setStep(KEYS.cart, c);
   };
   const removeItem = (id) => save(cart.filter((x) => x.id !== id));
   const set = (k) => (e) => setInfo({ ...info, [k]: e.target.value });
 
   const subtotal = cart.reduce((s, x) => s + x.total, 0);
   const total = subtotal + delivery;
-  const ready = info.name.trim() && info.phone.trim() && info.address.trim();
+  // رقم التلفون لازم يكون أرقام (مع + أو مسافات) و 9 أرقام عالأقل
+  const phoneOk = /^\+?[\d\s-]{9,}$/.test(info.phone.trim());
+  const ready = info.name.trim() && phoneOk && info.address.trim();
 
   const placeOrder = () => {
     const order = {
       id: "JC" + Date.now().toString().slice(-6),
       date: new Date().toLocaleDateString("en-GB"),
       items: cart,
-      customer: info,
+      customer: {
+        name: info.name.trim(),
+        phone: info.phone.trim(),
+        address: info.address.trim(),
+      },
       total,
       status: "Preparing",
     };
     // الطلب المكتمل بس بينحفظ للأبد
-    const orders = JSON.parse(localStorage.getItem("juba-orders") || "[]");
-    localStorage.setItem("juba-orders", JSON.stringify([order, ...orders]));
+    saveOrders([order, ...getOrders()]);
 
     // نمسح كل شي مؤقت، ونخلي الطلب الأخير لصفحة التأكيد بس
-    sessionStorage.clear();
-    sessionStorage.setItem("juba-last-order", JSON.stringify(order));
+    removeStep(KEYS.occasion, KEYS.preferences, KEYS.box, KEYS.cart);
+    setStep(KEYS.lastOrder, order);
     navigate("/confirmation");
   };
 
@@ -101,19 +112,27 @@ export default function Cart() {
         <aside className="checkout">
           <h3>Delivery Details</h3>
           <Field
+            id="c-name"
             label="Full Name"
+            autoComplete="name"
             placeholder="Your name"
             value={info.name}
             onChange={set("name")}
           />
           <Field
+            id="c-phone"
             label="Phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             placeholder="059 000 0000"
             value={info.phone}
             onChange={set("phone")}
           />
           <Field
+            id="c-address"
             label="Address"
+            autoComplete="street-address"
             placeholder="City, street"
             value={info.address}
             onChange={set("address")}
@@ -131,6 +150,10 @@ export default function Cart() {
             <span>Total</span>
             <strong>${total.toFixed(2)}</strong>
           </div>
+
+          {info.phone.trim() && !phoneOk && (
+            <p className="co-error">Please enter a valid phone number.</p>
+          )}
 
           <button className="order-btn" disabled={!ready} onClick={placeOrder}>
             Place Order <span>→</span>

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import StepGuard from "./components/StepGuard";
@@ -11,6 +11,7 @@ import CustomizeBox from "./pages/CustomizeBox";
 import Cart from "./pages/Cart";
 import OrderConfirmation from "./pages/OrderConfirmation";
 import MyOrders from "./pages/MyOrders";
+import { KEYS, removeStep } from "./utils/storage";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -18,9 +19,7 @@ export default function App() {
   // إذا طلع من الرحلة (رجع عالـ Home أو My Orders) بنمسح المراحل الناقصة
   useEffect(() => {
     if (pathname === "/" || pathname === "/my-orders") {
-      ["juba-occasion", "juba-preferences", "juba-box"].forEach((k) =>
-        sessionStorage.removeItem(k),
-      );
+      removeStep(KEYS.occasion, KEYS.preferences, KEYS.box);
     }
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -35,7 +34,7 @@ export default function App() {
           <Route
             path="/preferences"
             element={
-              <StepGuard need="juba-occasion" redirect="/occasion">
+              <StepGuard need={KEYS.occasion} redirect="/occasion">
                 <Preferences />
               </StepGuard>
             }
@@ -43,7 +42,7 @@ export default function App() {
           <Route
             path="/recommendations"
             element={
-              <StepGuard need="juba-preferences" redirect="/preferences">
+              <StepGuard need={KEYS.preferences} redirect="/preferences">
                 <Recommendations />
               </StepGuard>
             }
@@ -51,7 +50,7 @@ export default function App() {
           <Route
             path="/customize"
             element={
-              <StepGuard need="juba-box" redirect="/recommendations">
+              <StepGuard need={KEYS.box} redirect="/recommendations">
                 <CustomizeBox />
               </StepGuard>
             }
@@ -60,12 +59,13 @@ export default function App() {
           <Route
             path="/confirmation"
             element={
-              <StepGuard need="juba-last-order" redirect="/">
+              <StepGuard need={KEYS.lastOrder} redirect="/">
                 <OrderConfirmation />
               </StepGuard>
             }
           />
           <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { types, flavors, allergens } from "../data/chocolates";
+import { KEYS, getStep, setStep } from "../utils/storage";
 import "./Preferences.css";
 
 const typeInfo = {
@@ -11,10 +12,12 @@ const typeInfo = {
 
 export default function Preferences() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(0);
-  const [type, setType] = useState("");
-  const [liked, setLiked] = useState([]);
-  const [avoid, setAvoid] = useState([]);
+  // لو رجع من صفحة البوكس، بنرجّعله اختياراته القديمة
+  const saved = getStep(KEYS.preferences, {});
+  const [step, setQuestion] = useState(0);
+  const [type, setType] = useState(saved.type || "");
+  const [liked, setLiked] = useState(saved.liked || []);
+  const [avoid, setAvoid] = useState(saved.avoid || []);
 
   const toggle = (list, setList, item) =>
     setList(
@@ -22,10 +25,7 @@ export default function Preferences() {
     );
 
   const finish = () => {
-    localStorage.setItem(
-      "juba-preferences",
-      JSON.stringify({ type, liked, avoid }),
-    );
+    setStep(KEYS.preferences, { type, liked, avoid });
     navigate("/recommendations");
   };
 
@@ -45,7 +45,7 @@ export default function Preferences() {
               className={`type-card ${t.toLowerCase()} ${type === t ? "on" : ""}`}
               onClick={() => {
                 setType(t);
-                setTimeout(() => setStep(1), 350);
+                setTimeout(() => setQuestion(1), 350);
               }}
             >
               <span className="swatch"></span>
@@ -66,9 +66,10 @@ export default function Preferences() {
       hint: "Choose as many as you like",
       body: (
         <div className="chips">
-          {flavors.map((f) => (
+          {flavors.map((f, i) => (
             <button
               key={f}
+              style={{ "--n": i }}
               className={`chip ${liked.includes(f) ? "on" : ""}`}
               onClick={() => toggle(liked, setLiked, f)}
             >
@@ -88,9 +89,10 @@ export default function Preferences() {
       hint: "Allergies or dislikes. Skip if none",
       body: (
         <div className="chips">
-          {allergens.map((a) => (
+          {allergens.map((a, i) => (
             <button
               key={a}
+              style={{ "--n": i }}
               className={`chip avoid ${avoid.includes(a) ? "on" : ""}`}
               onClick={() => toggle(avoid, setAvoid, a)}
             >
@@ -110,7 +112,7 @@ export default function Preferences() {
     <section className="prefs">
       <div className="progress">
         <span className="progress-label">
-          Step {step + 1} of {questions.length}
+          Step 02 · Question {step + 1} of {questions.length}
         </span>
         <div className="progress-bar">
           <div
@@ -130,14 +132,14 @@ export default function Preferences() {
         <button
           className="back-btn"
           style={{ visibility: step ? "visible" : "hidden" }}
-          onClick={() => setStep(step - 1)}
+          onClick={() => setQuestion(step - 1)}
         >
           ← Back
         </button>
         <button
           className="next-btn"
           disabled={!q.ready}
-          onClick={() => (last ? finish() : setStep(step + 1))}
+          onClick={() => (last ? finish() : setQuestion(step + 1))}
         >
           {last ? "Show My Matches" : "Continue"} <span>→</span>
         </button>

@@ -35,11 +35,19 @@ export default function ChocolateCard({
         <div className="choco-bottom">
           <strong className="price">${item.price.toFixed(2)}</strong>
           <div className="stepper">
-            <button onClick={onRemove} disabled={!qty}>
+            <button
+              onClick={onRemove}
+              disabled={!qty}
+              aria-label={`Remove one ${item.name}`}
+            >
               −
             </button>
             <span>{qty}</span>
-            <button onClick={onAdd} disabled={full}>
+            <button
+              onClick={onAdd}
+              disabled={full}
+              aria-label={`Add one ${item.name}`}
+            >
               +
             </button>
           </div>

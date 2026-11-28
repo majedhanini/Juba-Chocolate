@@ -6,6 +6,8 @@
 .orders-head h1 em { color: var(--gold); }
 .orders-head p { font-weight: 300; opacity: 0.6; }
 
+.track-note { text-align: center; font-size: 0.75rem; opacity: 0.5; margin-top: 26px; }
+
 .orders-empty { text-align: center; padding: 60px 0; animation: rise 0.8s ease backwards; }
 .orders-empty span { font-size: 3.5rem; }
 .orders-empty h2 { font-size: 2rem; font-weight: 500; margin-top: 16px; }

@@ -1,0 +1,93 @@
+.gift-page {
+  min-height: calc(100vh - 70px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 70px 6% 90px; text-align: center; overflow: hidden;
+}
+.gm-tag {
+  font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 150px; animation: rise 0.8s ease backwards;
+}
+
+/* الظرف */
+.envelope {
+  position: relative; width: 320px; height: 210px;
+  border: none; padding: 0; background: none;
+  perspective: 900px;
+  animation: rise 0.9s ease 0.2s backwards, envFloat 4s ease-in-out 1.2s infinite;
+}
+.envelope.opened { animation: none; cursor: default; }
+
+.env-back, .env-front, .env-flap { position: absolute; left: 0; right: 0; }
+.env-back {
+  inset: 0; border-radius: 10px;
+  background: linear-gradient(160deg, #5a3a30, #2b1b18);
+  box-shadow: 0 30px 60px rgba(62, 39, 35, 0.3);
+}
+/* الجيبة الأمامية (مثلثات) */
+.env-front {
+  inset: 0; z-index: 3; border-radius: 10px; pointer-events: none;
+  background:
+    linear-gradient(to top right, #4a2f2a 49.5%, transparent 50%) left / 50% 100% no-repeat,
+    linear-gradient(to top left, #4a2f2a 49.5%, transparent 50%) right / 50% 100% no-repeat,
+    linear-gradient(to top, #3a241d 0%, #3a241d 52%, transparent 52.5%);
+}
+/* الغطا */
+.env-flap {
+  top: 0; height: 120px; z-index: 4;
+  transform-origin: top center;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #6b4638, #4a2f2a);
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1), z-index 0s 0.4s;
+}
+.env-seal {
+  position: absolute; z-index: 5; top: 96px; left: 50%;
+  width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #e6c99a, var(--ribbon));
+  color: #3e2723; font-family: var(--font-display); font-size: 1.3rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* الرسالة */
+.env-letter {
+  position: absolute; z-index: 2; left: 18px; right: 18px; top: 14px;
+  min-height: 180px; padding: 26px 22px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  background: #fffdf9; color: #3e2723; border-radius: 6px;
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
+}
+.gm-to { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; }
+.gm-msg { font-size: 1rem; font-weight: 300; line-height: 1.8; word-wrap: break-word; }
+.gm-from { font-family: var(--font-display); font-style: italic; color: var(--gold); font-size: 0.95rem; }
+
+/* الفتح */
+.envelope.opened .env-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.opened .env-seal { opacity: 0; transform: scale(0.4); }
+.envelope.opened .env-letter { transform: translateY(-150px); z-index: 6; }
+
+.gm-hint {
+  margin-top: 34px; font-size: 0.82rem; opacity: 0.6; letter-spacing: 1px;
+  transition: opacity 0.4s;
+}
+.gm-hint.hide { opacity: 0; }
+
+.gm-cta {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 34px; border: none; border-radius: 50px;
+  background: var(--brown); color: var(--white); font-size: 0.9rem;
+  opacity: 0; transform: translateY(15px); pointer-events: none;
+  transition: opacity 0.6s ease 1.6s, transform 0.6s ease 1.6s, background 0.3s;
+}
+.gm-cta.show { opacity: 1; transform: none; pointer-events: auto; }
+.gm-cta:hover { background: var(--gold); }
+.gm-invalid { opacity: 0.7; margin-bottom: 20px; }
+
+@keyframes envFloat { 50% { transform: translateY(-8px); } }
+
+@media (max-width: 400px) {
+  .envelope { width: 290px; height: 196px; }
+  .gm-tag { margin-bottom: 140px; }
+}

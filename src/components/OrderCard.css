@@ -66,3 +66,54 @@
 }
 
 [data-theme="dark"] .oc-status { color: #e0c08e; }
+
+/* ===== تتبع الطلب ===== */
+.tracker {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 4px 28px 24px;
+}
+.tr-line {
+  position: absolute; top: 12px; height: 2px;
+  inset-inline: calc(28px + 12.5%);
+  background: rgba(184, 148, 90, 0.2); border-radius: 2px;
+}
+.tr-line span {
+  display: block; height: 100%; width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, #e6c99a, var(--gold));
+  border-radius: 2px; transition: width 1s ease;
+  animation: trFill 1.4s ease 0.3s backwards;
+}
+[dir="rtl"] .tr-line span { background: linear-gradient(270deg, #e6c99a, var(--gold)); margin-inline-start: 0; }
+.tr-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.tr-dot {
+  position: relative; z-index: 1; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%;
+  background: var(--white); border: 2px solid rgba(184, 148, 90, 0.35);
+  transition: all 0.5s ease;
+}
+.tr-step.done .tr-dot { background: var(--gold); border-color: var(--gold); }
+.tr-step.now .tr-dot {
+  background: var(--white); border-color: var(--gold);
+  box-shadow: 0 0 0 5px rgba(184, 148, 90, 0.18);
+  animation: trPulse 2s ease-in-out infinite;
+}
+.tr-step.now .tr-dot::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--gold);
+}
+.tr-label { font-size: 0.72rem; opacity: 0.5; }
+.tr-step.done .tr-label { opacity: 0.75; }
+.tr-step.now .tr-label { opacity: 1; color: var(--gold); font-weight: 500; }
+
+.oc-status.s-3 { background: rgba(120, 160, 110, 0.15); color: #5f7f52; }
+[data-theme="dark"] .oc-status.s-3 { color: #a9c79a; }
+
+.oc-gift-link { display: inline-block; margin-top: 6px; font-size: 0.75rem; color: var(--gold); border-bottom: 1px solid rgba(184, 148, 90, 0.4); }
+
+@keyframes trFill { from { width: 0; } }
+@keyframes trPulse { 50% { box-shadow: 0 0 0 9px rgba(184, 148, 90, 0.08); } }
+
+@media (max-width: 700px) {
+  .tracker { padding: 0 14px 20px; }
+  .tr-line { inset-inline: calc(14px + 12.5%); }
+  .tr-label { font-size: 0.66rem; }
+}
+

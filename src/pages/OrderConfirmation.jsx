@@ -3,6 +3,7 @@ import { KEYS, getStep } from "../utils/storage";
 import { ribbons } from "../data/ribbons";
 import { useSettings } from "../settings/context";
 import GiftBox3D from "../components/GiftBox3D";
+import GiftQR from "../components/GiftQR";
 import "./OrderConfirmation.css";
 
 export default function OrderConfirmation() {
@@ -72,6 +73,16 @@ export default function OrderConfirmation() {
           <strong>${order.total.toFixed(2)}</strong>
         </div>
       </div>
+
+      <GiftQR
+        gift={{
+          to: gift.to,
+          message: gift.message,
+          occasion: gift.occasion,
+          from: order.customer.name.split(" ")[0],
+          ribbon,
+        }}
+      />
 
       <div className="cf-actions">
         <button className="cf-btn" onClick={() => navigate("/my-orders")}>

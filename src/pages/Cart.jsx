@@ -41,6 +41,7 @@ export default function Cart() {
   const ready = info.name.trim() && phoneOk && info.address.trim();
 
   const placeOrder = () => {
+    const now = Date.now();
     const order = {
       id: "JC" + Date.now().toString().slice(-6),
       date: new Date().toLocaleDateString("en-GB"),
@@ -52,6 +53,7 @@ export default function Cart() {
       },
       total,
       status: "Preparing",
+      createdAt: now, // لتتبع مراحل الطلب
     };
     // الطلب المكتمل بس بينحفظ للأبد
     saveOrders([order, ...getOrders()]);

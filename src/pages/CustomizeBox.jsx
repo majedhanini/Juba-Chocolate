@@ -5,6 +5,7 @@ import { ribbons } from "../data/ribbons";
 import { KEYS, getStep, setStep, removeStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
+import ShareBox from "../components/ShareBox";
 import "./CustomizeBox.css";
 
 const wrapFee = 1.5;
@@ -142,6 +143,16 @@ export default function CustomizeBox() {
           <button className="cart-btn" onClick={addToCart}>
             {t("custom.addToCart")} <Arrow />
           </button>
+
+          <ShareBox
+            box={{
+              size: box.size,
+              label: box.label,
+              pieces: box.pieces,
+              ribbon: ribbon.name,
+              occasion,
+            }}
+          />
         </div>
 
         {/* المعاينة */}

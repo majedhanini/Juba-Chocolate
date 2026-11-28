@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import OrderCard from "../components/OrderCard";
+import { getOrders, saveOrders } from "../utils/storage";
 import "./MyOrders.css";
 
 export default function MyOrders() {
   const navigate = useNavigate();
-  const [orders, setOrders] = useState(
-    JSON.parse(localStorage.getItem("juba-orders") || "[]"),
-  );
+  const [orders, setOrders] = useState(getOrders);
 
   const deleteOrder = (id) => {
     const next = orders.filter((o) => o.id !== id);
     setOrders(next);
-    localStorage.setItem("juba-orders", JSON.stringify(next));
+    saveOrders(next);
   };
 
   return (

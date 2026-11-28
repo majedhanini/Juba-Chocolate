@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import OccasionCard from "../components/OccasionCard";
+import { KEYS, setStep, removeStep } from "../utils/storage";
 import "./Occasion.css";
 
 const occasions = [
@@ -27,9 +28,9 @@ export default function Occasion() {
   const navigate = useNavigate();
 
   const handleSelect = (occasion) => {
-    localStorage.removeItem("juba-preferences");
-    localStorage.removeItem("juba-box");
-    localStorage.setItem("juba-occasion", occasion.title);
+    // مناسبة جديدة = بداية جديدة للتفضيلات والبوكس (السلة بتضل)
+    removeStep(KEYS.preferences, KEYS.box);
+    setStep(KEYS.occasion, occasion.title);
     navigate("/preferences");
   };
 

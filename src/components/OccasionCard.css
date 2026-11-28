@@ -9,8 +9,7 @@
   color: #fffcf7;
   background: linear-gradient(160deg, #e9dccb, #cbb196);
   box-shadow: 0 20px 45px rgba(62, 39, 35, 0.15);
-  opacity: 0;
-  animation: cardIn 0.9s ease forwards;
+  animation: cardIn 0.9s ease backwards;
   animation-delay: var(--delay);
   transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
@@ -91,5 +90,10 @@
 /* على الموبايل الوصف ظاهر دايماً */
 @media (max-width: 768px) {
   .occasion-card { height: 340px; }
+  .occasion-info p { max-height: 80px; margin-bottom: 14px; }
+}
+
+/* شاشات اللمس ما فيها hover، فبنبيّن الوصف */
+@media (hover: none) {
   .occasion-info p { max-height: 80px; margin-bottom: 14px; }
 }

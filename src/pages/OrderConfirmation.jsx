@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
+import { KEYS, getStep } from "../utils/storage";
 import "./OrderConfirmation.css";
 
 export default function OrderConfirmation() {
   const navigate = useNavigate();
-  const order = JSON.parse(localStorage.getItem("juba-last-order") || "null");
+  const order = getStep(KEYS.lastOrder);
 
   if (!order) {
     return (
@@ -30,7 +31,7 @@ export default function OrderConfirmation() {
 
       <span className="cf-tag">Order Confirmed</span>
       <h1>
-        Thank you, <em>{order.customer.name.split(" ")[0]}</em>
+        Thank you, <em>{order.customer.name.split(" ")[0] || "you"}</em>
       </h1>
       <p className="cf-sub">Your sweet gift is being prepared with love.</p>
 

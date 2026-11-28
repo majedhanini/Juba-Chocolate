@@ -1,6 +1,7 @@
-import { useState, createElement } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
+import { KEYS, getStep, setStep, removeStep } from "../utils/storage";
 import "./CustomizeBox.css";
 
 const ribbons = [
@@ -13,8 +14,8 @@ const wrapFee = 1.5;
 
 export default function CustomizeBox() {
   const navigate = useNavigate();
-  const box = JSON.parse(localStorage.getItem("juba-box") || "null");
-  const occasion = localStorage.getItem("juba-occasion") || "";
+  const box = getStep(KEYS.box);
+  const occasion = getStep(KEYS.occasion, "");
   const [ribbon, setRibbon] = useState(ribbons[0]);
   const [to, setTo] = useState("");
   const [message, setMessage] = useState("");
@@ -32,24 +33,29 @@ export default function CustomizeBox() {
   const summary = Object.values(
     box.pieces.reduce((acc, id) => {
       const c = chocolates.find((x) => x.id === id);
-      acc[id] = { name: c.name, qty: (acc[id]?.qty || 0) + 1 };
+      acc[id] = {
+        name: c?.name || "Chocolate",
+        qty: (acc[id]?.qty || 0) + 1,
+      };
       return acc;
     }, {}),
   );
   const total = box.total + wrapFee;
 
   const addToCart = () => {
-    const cart = JSON.parse(localStorage.getItem("juba-cart") || "[]");
+    const cart = getStep(KEYS.cart, []);
     cart.push({
-      id: Date.now(),
       ...box,
+      id: Date.now(),
       occasion,
       ribbon: ribbon.name,
-      to,
-      message,
+      to: to.trim(),
+      message: message.trim(),
       total,
     });
-    localStorage.setItem("juba-cart", JSON.stringify(cart));
+    setStep(KEYS.cart, cart);
+    // البوكس صار بالسلة، فبنمسحه عشان ما ينضاف مرتين
+    removeStep(KEYS.box);
     navigate("/cart");
   };
 
@@ -67,11 +73,13 @@ export default function CustomizeBox() {
         {/* الفورم */}
         <div className="custom-form">
           <div className="field">
-            <label>Ribbon</label>
+            <span className="field-label">Ribbon</span>
             <div className="ribbons">
               {ribbons.map((r) => (
                 <button
                   key={r.name}
+                  type="button"
+                  aria-pressed={ribbon.name === r.name}
                   className={`ribbon-dot ${ribbon.name === r.name ? "on" : ""}`}
                   style={{ "--c": r.color }}
                   onClick={() => setRibbon(r)}
@@ -84,24 +92,26 @@ export default function CustomizeBox() {
           </div>
 
           <div className="field">
-            <label>To</label>
-            {createElement("input", {
-              className: "text-field",
-              placeholder: "Their name",
-              value: to,
-              maxLength: 30,
-              onChange: (e) => setTo(e.target.value),
-            })}
+            <label htmlFor="gift-to">To</label>
+            <input
+              id="gift-to"
+              className="text-field"
+              placeholder="Their name"
+              value={to}
+              maxLength={30}
+              onChange={(e) => setTo(e.target.value)}
+            />
           </div>
 
           <div className="field">
-            <label>
+            <label htmlFor="gift-msg">
               Message <small>{message.length}/150</small>
             </label>
             <textarea
+              id="gift-msg"
               className="text-field"
-              rows="4"
-              maxLength="150"
+              rows={4}
+              maxLength={150}
               placeholder="Write something sweet..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -112,8 +122,8 @@ export default function CustomizeBox() {
             <h4>
               {box.label} Box · {box.size} pieces
             </h4>
-            {summary.map((s) => (
-              <div key={s.name} className="sum-row">
+            {summary.map((s, i) => (
+              <div key={i} className="sum-row">
                 <span>{s.name}</span>
                 <span>×{s.qty}</span>
               </div>

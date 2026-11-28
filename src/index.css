@@ -9,9 +9,22 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
 }
+
+/* الفوتر بضل تحت حتى لو الصفحة قصيرة */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
 
 h1, h2, h3, h4, .logo {
   font-family: 'Playfair Display', serif;
@@ -20,7 +33,41 @@ h1, h2, h3, h4, .logo {
 button, input, textarea, select {
   font-family: inherit;
 }
+
+button { cursor: pointer; }
+
 a {
   text-decoration: none;
   color: inherit;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--pink); color: var(--white); }
+
+/* إطار واضح لما يتنقل بالكيبورد */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* حركات مشتركة بين الصفحات */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes popIn {
+  0%   { transform: scale(0.5); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* لو المستخدم مفعّل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

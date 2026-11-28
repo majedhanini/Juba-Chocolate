@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import OrderCard from "../components/OrderCard";
 import { getOrders, saveOrders } from "../utils/storage";
@@ -10,6 +10,12 @@ export default function MyOrders() {
   const navigate = useNavigate();
   const { t } = useSettings();
   const [orders, setOrders] = useState(getOrders);
+  // الوقت الحالي، بيتحدث كل 20 ثانية عشان التتبع يتقدم لحاله
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 20000);
+    return () => clearInterval(timer);
+  }, []);
 
   const deleteOrder = (id) => {
     const next = orders.filter((o) => o.id !== id);
@@ -45,9 +51,16 @@ export default function MyOrders() {
         </div>
       ) : (
         orders.map((o, i) => (
-          <OrderCard key={o.id} order={o} index={i} onDelete={deleteOrder} />
+          <OrderCard
+            key={o.id}
+            order={o}
+            index={i}
+            onDelete={deleteOrder}
+            now={now}
+          />
         ))
       )}
+      {orders.length > 0 && <p className="track-note">{t("track.note")}</p>}
     </section>
   );
 }

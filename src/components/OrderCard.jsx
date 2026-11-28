@@ -1,11 +1,23 @@
 import { useState } from "react";
 import { useSettings } from "../settings/context";
+import { STAGES, getStage } from "../utils/tracking";
+import { shareUrl } from "../utils/share";
+import { ribbons } from "../data/ribbons";
 import "./OrderCard.css";
 
-export default function OrderCard({ order, index, onDelete }) {
+export default function OrderCard({ order, index, onDelete, now }) {
   const { t, tv } = useSettings();
   const [open, setOpen] = useState(false);
   const [sure, setSure] = useState(false); // ضغطتين عشان ما ينحذف بالغلط
+  const stage = getStage(order, now);
+  const giftLink = (item) =>
+    shareUrl("/gift", {
+      to: item.to,
+      message: item.message,
+      occasion: item.occasion,
+      from: order.customer.name.split(" ")[0],
+      ribbon: ribbons.find((r) => r.name === item.ribbon)?.color,
+    });
 
   return (
     <div
@@ -30,10 +42,28 @@ export default function OrderCard({ order, index, onDelete }) {
             {order.items.length > 1 ? t("orders.boxes") : t("orders.box")}
           </span>
         </div>
-        <span className="oc-status">{tv(order.status)}</span>
+        <span className={`oc-status s-${stage}`}>
+          {t(`track.${STAGES[stage]}`)}
+        </span>
         <strong className="oc-total">${order.total.toFixed(2)}</strong>
         <span className="oc-arrow">⌄</span>
       </button>
+
+      {/* تتبع الطلب */}
+      <div className="tracker" style={{ "--p": stage / (STAGES.length - 1) }}>
+        <div className="tr-line">
+          <span></span>
+        </div>
+        {STAGES.map((s, i) => (
+          <div
+            key={s}
+            className={`tr-step ${i < stage ? "done" : ""} ${i === stage ? "now" : ""}`}
+          >
+            <span className="tr-dot"></span>
+            <span className="tr-label">{t(`track.${s}`)}</span>
+          </div>
+        ))}
+      </div>
 
       <div className="oc-body">
         <div className="oc-inner">
@@ -51,6 +81,16 @@ export default function OrderCard({ order, index, onDelete }) {
                   <p className="oc-msg">
                     "<bdi>{item.message}</bdi>"
                   </p>
+                )}
+                {item.message && (
+                  <a
+                    className="oc-gift-link"
+                    href={giftLink(item)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t("gift.viewCard")} ↗
+                  </a>
                 )}
               </div>
               <span>${item.total.toFixed(2)}</span>

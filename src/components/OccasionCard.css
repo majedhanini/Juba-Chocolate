@@ -1,0 +1,95 @@
+.occasion-card {
+  position: relative;
+  height: 460px;
+  border: none; padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: #fffcf7;
+  background: linear-gradient(160deg, #e9dccb, #cbb196);
+  box-shadow: 0 20px 45px rgba(62, 39, 35, 0.15);
+  opacity: 0;
+  animation: cardIn 0.9s ease forwards;
+  animation-delay: var(--delay);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.occasion-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 35px 60px rgba(62, 39, 35, 0.28);
+}
+
+.occasion-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 1.2s ease;
+}
+.occasion-card:hover .occasion-bg { transform: scale(1.1); }
+
+.occasion-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(40, 24, 20, 0.88) 0%, rgba(40, 24, 20, 0.25) 50%, transparent 100%);
+  transition: background 0.5s ease;
+}
+.occasion-card:hover .occasion-shade {
+  background: linear-gradient(0deg, rgba(40, 24, 20, 0.92) 0%, rgba(40, 24, 20, 0.45) 60%, rgba(40, 24, 20, 0.1) 100%);
+}
+
+/* إطار داخلي ناعم */
+.occasion-card::after {
+  content: "";
+  position: absolute; inset: 14px;
+  border: 1px solid rgba(255, 252, 247, 0.25);
+  border-radius: 20px;
+  pointer-events: none;
+  transition: border-color 0.5s;
+}
+.occasion-card:hover::after { border-color: rgba(230, 201, 154, 0.7); }
+
+.occasion-number {
+  position: absolute; top: 30px; left: 32px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem; letter-spacing: 3px;
+  color: #e6c99a;
+}
+
+.occasion-info {
+  position: absolute; left: 32px; right: 32px; bottom: 34px;
+}
+.occasion-info h3 {
+  font-size: 2rem; font-weight: 500;
+  margin-bottom: 8px;
+}
+.occasion-info p {
+  font-size: 0.9rem; font-weight: 300;
+  opacity: 0.85; line-height: 1.6;
+  margin-bottom: 0;
+  max-height: 0; overflow: hidden;
+  transition: all 0.5s ease;
+}
+.occasion-card:hover .occasion-info p {
+  max-height: 80px; margin-bottom: 18px;
+}
+
+.occasion-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+  color: #e6c99a;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(230, 201, 154, 0.6);
+}
+.cta-arrow { transition: transform 0.4s; }
+.occasion-card:hover .cta-arrow { transform: translateX(8px); }
+
+/* على الموبايل الوصف ظاهر دايماً */
+@media (max-width: 768px) {
+  .occasion-card { height: 340px; }
+  .occasion-info p { max-height: 80px; margin-bottom: 14px; }
+}

@@ -1,0 +1,96 @@
+.footer {
+  position: relative;
+  background: linear-gradient(115deg, #3e2723 0%, #5e4232 50%, #8a6a52 100%);
+  padding: 36px 8% 16px;
+  color: #fffcf7;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 26px;
+}
+
+/* Brand */
+.footer-brand .logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.7rem;
+  color: #fffcf7;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.footer-brand .logo span { color: #e6c99a; }
+
+.footer-brand p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #f0dcc5;
+  opacity: 0.9;
+}
+
+/* Social Media */
+.footer-social h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f0dcc5;
+  margin-bottom: 10px;
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.social-icons a {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(230, 201, 154, 0.6);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fffcf7;
+  background: rgba(255, 252, 247, 0.06);
+  transition: all 0.35s ease;
+}
+.social-icons a:hover {
+  background: #e6c99a;
+  border-color: #e6c99a;
+  color: #3e2723;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Copyright */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(230, 201, 154, 0.25);
+  padding-top: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: rgba(255, 252, 247, 0.75);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer { padding: 30px 6% 15px; }
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+  .footer-brand .logo { font-size: 1.5rem; }
+  .footer-social h4 { text-align: center; }
+  .social-icons { justify-content: center; }
+}

@@ -1,0 +1,65 @@
+.order-card {
+  background: var(--white); border-radius: 24px; margin-bottom: 18px; overflow: hidden;
+  border: 1px solid rgba(184, 148, 90, 0.15);
+  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  animation: rise 0.7s ease both; animation-delay: var(--delay);
+}
+.order-card:hover, .order-card.open { border-color: rgba(184, 148, 90, 0.4); box-shadow: 0 20px 45px rgba(62, 39, 35, 0.1); }
+
+.oc-head {
+  width: 100%; display: grid; grid-template-columns: 1.2fr 1.4fr auto auto 30px;
+  align-items: center; gap: 24px; padding: 24px 28px;
+  background: none; border: none; cursor: pointer; text-align: left; color: var(--brown);
+}
+.oc-label { display: block; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.oc-id strong { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 500; }
+.oc-meta { display: flex; flex-direction: column; font-size: 0.85rem; opacity: 0.65; }
+.oc-status {
+  padding: 6px 16px; border-radius: 50px; font-size: 0.75rem; letter-spacing: 1px;
+  background: rgba(184, 148, 90, 0.14); color: #8a6a3a;
+}
+.oc-total { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.oc-arrow { font-size: 1.3rem; color: var(--gold); transition: transform 0.4s ease; line-height: 0.5; }
+.order-card.open .oc-arrow { transform: rotate(180deg); }
+
+/* الفتح بنعومة */
+.oc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
+.order-card.open .oc-body { grid-template-rows: 1fr; }
+.oc-inner { overflow: hidden; padding: 0 28px; }
+.order-card.open .oc-inner { padding-bottom: 24px; }
+
+.oc-item {
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 0; border-top: 1px solid rgba(184, 148, 90, 0.15);
+}
+.oc-box {
+  flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #4a2f2a, #2b1b18); color: #e6c99a;
+  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+}
+.oc-item-info { flex: 1; }
+.oc-item-info h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; }
+.oc-item-info p { font-size: 0.8rem; opacity: 0.6; }
+.oc-item-info .oc-msg { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); opacity: 1; margin-top: 4px; }
+
+.oc-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding-top: 16px; border-top: 1px solid rgba(184, 148, 90, 0.15); font-size: 0.82rem;
+}
+.oc-footer span { color: var(--gold); }
+.oc-delete {
+  background: none; border: none; cursor: pointer; font-size: 0.78rem; letter-spacing: 1px;
+  color: var(--pink-dark); transition: opacity 0.3s;
+}
+.oc-delete:hover { opacity: 0.6; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .oc-head { grid-template-columns: 1fr auto; gap: 12px; padding: 20px; }
+  .oc-meta, .oc-arrow { display: none; }
+  .oc-status { grid-row: 2; justify-self: start; }
+  .oc-inner { padding: 0 20px; }
+}

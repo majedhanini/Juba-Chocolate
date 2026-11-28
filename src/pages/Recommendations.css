@@ -70,6 +70,31 @@
 }
 .box-total strong { font-family: var(--font-display); font-size: 1.6rem; }
 
+.surprise-btn {
+  width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
+  padding: 13px; margin-bottom: 12px; border-radius: 50px;
+  border: 1px dashed rgba(184, 148, 90, 0.6); background: transparent;
+  color: var(--gold); font-size: 0.88rem; letter-spacing: 1px;
+  transition: all 0.35s ease;
+}
+.surprise-btn svg { font-size: 1.1rem; transition: transform 0.5s ease; }
+.surprise-btn:hover { background: rgba(184, 148, 90, 0.1); border-style: solid; }
+.surprise-btn:hover svg { transform: rotate(72deg) scale(1.15); }
+
+/* القطع بتنزل وحدة ورا التانية لما يكبس فاجئني */
+.box-grid.surprised .slot.filled { animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+.box-grid.surprised .slot:nth-child(2)  { animation-delay: 0.05s; }
+.box-grid.surprised .slot:nth-child(3)  { animation-delay: 0.1s; }
+.box-grid.surprised .slot:nth-child(4)  { animation-delay: 0.15s; }
+.box-grid.surprised .slot:nth-child(5)  { animation-delay: 0.2s; }
+.box-grid.surprised .slot:nth-child(6)  { animation-delay: 0.25s; }
+.box-grid.surprised .slot:nth-child(7)  { animation-delay: 0.3s; }
+.box-grid.surprised .slot:nth-child(8)  { animation-delay: 0.35s; }
+.box-grid.surprised .slot:nth-child(9)  { animation-delay: 0.4s; }
+.box-grid.surprised .slot:nth-child(10) { animation-delay: 0.45s; }
+.box-grid.surprised .slot:nth-child(11) { animation-delay: 0.5s; }
+.box-grid.surprised .slot:nth-child(12) { animation-delay: 0.55s; }
+
 .box-btn {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;
   padding: 15px; border: none; border-radius: 50px; cursor: pointer;

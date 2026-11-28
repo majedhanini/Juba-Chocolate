@@ -28,6 +28,9 @@ export default function Navbar() {
         <NavLink to="/occasion" onClick={close}>
           {t("nav.build")}
         </NavLink>
+        <NavLink to="/play" onClick={close}>
+          {t("play.nav")}
+        </NavLink>
         <NavLink to="/my-orders" onClick={close}>
           {t("nav.orders")}
         </NavLink>

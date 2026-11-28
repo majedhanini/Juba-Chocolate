@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
 import ChocolateCard from "../components/ChocolateCard";
 import { KEYS, getStep, setStep } from "../utils/storage";
+import { PiSparkleLight } from "react-icons/pi";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import "./Recommendations.css";
@@ -20,6 +21,18 @@ function score(item, prefs, occasion) {
   s += prefs.liked?.length ? Math.min(hits * 30, 40) : 25;
   if (item.occasions.includes(occasion)) s += 20;
   return Math.max(Math.min(s, 100), 10);
+}
+
+// "فاجئني": بنعبّي العلبة عشوائياً، بس الأنسب إله فرصة أكبر
+function surpriseBox(results, size) {
+  const picks = [];
+  const total = results.reduce((s, c) => s + c.match ** 2, 0);
+  for (let i = 0; i < size; i++) {
+    let r = Math.random() * total;
+    const pick = results.find((c) => (r -= c.match ** 2) <= 0) || results[0];
+    picks.push(pick.id);
+  }
+  return picks;
 }
 
 export default function Recommendations() {
@@ -51,6 +64,12 @@ export default function Recommendations() {
     const i = pieces.lastIndexOf(id);
     if (i > -1) setPieces(pieces.filter((_, k) => k !== i));
   };
+  const [surprised, setSurprised] = useState(0); // لتشغيل الحركة
+  const surprise = () => {
+    setPieces(surpriseBox(results, box.size));
+    setSurprised(surprised + 1);
+  };
+
   const changeSize = (b) => {
     setBox(b);
     setPieces(pieces.slice(0, b.size));
@@ -123,7 +142,10 @@ export default function Recommendations() {
             {t("recs.pieces", { n: pieces.length, total: box.size })}
           </p>
 
-          <div className={`box-grid size-${box.size}`}>
+          <div
+            key={surprised}
+            className={`box-grid size-${box.size} ${surprised ? "surprised" : ""}`}
+          >
             {Array.from({ length: box.size }).map((_, i) => {
               const c = pieces[i] && findChoco(pieces[i]);
               return (
@@ -148,6 +170,12 @@ export default function Recommendations() {
             <span>{t("recs.total")}</span>
             <strong>${total.toFixed(2)}</strong>
           </div>
+
+          {results.length > 0 && (
+            <button className="surprise-btn" onClick={surprise}>
+              <PiSparkleLight /> {t("recs.surprise")}
+            </button>
+          )}
 
           <button className="box-btn" disabled={!full} onClick={goNext}>
             {full

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { types, flavors, allergens } from "../data/chocolates";
-import { KEYS, getStep, setStep } from "../utils/storage";
+import { KEYS, getStep, setStep, removeStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import "./Preferences.css";
@@ -10,7 +10,8 @@ export default function Preferences() {
   const navigate = useNavigate();
   const { t, tv } = useSettings();
   // لو رجع من صفحة البوكس، بنرجّعله اختياراته القديمة
-  const saved = getStep(KEYS.preferences, {});
+  // أو اقتراح جاي من العجلة / الاختبار
+  const saved = getStep(KEYS.preferences) || getStep(KEYS.prefill) || {};
   const [step, setQuestion] = useState(0);
   const [type, setType] = useState(saved.type || "");
   const [liked, setLiked] = useState(saved.liked || []);
@@ -23,6 +24,7 @@ export default function Preferences() {
 
   const finish = () => {
     setStep(KEYS.preferences, { type, liked, avoid });
+    removeStep(KEYS.prefill);
     navigate("/recommendations");
   };
 

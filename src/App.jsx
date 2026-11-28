@@ -11,6 +11,7 @@ import CustomizeBox from "./pages/CustomizeBox";
 import Cart from "./pages/Cart";
 import OrderConfirmation from "./pages/OrderConfirmation";
 import MyOrders from "./pages/MyOrders";
+import Play from "./pages/Play";
 import { KEYS, removeStep } from "./utils/storage";
 
 export default function App() {
@@ -65,6 +66,7 @@ export default function App() {
             }
           />
           <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="/play" element={<Play />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

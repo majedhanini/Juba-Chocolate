@@ -2,10 +2,12 @@ import { useNavigate } from "react-router-dom";
 import OccasionCard from "../components/OccasionCard";
 import { occasions } from "../data/occasions";
 import { KEYS, setStep, removeStep } from "../utils/storage";
+import { useSettings } from "../settings/context";
 import "./Occasion.css";
 
 export default function Occasion() {
   const navigate = useNavigate();
+  const { t, tv } = useSettings();
 
   const handleSelect = (occasion) => {
     // مناسبة جديدة = بداية جديدة للتفضيلات والبوكس (السلة بتضل)
@@ -17,9 +19,9 @@ export default function Occasion() {
   return (
     <section className="occasion-page">
       <div className="occasion-header">
-        <span className="step-tag">Step 01</span>
-        <h1>What's the Occasion?</h1>
-        <p>Let's find the perfect chocolate gift for your special moment.</p>
+        <span className="step-tag">{t("occasion.step")}</span>
+        <h1>{t("occasion.title")}</h1>
+        <p>{t("occasion.text")}</p>
       </div>
 
       <div className="occasion-grid">
@@ -27,8 +29,9 @@ export default function Occasion() {
           <OccasionCard
             key={occasion.id}
             index={index}
-            title={occasion.title}
-            subtitle={occasion.subtitle}
+            title={tv(occasion.title)}
+            subtitle={t(`occasion.subtitles.${occasion.title}`)}
+            cta={t("occasion.choose")}
             image={occasion.image}
             onSelect={() => handleSelect(occasion)}
           />

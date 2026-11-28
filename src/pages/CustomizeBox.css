@@ -46,7 +46,7 @@
   display: flex; justify-content: space-between; align-items: baseline;
   margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(184, 148, 90, 0.2);
 }
-.sum-total strong { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+.sum-total strong { font-family: var(--font-display); font-size: 1.6rem; }
 
 .cart-btn {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;
@@ -81,14 +81,14 @@
 
 .note-card {
   width: 100%; max-width: 380px; padding: 34px 32px; border-radius: 6px;
-  background: #fffdf9; text-align: center;
+  background: #fffdf9; color: #3e2723; text-align: center;
   box-shadow: 0 20px 45px rgba(62, 39, 35, 0.12);
   border-top: 3px solid var(--gold); transform: rotate(-1.5deg);
 }
 .note-occ { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.note-to { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; margin: 14px 0 10px; }
+.note-to { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; margin: 14px 0 10px; }
 .note-msg { font-weight: 300; line-height: 1.7; min-height: 50px; word-wrap: break-word; opacity: 0.85; }
-.note-sign { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.9rem; color: var(--gold); margin-top: 18px; }
+.note-sign { font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--gold); margin-top: 18px; }
 
 .custom-empty { text-align: center; padding: 120px 6%; }
 .custom-empty h2 { font-size: 2rem; font-weight: 500; }
@@ -108,3 +108,7 @@
   .custom-layout { gap: 40px; }
   .note-card { padding: 28px 22px; }
 }
+
+[dir="rtl"] .ribbon-dot { padding: 8px 8px 8px 18px; }
+[dir="rtl"] .cart-btn:hover span { transform: translateX(-5px); }
+[dir="rtl"] .note-card { transform: rotate(1.5deg); }

@@ -2,10 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import OrderCard from "../components/OrderCard";
 import { getOrders, saveOrders } from "../utils/storage";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./MyOrders.css";
 
 export default function MyOrders() {
   const navigate = useNavigate();
+  const { t } = useSettings();
   const [orders, setOrders] = useState(getOrders);
 
   const deleteOrder = (id) => {
@@ -17,13 +20,16 @@ export default function MyOrders() {
   return (
     <section className="orders">
       <header className="orders-head">
-        <span className="orders-tag">Your History</span>
+        <span className="orders-tag">{t("orders.tag")}</span>
         <h1>
-          My <em>Orders</em>
+          {t("orders.title1")}
+          <em>{t("orders.title2")}</em>
         </h1>
         {orders.length > 0 && (
           <p>
-            {orders.length} sweet {orders.length > 1 ? "gifts" : "gift"} so far
+            {orders.length > 1
+              ? t("orders.count", { n: orders.length })
+              : t("orders.countOne")}
           </p>
         )}
       </header>
@@ -31,9 +37,11 @@ export default function MyOrders() {
       {orders.length === 0 ? (
         <div className="orders-empty">
           <span>🍫</span>
-          <h2>No orders yet</h2>
-          <p>Your first sweet gift is just a few steps away.</p>
-          <button onClick={() => navigate("/occasion")}>Create a Gift →</button>
+          <h2>{t("orders.emptyTitle")}</h2>
+          <p>{t("orders.emptyText")}</p>
+          <button onClick={() => navigate("/occasion")}>
+            {t("orders.emptyBtn")} <Arrow />
+          </button>
         </div>
       ) : (
         orders.map((o, i) => (

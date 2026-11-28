@@ -16,10 +16,11 @@
 }
 .size-card:hover { transform: translateY(-4px); border-color: var(--gold); }
 .size-card.on { background: var(--brown); color: var(--white); border-color: var(--brown); box-shadow: 0 15px 35px rgba(62, 39, 35, 0.25); }
-.size-num { font-family: 'Playfair Display', serif; font-size: 2rem; }
+.size-num { font-family: var(--font-display); font-size: 2rem; }
 .size-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 .size-price { font-size: 0.75rem; opacity: 0.6; }
 .size-card.on .size-label { color: #e6c99a; }
+[data-theme="dark"] .size-card.on .size-label { color: #8a6a3a; }
 
 /* التقسيم */
 .recs-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
@@ -67,7 +68,7 @@
   display: flex; justify-content: space-between; align-items: baseline;
   margin: 24px 0 18px; padding-top: 18px; border-top: 1px solid rgba(184, 148, 90, 0.2);
 }
-.box-total strong { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+.box-total strong { font-family: var(--font-display); font-size: 1.6rem; }
 
 .box-btn {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;

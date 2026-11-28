@@ -2,16 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { types, flavors, allergens } from "../data/chocolates";
 import { KEYS, getStep, setStep } from "../utils/storage";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./Preferences.css";
-
-const typeInfo = {
-  Dark: "Rich, bold & intense",
-  Milk: "Smooth, creamy & classic",
-  White: "Sweet, soft & delicate",
-};
 
 export default function Preferences() {
   const navigate = useNavigate();
+  const { t, tv } = useSettings();
   // لو رجع من صفحة البوكس، بنرجّعله اختياراته القديمة
   const saved = getStep(KEYS.preferences, {});
   const [step, setQuestion] = useState(0);
@@ -33,24 +30,26 @@ export default function Preferences() {
     {
       title: (
         <>
-          Which chocolate do they <em>love</em>?
+          {t("prefs.q1a")}
+          <em>{t("prefs.q1b")}</em>
+          {t("prefs.q1c")}
         </>
       ),
-      hint: "Pick one",
+      hint: t("prefs.q1hint"),
       body: (
         <div className="type-grid">
-          {types.map((t) => (
+          {types.map((x) => (
             <button
-              key={t}
-              className={`type-card ${t.toLowerCase()} ${type === t ? "on" : ""}`}
+              key={x}
+              className={`type-card ${x.toLowerCase()} ${type === x ? "on" : ""}`}
               onClick={() => {
-                setType(t);
+                setType(x);
                 setTimeout(() => setQuestion(1), 350);
               }}
             >
               <span className="swatch"></span>
-              <h4>{t}</h4>
-              <p>{typeInfo[t]}</p>
+              <h4>{tv(x)}</h4>
+              <p>{t(`prefs.typeInfo.${x}`)}</p>
             </button>
           ))}
         </div>
@@ -60,10 +59,12 @@ export default function Preferences() {
     {
       title: (
         <>
-          Any <em>favorite</em> flavors?
+          {t("prefs.q2a")}
+          <em>{t("prefs.q2b")}</em>
+          {t("prefs.q2c")}
         </>
       ),
-      hint: "Choose as many as you like",
+      hint: t("prefs.q2hint"),
       body: (
         <div className="chips">
           {flavors.map((f, i) => (
@@ -73,7 +74,7 @@ export default function Preferences() {
               className={`chip ${liked.includes(f) ? "on" : ""}`}
               onClick={() => toggle(liked, setLiked, f)}
             >
-              {f}
+              {tv(f)}
             </button>
           ))}
         </div>
@@ -83,10 +84,12 @@ export default function Preferences() {
     {
       title: (
         <>
-          Anything to <em>avoid</em>?
+          {t("prefs.q3a")}
+          <em>{t("prefs.q3b")}</em>
+          {t("prefs.q3c")}
         </>
       ),
-      hint: "Allergies or dislikes. Skip if none",
+      hint: t("prefs.q3hint"),
       body: (
         <div className="chips">
           {allergens.map((a, i) => (
@@ -96,7 +99,7 @@ export default function Preferences() {
               className={`chip avoid ${avoid.includes(a) ? "on" : ""}`}
               onClick={() => toggle(avoid, setAvoid, a)}
             >
-              No {a}
+              {t("prefs.no", { x: tv(a) })}
             </button>
           ))}
         </div>
@@ -112,7 +115,7 @@ export default function Preferences() {
     <section className="prefs">
       <div className="progress">
         <span className="progress-label">
-          Step 02 · Question {step + 1} of {questions.length}
+          {t("prefs.progress", { n: step + 1, total: questions.length })}
         </span>
         <div className="progress-bar">
           <div
@@ -134,14 +137,14 @@ export default function Preferences() {
           style={{ visibility: step ? "visible" : "hidden" }}
           onClick={() => setQuestion(step - 1)}
         >
-          ← Back
+          <Arrow back /> {t("prefs.back")}
         </button>
         <button
           className="next-btn"
           disabled={!q.ready}
           onClick={() => (last ? finish() : setQuestion(step + 1))}
         >
-          {last ? "Show My Matches" : "Continue"} <span>→</span>
+          {last ? t("prefs.finish") : t("prefs.next")} <Arrow />
         </button>
       </div>
     </section>

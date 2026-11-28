@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
+import { ribbons } from "../data/ribbons";
 import { KEYS, getStep, setStep, removeStep } from "../utils/storage";
+import { useSettings } from "../settings/context";
+import Arrow from "../components/Arrow";
 import "./CustomizeBox.css";
 
-const ribbons = [
-  { name: "Gold", color: "#c9a464" },
-  { name: "Blush", color: "#d9a8a0" },
-  { name: "Cocoa", color: "#5a3a30" },
-  { name: "Pearl", color: "#f4ece0" },
-];
 const wrapFee = 1.5;
+const newId = () => Date.now();
 
 export default function CustomizeBox() {
   const navigate = useNavigate();
+  const { t, tv } = useSettings();
   const box = getStep(KEYS.box);
   const occasion = getStep(KEYS.occasion, "");
   const [ribbon, setRibbon] = useState(ribbons[0]);
@@ -23,8 +22,10 @@ export default function CustomizeBox() {
   if (!box) {
     return (
       <section className="custom-empty">
-        <h2>Your box is empty</h2>
-        <button onClick={() => navigate("/occasion")}>Start Building →</button>
+        <h2>{t("custom.empty")}</h2>
+        <button onClick={() => navigate("/occasion")}>
+          {t("custom.start")} <Arrow />
+        </button>
       </section>
     );
   }
@@ -46,7 +47,7 @@ export default function CustomizeBox() {
     const cart = getStep(KEYS.cart, []);
     cart.push({
       ...box,
-      id: Date.now(),
+      id: newId(),
       occasion,
       ribbon: ribbon.name,
       to: to.trim(),
@@ -62,18 +63,20 @@ export default function CustomizeBox() {
   return (
     <section className="custom">
       <header className="custom-head">
-        <span className="custom-step">Step 04</span>
+        <span className="custom-step">{t("custom.step")}</span>
         <h1>
-          The <em>Finishing</em> Touch
+          {t("custom.title1")}
+          <em>{t("custom.title2")}</em>
+          {t("custom.title3")}
         </h1>
-        <p>Wrap it beautifully and add a few words from the heart.</p>
+        <p>{t("custom.text")}</p>
       </header>
 
       <div className="custom-layout">
         {/* الفورم */}
         <div className="custom-form">
           <div className="field">
-            <span className="field-label">Ribbon</span>
+            <span className="field-label">{t("custom.ribbon")}</span>
             <div className="ribbons">
               {ribbons.map((r) => (
                 <button
@@ -85,18 +88,18 @@ export default function CustomizeBox() {
                   onClick={() => setRibbon(r)}
                 >
                   <span></span>
-                  {r.name}
+                  {tv(r.name)}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="field">
-            <label htmlFor="gift-to">To</label>
+            <label htmlFor="gift-to">{t("custom.to")}</label>
             <input
               id="gift-to"
               className="text-field"
-              placeholder="Their name"
+              placeholder={t("custom.toPh")}
               value={to}
               maxLength={30}
               onChange={(e) => setTo(e.target.value)}
@@ -105,41 +108,39 @@ export default function CustomizeBox() {
 
           <div className="field">
             <label htmlFor="gift-msg">
-              Message <small>{message.length}/150</small>
+              {t("custom.message")} <small>{message.length}/150</small>
             </label>
             <textarea
               id="gift-msg"
               className="text-field"
               rows={4}
               maxLength={150}
-              placeholder="Write something sweet..."
+              placeholder={t("custom.messagePh")}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
           </div>
 
           <div className="summary">
-            <h4>
-              {box.label} Box · {box.size} pieces
-            </h4>
+            <h4>{t("custom.boxTitle", { x: tv(box.label), n: box.size })}</h4>
             {summary.map((s, i) => (
               <div key={i} className="sum-row">
-                <span>{s.name}</span>
+                <span>{tv(s.name)}</span>
                 <span>×{s.qty}</span>
               </div>
             ))}
             <div className="sum-row muted">
-              <span>Gift wrapping</span>
+              <span>{t("custom.wrapping")}</span>
               <span>${wrapFee.toFixed(2)}</span>
             </div>
             <div className="sum-total">
-              <span>Total</span>
+              <span>{t("custom.total")}</span>
               <strong>${total.toFixed(2)}</strong>
             </div>
           </div>
 
           <button className="cart-btn" onClick={addToCart}>
-            Add to Cart <span>→</span>
+            {t("custom.addToCart")} <Arrow />
           </button>
         </div>
 
@@ -155,12 +156,12 @@ export default function CustomizeBox() {
           </div>
 
           <div className="note-card">
-            <span className="note-occ">{occasion || "For You"}</span>
-            <p className="note-to">Dear {to || "..."},</p>
-            <p className="note-msg">
-              {message || "Your message will appear here."}
-            </p>
-            <p className="note-sign">With love, Juba Chocolate</p>
+            <span className="note-occ">
+              {occasion ? tv(occasion) : t("custom.forYou")}
+            </span>
+            <p className="note-to">{t("custom.dear", { x: to || "..." })}</p>
+            <p className="note-msg">{message || t("custom.msgPreview")}</p>
+            <p className="note-sign">{t("custom.sign")}</p>
           </div>
         </div>
       </div>

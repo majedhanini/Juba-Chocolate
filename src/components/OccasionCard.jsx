@@ -1,8 +1,10 @@
+import Arrow from "./Arrow";
 import "./OccasionCard.css";
 
 export default function OccasionCard({
   title,
   subtitle,
+  cta,
   image,
   index,
   onSelect,
@@ -25,7 +27,7 @@ export default function OccasionCard({
         <h3>{title}</h3>
         <p>{subtitle}</p>
         <span className="occasion-cta">
-          Choose <span className="cta-arrow">→</span>
+          {cta} <Arrow className="cta-arrow" />
         </span>
       </div>
     </button>

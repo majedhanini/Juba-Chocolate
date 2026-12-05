@@ -12,15 +12,15 @@
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   width: 140px; padding: 20px 10px; border-radius: 22px; cursor: pointer;
   background: var(--white); color: var(--brown);
-  border: 1px solid rgba(184, 148, 90, 0.2); transition: all 0.4s ease;
+  border: 1px solid rgba(var(--accent-rgb), 0.2); transition: all 0.4s ease;
 }
 .size-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-.size-card.on { background: var(--brown); color: var(--white); border-color: var(--brown); box-shadow: 0 15px 35px rgba(62, 39, 35, 0.25); }
+.size-card.on { background: var(--brown); color: var(--white); border-color: var(--brown); box-shadow: 0 15px 35px rgba(var(--ink-rgb), 0.25); }
 .size-num { font-family: var(--font-display); font-size: 2rem; }
 .size-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 .size-price { font-size: 0.75rem; opacity: 0.6; }
-.size-card.on .size-label { color: #e6c99a; }
-[data-theme="dark"] .size-card.on .size-label { color: #8a6a3a; }
+.size-card.on .size-label { color: var(--juba-beige); }
+[data-theme="dark"] .size-card.on .size-label { color: #782c42; }
 
 /* التقسيم */
 .recs-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
@@ -37,15 +37,15 @@
 .box-preview {
   position: sticky; top: 100px;
   background: var(--white); border-radius: 28px; padding: 30px;
-  border: 1px solid rgba(184, 148, 90, 0.2);
-  box-shadow: 0 20px 50px rgba(62, 39, 35, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 20px 50px rgba(var(--ink-rgb), 0.08);
 }
 .box-preview h3 { font-size: 1.4rem; font-weight: 500; }
 .box-count { font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; margin: 4px 0 22px; }
 
 .box-grid {
   display: grid; gap: 10px; padding: 18px; border-radius: 18px;
-  background: linear-gradient(160deg, #4a2f2a, #2b1b18);
+  background: linear-gradient(160deg, #2a4a57, #13262e);
   box-shadow: inset 0 4px 14px rgba(0,0,0,0.4);
 }
 .size-6  { grid-template-columns: repeat(3, 1fr); }
@@ -54,7 +54,7 @@
 
 .slot {
   aspect-ratio: 1; border-radius: 50%; padding: 0; background: transparent;
-  border: 1px dashed rgba(230, 201, 154, 0.3);
+  border: 1px dashed rgba(217, 195, 170, 0.3);
   transition: all 0.3s ease;
 }
 .slot.filled { border: none; cursor: pointer; animation: drop 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); box-shadow: inset -3px -4px 8px rgba(0,0,0,0.25), 0 4px 8px rgba(0,0,0,0.3); }
@@ -66,19 +66,19 @@
 
 .box-total {
   display: flex; justify-content: space-between; align-items: baseline;
-  margin: 24px 0 18px; padding-top: 18px; border-top: 1px solid rgba(184, 148, 90, 0.2);
+  margin: 24px 0 18px; padding-top: 18px; border-top: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 .box-total strong { font-family: var(--font-display); font-size: 1.6rem; }
 
 .surprise-btn {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
   padding: 13px; margin-bottom: 12px; border-radius: 50px;
-  border: 1px dashed rgba(184, 148, 90, 0.6); background: transparent;
+  border: 1px dashed rgba(var(--accent-rgb), 0.6); background: transparent;
   color: var(--gold); font-size: 0.88rem; letter-spacing: 1px;
   transition: all 0.35s ease;
 }
 .surprise-btn svg { font-size: 1.1rem; transition: transform 0.5s ease; }
-.surprise-btn:hover { background: rgba(184, 148, 90, 0.1); border-style: solid; }
+.surprise-btn:hover { background: rgba(var(--accent-rgb), 0.1); border-style: solid; }
 .surprise-btn:hover svg { transform: rotate(72deg) scale(1.15); }
 
 /* القطع بتنزل وحدة ورا التانية لما يكبس فاجئني */

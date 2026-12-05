@@ -20,31 +20,31 @@
 .env-back, .env-front, .env-flap { position: absolute; left: 0; right: 0; }
 .env-back {
   inset: 0; border-radius: 10px;
-  background: linear-gradient(160deg, #5a3a30, #2b1b18);
-  box-shadow: 0 30px 60px rgba(62, 39, 35, 0.3);
+  background: linear-gradient(160deg, #8f3a54, #4a1a29);
+  box-shadow: 0 30px 60px rgba(var(--ink-rgb), 0.3);
 }
 /* الجيبة الأمامية (مثلثات) */
 .env-front {
   inset: 0; z-index: 3; border-radius: 10px; pointer-events: none;
   background:
-    linear-gradient(to top right, #4a2f2a 49.5%, transparent 50%) left / 50% 100% no-repeat,
-    linear-gradient(to top left, #4a2f2a 49.5%, transparent 50%) right / 50% 100% no-repeat,
-    linear-gradient(to top, #3a241d 0%, #3a241d 52%, transparent 52.5%);
+    linear-gradient(to top right, #782c42 49.5%, transparent 50%) left / 50% 100% no-repeat,
+    linear-gradient(to top left, #782c42 49.5%, transparent 50%) right / 50% 100% no-repeat,
+    linear-gradient(to top, #5e2236 0%, #5e2236 52%, transparent 52.5%);
 }
 /* الغطا */
 .env-flap {
   top: 0; height: 120px; z-index: 4;
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(180deg, #6b4638, #4a2f2a);
+  background: linear-gradient(180deg, #9a4560, #782c42);
   transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1), z-index 0s 0.4s;
 }
 .env-seal {
   position: absolute; z-index: 5; top: 96px; left: 50%;
   width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at 35% 30%, #e6c99a, var(--ribbon));
-  color: #3e2723; font-family: var(--font-display); font-size: 1.3rem;
+  background: radial-gradient(circle at 35% 30%, var(--juba-beige), var(--ribbon));
+  color: #1c3640; font-family: var(--font-display); font-size: 1.3rem;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
@@ -54,14 +54,14 @@
   position: absolute; z-index: 2; left: 18px; right: 18px; top: 14px;
   min-height: 180px; padding: 26px 22px;
   display: flex; flex-direction: column; justify-content: center; gap: 10px;
-  background: #fffdf9; color: #3e2723; border-radius: 6px;
-  border-top: 3px solid var(--gold);
+  background: #fbf6ee; color: #1c3640; border-radius: 6px;
+  border-top: 3px solid var(--juba-burgundy);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
 }
 .gm-to { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; }
 .gm-msg { font-size: 1rem; font-weight: 300; line-height: 1.8; word-wrap: break-word; }
-.gm-from { font-family: var(--font-display); font-style: italic; color: var(--gold); font-size: 0.95rem; }
+.gm-from { font-family: var(--font-display); font-style: italic; color: var(--juba-burgundy); font-size: 0.95rem; }
 
 /* الفتح */
 .envelope.opened .env-flap { transform: rotateX(180deg); z-index: 1; }

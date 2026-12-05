@@ -22,7 +22,7 @@
   display: flex; align-items: center; gap: 10px;
   padding: 8px 18px 8px 8px; border-radius: 50px; cursor: pointer;
   background: var(--white); color: var(--brown); font-size: 0.85rem;
-  border: 1px solid rgba(184, 148, 90, 0.2); transition: all 0.3s;
+  border: 1px solid rgba(var(--accent-rgb), 0.2); transition: all 0.3s;
 }
 .ribbon-dot span { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
 .ribbon-dot:hover { border-color: var(--gold); }
@@ -30,21 +30,21 @@
 
 .text-field {
   width: 100%; padding: 16px 20px; border-radius: 16px; resize: none;
-  border: 1px solid rgba(184, 148, 90, 0.25); background: var(--white);
+  border: 1px solid rgba(var(--accent-rgb), 0.25); background: var(--white);
   color: var(--brown); font-size: 0.95rem; outline: none; transition: all 0.3s;
 }
-.text-field:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.12); }
+.text-field:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12); }
 
 .summary {
   background: var(--white); border-radius: 22px; padding: 24px 26px;
-  border: 1px solid rgba(184, 148, 90, 0.18); margin-bottom: 26px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18); margin-bottom: 26px;
 }
 .summary h4 { font-size: 1.15rem; font-weight: 500; margin-bottom: 14px; }
 .sum-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 5px 0; }
 .sum-row.muted { opacity: 0.6; }
 .sum-total {
   display: flex; justify-content: space-between; align-items: baseline;
-  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(184, 148, 90, 0.2);
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 .sum-total strong { font-family: var(--font-display); font-size: 1.6rem; }
 
@@ -52,7 +52,7 @@
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;
   padding: 17px; border: none; border-radius: 50px; cursor: pointer;
   background: var(--brown); color: var(--white); font-size: 0.95rem; letter-spacing: 1px;
-  box-shadow: 0 12px 30px rgba(62, 39, 35, 0.2); transition: all 0.35s ease;
+  box-shadow: 0 12px 30px rgba(var(--ink-rgb), 0.2); transition: all 0.35s ease;
 }
 .cart-btn span { transition: transform 0.3s; }
 .cart-btn:hover { background: var(--gold); transform: translateY(-3px); }
@@ -66,10 +66,10 @@
   position: absolute; left: 50%; transform: translateX(-50%);
   background:
     linear-gradient(90deg, transparent 44%, var(--ribbon) 44%, var(--ribbon) 56%, transparent 56%),
-    linear-gradient(160deg, #4a2f2a, #2b1b18);
+    linear-gradient(160deg, #823049, #4a1a29);
   transition: background 0.5s ease;
 }
-.gift-body { bottom: 0; width: 220px; height: 150px; border-radius: 6px 6px 14px 14px; box-shadow: 0 30px 50px rgba(62, 39, 35, 0.3); }
+.gift-body { bottom: 0; width: 220px; height: 150px; border-radius: 6px 6px 14px 14px; box-shadow: 0 30px 50px rgba(var(--ink-rgb), 0.3); }
 .gift-lid { top: 15px; width: 240px; height: 40px; border-radius: 8px; z-index: 2; box-shadow: 0 6px 12px rgba(0,0,0,0.25); }
 .bow { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 3; width: 90px; height: 40px; }
 .bow span {
@@ -81,14 +81,14 @@
 
 .note-card {
   width: 100%; max-width: 380px; padding: 34px 32px; border-radius: 6px;
-  background: #fffdf9; color: #3e2723; text-align: center;
-  box-shadow: 0 20px 45px rgba(62, 39, 35, 0.12);
-  border-top: 3px solid var(--gold); transform: rotate(-1.5deg);
+  background: #fbf6ee; color: #1c3640; text-align: center;
+  box-shadow: 0 20px 45px rgba(var(--ink-rgb), 0.12);
+  border-top: 3px solid var(--juba-burgundy); transform: rotate(-1.5deg);
 }
-.note-occ { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+.note-occ { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--juba-burgundy); }
 .note-to { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; margin: 14px 0 10px; }
 .note-msg { font-weight: 300; line-height: 1.7; min-height: 50px; word-wrap: break-word; opacity: 0.85; }
-.note-sign { font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--gold); margin-top: 18px; }
+.note-sign { font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--juba-burgundy); margin-top: 18px; }
 
 .custom-empty { text-align: center; padding: 120px 6%; }
 .custom-empty h2 { font-size: 2rem; font-weight: 500; }

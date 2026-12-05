@@ -191,24 +191,3 @@
   .gift3d-scene { --w: 150px; --h: 78px; --top: 200px; width: 290px; height: 340px; }
   .gift3d-note { width: 220px; margin-left: -110px; }
 }
-
-/* ===== نسخة الصفحة الرئيسية ===== */
-.gift3d-wrap.is-hero { margin: 0; }
-.is-hero .gift3d-scene {
-  --w: 210px; --h: 108px; --top: 250px;
-  width: 420px; height: 440px;
-}
-.is-hero .gift3d-drop {
-  animation:
-    giftDrop 1.6s cubic-bezier(0.3, 0.7, 0.3, 1) both,
-    heroFloat 5s ease-in-out 3.4s infinite alternate;
-}
-.is-hero .gift3d-glow { width: 380px; height: 320px; margin-left: -190px; top: calc(var(--top) - 150px); }
-.is-hero .gift3d-shadow { width: 300px; margin-left: -150px; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%); }
-@keyframes heroFloat {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-10px); }
-}
-@media (max-width: 480px) {
-  .is-hero .gift3d-scene { --w: 160px; --h: 84px; --top: 190px; width: 300px; height: 330px; }
-}

@@ -1,96 +1,94 @@
+/* فوتر هادي: كحلي غامق، خط بيج رفيع، وعنابي بس كلمسة */
 .footer {
-  position: relative;
-  background: linear-gradient(115deg, #4a1a29 0%, #6a2539 50%, #782c42 100%);
-  padding: 36px 8% 16px;
-  color: #fbf6ee;
-  overflow: hidden;
+  background: #0f2128;
+  color: rgba(245, 235, 221, 0.78);
+  border-top: 1px solid rgba(217, 195, 170, 0.22);
+  padding: 56px 8% 22px;
 }
-
-.footer::before {
-  content: "";
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
+[data-theme="dark"] .footer { background: #08151a; }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  padding-bottom: 26px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
 }
 
-/* Brand */
 .footer-brand .logo {
-  font-family: var(--font-display);
   font-size: 1.7rem;
-  color: #fbf6ee;
-  margin-bottom: 6px;
+  color: #f5ebdd;
   letter-spacing: 0.5px;
 }
 .footer-brand .logo span { color: var(--juba-beige); }
 
+.footer-rule {
+  display: block;
+  width: 44px; height: 2px;
+  margin: 16px 0 18px;
+  background: var(--juba-burgundy);
+  box-shadow: 18px 0 0 -0.5px rgba(217, 195, 170, 0.5);
+}
+[dir="rtl"] .footer-rule { box-shadow: -18px 0 0 -0.5px rgba(217, 195, 170, 0.5); }
+
 .footer-brand p {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.88rem;
-  color: #D9C3AA;
-  opacity: 0.9;
+  max-width: 320px;
+  font-size: 0.88rem; font-weight: 300; line-height: 1.9;
 }
 
-/* Social Media */
-.footer-social h4 {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #D9C3AA;
-  margin-bottom: 10px;
-  text-align: right;
-  letter-spacing: 1px;
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--juba-beige);
+  margin-bottom: 6px;
 }
+[dir="rtl"] .footer-col h4 { font-size: 0.85rem; }
+.footer-col a:not(.social-icons a) {
+  font-size: 0.88rem; font-weight: 300;
+  color: rgba(245, 235, 221, 0.78);
+  transition: color 0.3s ease;
+}
+.footer-col a:not(.social-icons a):hover { color: #f5ebdd; }
 
-.social-icons {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-}
+.social-icons { display: flex; gap: 10px; }
 .social-icons a {
-  width: 38px; height: 38px;
-  border: 1px solid rgba(217, 195, 170, 0.6);
-  border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: #fbf6ee;
-  background: rgba(251, 246, 238, 0.06);
-  transition: all 0.35s ease;
+  color: #f5ebdd;
+  border: 1px solid rgba(217, 195, 170, 0.35);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 .social-icons a:hover {
-  background: var(--juba-beige);
-  border-color: var(--juba-beige);
-  color: #1c3640;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  background: var(--juba-burgundy);
+  border-color: var(--juba-burgundy);
 }
 
-/* Copyright */
+.footer-tagline {
+  margin-top: 6px;
+  font-family: var(--font-display); font-style: italic;
+  font-size: 0.9rem; color: var(--juba-beige);
+}
+
 .footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(217, 195, 170, 0.14);
   text-align: center;
-  border-top: 1px solid rgba(217, 195, 170, 0.25);
-  padding-top: 14px;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  color: rgba(251, 246, 238, 0.75);
+  font-size: 0.72rem; letter-spacing: 1px;
+  color: rgba(245, 235, 221, 0.5);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
-  .footer { padding: 30px 6% 15px; }
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 22px;
-  }
-  .footer-brand .logo { font-size: 1.5rem; }
-  .footer-social h4 { text-align: center; }
-  .social-icons { justify-content: center; }
+  .footer { padding: 44px 7% 20px; }
+  .footer-content { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .footer-content { grid-template-columns: 1fr; text-align: center; }
+  .footer-rule { margin-inline: auto; }
+  .footer-brand p { margin-inline: auto; }
+  .footer-col { align-items: center; }
 }

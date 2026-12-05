@@ -15,6 +15,8 @@ const en = {
   footer: {
     tagline: "A Little Box, A Lot of Love.",
     follow: "Follow Us",
+    explore: "Explore",
+    about: "Handmade chocolate gifts, wrapped with care for every occasion.",
     rights: "All rights reserved.",
     brand: "Juba",
     brandAccent: "Chocolate",

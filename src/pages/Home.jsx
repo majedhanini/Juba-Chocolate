@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
+import GiftBox3D from "../components/GiftBox3D";
 import "./Home.css";
 
 export default function Home() {
@@ -10,7 +11,6 @@ export default function Home() {
   return (
     <section className="hero">
       <div className="hero-bg"></div>
-      <div className="hero-overlay"></div>
       <div className="hero-frame"></div>
 
       <div className="sparkles">
@@ -31,6 +31,13 @@ export default function Home() {
           <span>{t("home.cta")}</span>
           <Arrow />
         </button>
+      </div>
+
+      {/* علبة جوبا بألوان الشعار بدل الصورة */}
+      <div className="hero-visual" aria-hidden="true">
+        <span className="hero-ring"></span>
+        <GiftBox3D hero hint="" />
+        <span className="hero-plinth"></span>
       </div>
     </section>
   );

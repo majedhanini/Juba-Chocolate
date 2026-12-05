@@ -1,8 +1,8 @@
 .custom { max-width: 1200px; margin: 0 auto; padding: 60px 6% 100px; }
 
 .custom-head { text-align: center; margin-bottom: 55px; animation: rise 0.8s ease backwards; }
-.custom-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.custom-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
+.custom-step { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.custom-head h1 { font-size: var(--title-size); margin: 10px 0 12px; }
 .custom-head h1 em { color: var(--gold); }
 .custom-head p { font-weight: 300; opacity: 0.65; }
 
@@ -13,7 +13,7 @@
 .field { margin-bottom: 30px; }
 .field label, .field-label {
   display: flex; justify-content: space-between; margin-bottom: 12px;
-  font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold);
 }
 .field small { letter-spacing: 1px; opacity: 0.7; }
 
@@ -85,7 +85,7 @@
   box-shadow: 0 20px 45px rgba(var(--ink-rgb), 0.12);
   border-top: 3px solid var(--juba-burgundy); transform: rotate(-1.5deg);
 }
-.note-occ { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--juba-burgundy); }
+.note-occ { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--juba-burgundy); }
 .note-to { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; margin: 14px 0 10px; }
 .note-msg { font-weight: 300; line-height: 1.7; min-height: 50px; word-wrap: break-word; opacity: 0.85; }
 .note-sign { font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--juba-burgundy); margin-top: 18px; }

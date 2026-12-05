@@ -92,7 +92,7 @@
 /* عنوان صغير بين خطين ذهبيين */
 .hero-tag {
   display: inline-flex; align-items: center; gap: 16px;
-  font-size: 0.72rem; letter-spacing: 6px; text-transform: uppercase;
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase;
   color: #D9C3AA;
   margin-bottom: 30px;
 }
@@ -102,9 +102,9 @@
 }
 
 .hero-content h1 {
-  font-size: clamp(3rem, 6.4vw, 5.9rem);
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
   font-weight: 500;
-  line-height: 1.02; letter-spacing: -1px;
+  line-height: 1; letter-spacing: -0.01em;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
 }
 /* الجملة التانية بلون ذهبي فيه لمعة بتمرق ببطء */
@@ -138,7 +138,7 @@
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; gap: 18px;
   padding: 19px 44px;
-  font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase;
+  font-size: 0.78rem; letter-spacing: 0.22em; font-weight: 500; text-transform: uppercase;
   color: #fbf6ee;
   background: rgba(251, 246, 238, 0.06);
   backdrop-filter: blur(6px);
@@ -173,7 +173,7 @@
 
 @media (max-width: 768px) {
   .hero { padding: 80px 8%; text-align: center; justify-content: center; }
-  .hero-tag { letter-spacing: 4px; }
+  .hero-tag { letter-spacing: 0.24em; }
   .hero-tag::after {
     content: ""; width: 42px; height: 1px;
     background: linear-gradient(90deg, #D9C3AA, transparent);
@@ -193,7 +193,7 @@
 [dir="rtl"] .hero-divider { background: linear-gradient(270deg, #D9C3AA, transparent); }
 [dir="rtl"] .hero-btn::before { transform-origin: right; }
 [dir="rtl"] .hero-btn:hover .arrow { transform: translateX(-6px); }
-[dir="rtl"] .hero-content h1 { line-height: 1.35; font-weight: 700; }
+[dir="rtl"] .hero-content h1 { font-size: clamp(2.8rem, 5.6vw, 4.8rem); line-height: 1.4; font-weight: 600; }
 [dir="rtl"] .hero-content h1 em { padding-bottom: 14px; }
 [dir="rtl"] .hero-btn { font-size: 0.95rem; }
 [dir="rtl"] .hero-tag { font-size: 0.85rem; }

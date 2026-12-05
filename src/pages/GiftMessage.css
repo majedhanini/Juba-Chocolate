@@ -4,7 +4,7 @@
   padding: 70px 6% 90px; text-align: center; overflow: hidden;
 }
 .gm-tag {
-  font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold);
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold);
   margin-bottom: 150px; animation: rise 0.8s ease backwards;
 }
 

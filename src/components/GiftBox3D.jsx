@@ -4,7 +4,7 @@ import "./GiftBox3D.css";
 // علبة هدية ثلاثية الأبعاد: بتنزل، بتهتز، الغطا بيفتح،
 // الشوكولاتة بتبين جوا، والرسالة بتطلع منها لفوق
 export default function GiftBox3D({
-  ribbon = "#c9a464",
+  ribbon = "#D9C3AA",
   to,
   message,
   sign,

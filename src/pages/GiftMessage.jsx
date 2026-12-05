@@ -27,7 +27,7 @@ export default function GiftMessage() {
   return (
     <section
       className="gift-page"
-      style={{ "--ribbon": gift.ribbon || "#c9a464" }}
+      style={{ "--ribbon": gift.ribbon || "#D9C3AA" }}
     >
       <span className="gm-tag">
         {gift.occasion ? tv(gift.occasion) : t("gift.forYou")}

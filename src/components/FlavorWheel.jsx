@@ -9,7 +9,7 @@ import "./FlavorWheel.css";
 const SIZE = 320;
 const R = SIZE / 2;
 const slice = 360 / flavors.length;
-const colors = ["#3e2723", "#6b4638", "#a7784f", "#d9b98c"];
+const colors = ["#1c3640", "#782c42", "#2f5361", "#D9C3AA"];
 
 // نقطة على الدائرة (الزاوية من فوق ومع عقارب الساعة)
 const point = (deg, r = R - 6) => {
@@ -80,14 +80,14 @@ export default function FlavorWheel() {
                 <path
                   d={`M${R},${R} L${x1},${y1} A${R - 6},${R - 6} 0 0 1 ${x2},${y2} Z`}
                   fill={fill}
-                  stroke="rgba(230, 201, 154, 0.55)"
+                  stroke="rgba(217, 195, 170, 0.55)"
                   strokeWidth="1.5"
                 />
                 <text
                   x={tx}
                   y={ty}
                   className="wheel-label"
-                  fill={light ? "#3e2723" : "#f6e9d6"}
+                  fill={light ? "#1c3640" : "#f5ebdd"}
                   transform={`rotate(${labelAngle(i)} ${tx} ${ty})`}
                 >
                   {tv(f)}

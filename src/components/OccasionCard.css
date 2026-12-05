@@ -6,9 +6,9 @@
   overflow: hidden;
   cursor: pointer;
   text-align: start;
-  color: #fffcf7;
-  background: linear-gradient(160deg, #e9dccb, #cbb196);
-  box-shadow: 0 20px 45px rgba(62, 39, 35, 0.15);
+  color: #fbf6ee;
+  background: linear-gradient(160deg, #f5ebdd, #D9C3AA);
+  box-shadow: 0 20px 45px rgba(var(--ink-rgb), 0.15);
   animation: cardIn 0.9s ease backwards;
   animation-delay: var(--delay);
   transition: transform 0.5s ease, box-shadow 0.5s ease;
@@ -21,7 +21,7 @@
 
 .occasion-card:hover {
   transform: translateY(-12px);
-  box-shadow: 0 35px 60px rgba(62, 39, 35, 0.28);
+  box-shadow: 0 35px 60px rgba(var(--ink-rgb), 0.28);
 }
 
 .occasion-bg {
@@ -34,29 +34,29 @@
 
 .occasion-shade {
   position: absolute; inset: 0;
-  background: linear-gradient(0deg, rgba(40, 24, 20, 0.88) 0%, rgba(40, 24, 20, 0.25) 50%, transparent 100%);
+  background: linear-gradient(0deg, rgba(15, 33, 40, 0.88) 0%, rgba(15, 33, 40, 0.25) 50%, transparent 100%);
   transition: background 0.5s ease;
 }
 .occasion-card:hover .occasion-shade {
-  background: linear-gradient(0deg, rgba(40, 24, 20, 0.92) 0%, rgba(40, 24, 20, 0.45) 60%, rgba(40, 24, 20, 0.1) 100%);
+  background: linear-gradient(0deg, rgba(15, 33, 40, 0.92) 0%, rgba(15, 33, 40, 0.45) 60%, rgba(15, 33, 40, 0.1) 100%);
 }
 
 /* إطار داخلي ناعم */
 .occasion-card::after {
   content: "";
   position: absolute; inset: 14px;
-  border: 1px solid rgba(255, 252, 247, 0.25);
+  border: 1px solid rgba(251, 246, 238, 0.25);
   border-radius: 20px;
   pointer-events: none;
   transition: border-color 0.5s;
 }
-.occasion-card:hover::after { border-color: rgba(230, 201, 154, 0.7); }
+.occasion-card:hover::after { border-color: rgba(217, 195, 170, 0.7); }
 
 .occasion-number {
   position: absolute; top: 30px; left: 32px;
   font-family: var(--font-display);
   font-size: 0.9rem; letter-spacing: 3px;
-  color: #e6c99a;
+  color: var(--juba-beige);
 }
 
 .occasion-info {
@@ -80,9 +80,9 @@
 .occasion-cta {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
-  color: #e6c99a;
+  color: var(--juba-beige);
   padding-bottom: 4px;
-  border-bottom: 1px solid rgba(230, 201, 154, 0.6);
+  border-bottom: 1px solid rgba(217, 195, 170, 0.6);
 }
 .cta-arrow { transition: transform 0.4s; }
 .occasion-card:hover .cta-arrow { transform: translateX(8px); }

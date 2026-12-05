@@ -15,8 +15,8 @@ export default function GiftQR({ gift }) {
           value={url}
           size={150}
           level="L"
-          bgColor="#fffdf9"
-          fgColor="#3e2723"
+          bgColor="#fbf6ee"
+          fgColor="#1c3640"
           marginSize={2}
         />
       </div>

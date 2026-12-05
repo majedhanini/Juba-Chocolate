@@ -11,20 +11,20 @@
 .cart-item {
   display: flex; gap: 24px; align-items: center;
   background: var(--white); border-radius: 24px; padding: 22px;
-  border: 1px solid rgba(184, 148, 90, 0.15); margin-bottom: 18px;
-  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(var(--ink-rgb), 0.05);
   transition: all 0.4s ease;
   animation: rise 0.7s ease backwards; animation-delay: var(--delay);
 }
-.cart-item:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(62, 39, 35, 0.1); }
+.cart-item:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(var(--ink-rgb), 0.1); }
 
 .ci-box {
   flex-shrink: 0; width: 90px; height: 90px; border-radius: 18px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: linear-gradient(160deg, #4a2f2a, #2b1b18); color: #e6c99a;
+  background: linear-gradient(160deg, #2a4a57, #13262e); color: var(--juba-beige);
   font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
 }
-.ci-box span { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0; color: #fdf9f4; }
+.ci-box span { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0; color: #f5ebdd; }
 
 .ci-info { flex: 1; }
 .ci-info h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 4px; }
@@ -42,17 +42,17 @@
 
 .add-more {
   width: 100%; padding: 18px; border-radius: 24px; cursor: pointer;
-  border: 1px dashed rgba(184, 148, 90, 0.5); background: transparent;
+  border: 1px dashed rgba(var(--accent-rgb), 0.5); background: transparent;
   color: var(--gold); font-size: 0.9rem; letter-spacing: 1px; transition: all 0.3s;
 }
-.add-more:hover { background: rgba(184, 148, 90, 0.08); }
+.add-more:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 /* الدفع */
 .checkout {
   position: sticky; top: 100px;
   background: var(--white); border-radius: 28px; padding: 32px;
-  border: 1px solid rgba(184, 148, 90, 0.2);
-  box-shadow: 0 20px 50px rgba(62, 39, 35, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 20px 50px rgba(var(--ink-rgb), 0.08);
   animation: rise 0.8s ease 0.2s backwards;
 }
 .checkout h3 { font-size: 1.4rem; font-weight: 500; margin-bottom: 22px; }
@@ -61,16 +61,16 @@
 .c-field label { display: block; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
 .c-input {
   width: 100%; padding: 14px 18px; border-radius: 14px; outline: none;
-  border: 1px solid rgba(184, 148, 90, 0.25); background: var(--cream);
+  border: 1px solid rgba(var(--accent-rgb), 0.25); background: var(--cream);
   color: var(--brown); font-size: 0.92rem; transition: all 0.3s;
 }
-.c-input:focus { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 4px rgba(184, 148, 90, 0.12); }
+.c-input:focus { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12); }
 
 .co-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 5px 0; opacity: 0.75; }
 .co-row:first-of-type { margin-top: 10px; }
 .co-total {
   display: flex; justify-content: space-between; align-items: baseline;
-  margin: 12px 0 22px; padding-top: 14px; border-top: 1px solid rgba(184, 148, 90, 0.2);
+  margin: 12px 0 22px; padding-top: 14px; border-top: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 .co-total strong { font-family: var(--font-display); font-size: 1.7rem; }
 

@@ -49,7 +49,7 @@ export default function SharedBox() {
       <div className="sh-layout">
         <div
           className="sh-box"
-          style={{ "--ribbon": ribbon?.color || "#c9a464" }}
+          style={{ "--ribbon": ribbon?.color || "#D9C3AA" }}
         >
           <div className={`box-grid size-${box.size}`}>
             {Array.from({ length: box.size }).map((_, i) => {

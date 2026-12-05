@@ -2,9 +2,9 @@
 .share-box a, .share-box button {
   flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 13px 10px; border-radius: 50px; font-size: 0.85rem;
-  border: 1px solid rgba(184, 148, 90, 0.45); background: transparent; color: var(--brown);
+  border: 1px solid rgba(var(--accent-rgb), 0.45); background: transparent; color: var(--brown);
   transition: all 0.3s ease;
 }
 .share-box svg { font-size: 1.15rem; }
 .sb-wa svg { color: #25d366; }
-.share-box a:hover, .share-box button:hover { border-color: var(--gold); background: rgba(184, 148, 90, 0.08); }
+.share-box a:hover, .share-box button:hover { border-color: var(--gold); background: rgba(var(--accent-rgb), 0.08); }

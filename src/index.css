@@ -1,24 +1,41 @@
+/* ===== ألوان الشعار (ثابتة بالوضعين) =====
+   عنابي (فراولة غامقة) #782c42 · كحلي بترولي #1c3640 · كريمي #f5ebdd · بيج #D9C3AA */
 :root {
-  --cream: #f6eee4;   /* خلفية الصفحة */
-  --brown: #3e2723;   /* لون الكلام والأزرار */
-  --pink: #c9a09a;
-  --pink-dark: #a87c76;
-  --gold: #b8945a;
-  --white: #fdf9f4;   /* خلفية الكروت */
+  --juba-burgundy: #782c42;
+  --juba-burgundy-deep: #4a1a29;
+  --juba-navy: #1c3640;
+  --juba-navy-deep: #0f2128;
+  --juba-cream: #f5ebdd;
+  --juba-beige: #D9C3AA;
+  --juba-paper: #fbf6ee;   /* ورق الكروت والبطاقات */
+
+  /* أسماء المتغيرات القديمة ضلت زي ما هي عشان ما نكسر شي */
+  --cream: #f5ebdd;        /* خلفية الصفحة: كريمي */
+  --white: #fbf6ee;        /* خلفية الكروت: كريمي فاتح */
+  --brown: #1c3640;        /* لون الكلام والأزرار: كحلي */
+  --gold: #782c42;         /* لون التمييز: عنابي */
+  --pink: #D9C3AA;         /* بيج */
+  --pink-dark: #8e3a52;    /* أخطاء وحذف: عنابي أفتح */
+
+  /* للشفافيات: rgba(var(--accent-rgb), 0.2) */
+  --accent-rgb: 120, 44, 66;
+  --ink-rgb: 28, 54, 64;
 
   --font-display: 'Playfair Display', 'Amiri', serif;
   --font-body: 'Poppins', 'Tajawal', sans-serif;
   color-scheme: light;
 }
 
-/* ===== الوضع الداكن: بني شوكولاتة + ذهبي ===== */
+/* ===== الوضع الداكن: كحلي بترولي + بيج وعنابي ===== */
 [data-theme="dark"] {
-  --cream: #160e0b;
-  --white: #221713;
-  --brown: #f1e5d4;
-  --pink: #c99a92;
-  --pink-dark: #d4a59d;
-  --gold: #c9a46a;
+  --cream: #0f2128;        /* خلفية: كحلي غامق */
+  --white: #1c3640;        /* كروت: كحلي الشعار */
+  --brown: #f5ebdd;        /* كلام وأزرار: كريمي */
+  --gold: #D9C3AA;         /* تمييز: بيج (العنابي غامق كتير على الكحلي) */
+  --pink: #a8566d;
+  --pink-dark: #e3a5b5;
+  --accent-rgb: 217, 195, 170;
+  --ink-rgb: 0, 0, 0;
   color-scheme: dark;
 }
 
@@ -68,7 +85,7 @@ a {
 
 img { max-width: 100%; display: block; }
 
-::selection { background: var(--pink); color: var(--white); }
+::selection { background: var(--gold); color: var(--white); }
 
 /* إطار واضح لما يتنقل بالكيبورد */
 :focus-visible {

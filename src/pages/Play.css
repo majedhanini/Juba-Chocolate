@@ -11,8 +11,8 @@
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
   width: min(440px, 100%); margin: 0 auto 50px; padding: 5px;
   border-radius: 50px; background: var(--white);
-  border: 1px solid rgba(184, 148, 90, 0.25);
-  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  box-shadow: 0 10px 30px rgba(var(--ink-rgb), 0.06);
 }
 .play-tabs button {
   position: relative; z-index: 1;
@@ -37,7 +37,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 15px 32px; border: none; border-radius: 50px;
   background: var(--brown); color: var(--white); font-size: 0.9rem; letter-spacing: 1px;
-  box-shadow: 0 12px 30px rgba(62, 39, 35, 0.18); transition: all 0.35s ease;
+  box-shadow: 0 12px 30px rgba(var(--ink-rgb), 0.18); transition: all 0.35s ease;
 }
 .play-btn:hover { background: var(--gold); transform: translateY(-3px); }
 .play-link {

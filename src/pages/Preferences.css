@@ -10,10 +10,10 @@
 .progress-label {
   font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
 }
-.progress-bar { height: 2px; background: rgba(62, 39, 35, 0.1); margin-top: 12px; border-radius: 2px; }
+.progress-bar { height: 2px; background: rgba(var(--ink-rgb), 0.1); margin-top: 12px; border-radius: 2px; }
 .progress-bar div {
   height: 100%; border-radius: 2px;
-  background: linear-gradient(90deg, #e6c99a, var(--gold));
+  background: linear-gradient(90deg, var(--juba-beige), var(--gold));
   transition: width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -33,21 +33,21 @@
 /* كروت النوع */
 .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .type-card {
-  background: var(--white); border: 1px solid rgba(184, 148, 90, 0.18);
+  background: var(--white); border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: 26px; padding: 40px 20px 34px; cursor: pointer;
   color: var(--brown); transition: all 0.45s ease;
-  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
+  box-shadow: 0 10px 30px rgba(var(--ink-rgb), 0.05);
   animation: rise 0.7s ease backwards;
 }
 .type-card:nth-child(2) { animation-delay: 0.1s; }
 .type-card:nth-child(3) { animation-delay: 0.2s; }
-.type-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(62, 39, 35, 0.12); }
-.type-card.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 148, 90, 0.25), 0 25px 50px rgba(62, 39, 35, 0.12); }
+.type-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(var(--ink-rgb), 0.12); }
+.type-card.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25), 0 25px 50px rgba(var(--ink-rgb), 0.12); }
 
 .swatch {
   display: block; width: 70px; height: 70px; margin: 0 auto 22px;
   border-radius: 50%; transition: transform 0.5s ease;
-  box-shadow: inset -6px -8px 14px rgba(0,0,0,0.18), 0 10px 20px rgba(62,39,35,0.15);
+  box-shadow: inset -6px -8px 14px rgba(0,0,0,0.18), 0 10px 20px rgba(var(--ink-rgb),0.15);
 }
 .type-card:hover .swatch, .type-card.on .swatch { transform: scale(1.1) rotate(-8deg); }
 .dark .swatch  { background: radial-gradient(circle at 35% 30%, #6b4235, #2b1b18); }
@@ -62,14 +62,14 @@
 .chip {
   padding: 13px 28px; border-radius: 50px; cursor: pointer;
   background: var(--white); color: var(--brown);
-  border: 1px solid rgba(184, 148, 90, 0.25);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
   font-size: 0.92rem; transition: all 0.35s ease;
   animation: rise 0.6s ease backwards;
 }
 .chip:nth-child(n) { animation-delay: calc(0.05s * var(--n, 1)); }
 .chip:hover { border-color: var(--gold); transform: translateY(-3px); }
 .chip.on { background: var(--brown); color: var(--white); border-color: var(--brown); }
-.chip.on::before { content: "✓  "; color: #e6c99a; }
+.chip.on::before { content: "✓  "; color: var(--juba-beige); }
 .chip.avoid.on { background: var(--pink-dark); border-color: var(--pink-dark); }
 .chip.avoid.on::before { content: "✕  "; color: var(--white); }
 
@@ -85,7 +85,7 @@
   padding: 16px 40px; border: none; border-radius: 50px; cursor: pointer;
   background: var(--brown); color: var(--white);
   font-size: 0.9rem; letter-spacing: 1px;
-  box-shadow: 0 12px 30px rgba(62, 39, 35, 0.2);
+  box-shadow: 0 12px 30px rgba(var(--ink-rgb), 0.2);
   transition: all 0.4s ease;
 }
 .next-btn span { transition: transform 0.3s; }

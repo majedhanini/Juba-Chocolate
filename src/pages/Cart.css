@@ -1,8 +1,8 @@
 .cart { max-width: 1200px; margin: 0 auto; padding: 60px 6% 100px; }
 
 .cart-head { text-align: center; margin-bottom: 50px; animation: rise 0.8s ease backwards; }
-.cart-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.cart-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin-top: 10px; }
+.cart-step { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.cart-head h1 { font-size: var(--title-size); margin-top: 10px; }
 .cart-head h1 em { color: var(--gold); }
 
 .cart-layout { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
@@ -58,7 +58,7 @@
 .checkout h3 { font-size: 1.4rem; font-weight: 500; margin-bottom: 22px; }
 
 .c-field { margin-bottom: 16px; }
-.c-field label { display: block; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.c-field label { display: block; font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
 .c-input {
   width: 100%; padding: 14px 18px; border-radius: 14px; outline: none;
   border: 1px solid rgba(var(--accent-rgb), 0.25); background: var(--cream);

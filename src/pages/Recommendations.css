@@ -1,8 +1,8 @@
 .recs { max-width: 1300px; margin: 0 auto; padding: 60px 5% 100px; }
 
 .recs-head { text-align: center; margin-bottom: 45px; animation: rise 0.8s ease backwards; }
-.recs-step { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.recs-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
+.recs-step { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.recs-head h1 { font-size: var(--title-size); margin: 10px 0 12px; }
 .recs-head h1 em { color: var(--gold); }
 .recs-head p { font-weight: 300; opacity: 0.65; }
 

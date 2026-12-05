@@ -8,7 +8,7 @@
 /* شريط التقدم */
 .progress { margin-bottom: 70px; }
 .progress-label {
-  font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold);
 }
 .progress-bar { height: 2px; background: rgba(var(--ink-rgb), 0.1); margin-top: 12px; border-radius: 2px; }
 .progress-bar div {
@@ -24,8 +24,8 @@
   font-size: 1.1rem; color: var(--gold);
 }
 .question h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 500;
-  margin: 10px 0 12px; line-height: 1.2;
+  font-size: var(--title-size);
+  margin: 10px 0 12px;
 }
 .question h1 em { color: var(--gold); }
 .q-hint { font-weight: 300; opacity: 0.6; margin-bottom: 50px; font-size: 0.95rem; }

@@ -79,7 +79,7 @@
 
 .occasion-cta {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase;
   color: var(--juba-beige);
   padding-bottom: 4px;
   border-bottom: 1px solid rgba(217, 195, 170, 0.6);

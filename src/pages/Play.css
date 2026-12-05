@@ -1,8 +1,8 @@
 .play { max-width: 1000px; margin: 0 auto; padding: 60px 6% 100px; }
 
 .play-head { text-align: center; margin-bottom: 40px; animation: rise 0.8s ease backwards; }
-.play-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.play-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 12px; }
+.play-tag { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.play-head h1 { font-size: var(--title-size); margin: 10px 0 12px; }
 .play-head h1 em { color: var(--gold); }
 .play-head p { font-weight: 300; opacity: 0.65; max-width: 480px; margin: 0 auto; line-height: 1.7; }
 

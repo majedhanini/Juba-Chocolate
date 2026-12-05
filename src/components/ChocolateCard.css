@@ -21,7 +21,7 @@
 .qty-badge { inset-inline-end: 14px; background: var(--gold); color: var(--white); animation: popIn 0.35s ease; }
 
 .choco-info { padding: 20px 22px 22px; }
-.choco-type { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.choco-type { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
 .choco-info h3 { font-size: 1.25rem; font-weight: 500; margin: 6px 0 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .tags span { font-size: 0.72rem; padding: 4px 12px; border-radius: 50px; background: rgba(var(--accent-rgb), 0.12); }

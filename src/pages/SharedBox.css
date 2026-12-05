@@ -2,8 +2,8 @@
 
 .shared { max-width: 960px; margin: 0 auto; padding: 60px 6% 100px; min-height: calc(100vh - 70px); }
 .sh-head { text-align: center; margin-bottom: 50px; animation: rise 0.8s ease backwards; }
-.sh-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.sh-head h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 500; margin: 10px 0 12px; }
+.sh-tag { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.sh-head h1 { font-size: var(--title-size); margin: 10px 0 12px; }
 .sh-head h1 em { color: var(--gold); }
 .sh-head p { font-weight: 300; opacity: 0.65; }
 

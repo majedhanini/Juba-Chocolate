@@ -21,8 +21,15 @@
   --accent-rgb: 120, 44, 66;
   --ink-rgb: 28, 54, 64;
 
-  --font-display: 'Playfair Display', 'Amiri', serif;
-  --font-body: 'Poppins', 'Tajawal', sans-serif;
+  /* الخطوط (معرّفة بـ fonts.css) */
+  --font-display: 'Juba Serif', 'Juba Arabic Display', Georgia, serif;
+  --font-body: 'Juba Sans', 'Juba Arabic', system-ui, sans-serif;
+
+  /* مقاسات موحّدة لكل الموقع */
+  --title-size: clamp(2.6rem, 5.4vw, 3.9rem);   /* عنوان الصفحة */
+  --eyebrow-size: 0.7rem;                       /* الكلمة الصغيرة فوق العنوان */
+  --eyebrow-track: 0.32em;
+  --text-lh: 1.75;
   color-scheme: light;
 }
 
@@ -41,12 +48,15 @@
 
 /* ===== العربي ===== */
 [dir="rtl"] {
-  --font-display: 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Tajawal', 'Poppins', sans-serif;
+  --font-display: 'Juba Arabic Display', 'Juba Serif', serif;
+  --font-body: 'Juba Arabic', 'Juba Sans', system-ui, sans-serif;
+  --title-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  --eyebrow-size: 0.9rem;
+  --text-lh: 1.9;
 }
 /* الحروف العربية لازم تضل موصولة، والمائل مش حلو بالعربي */
 [dir="rtl"] body * { letter-spacing: 0 !important; }
-[dir="rtl"] em, [dir="rtl"] i { font-style: normal; }
+[dir="rtl"] body * { font-style: normal !important; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -54,6 +64,10 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: var(--text-lh);
+  text-rendering: optimizeLegibility;
   background: var(--cream);
   color: var(--brown);
   transition: background-color 0.5s ease, color 0.5s ease;
@@ -70,7 +84,15 @@ main { flex: 1; }
 
 h1, h2, h3, h4, .logo {
   font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
 }
+/* العناوين العربية: أتقل شوي ومسافة سطور أوسع عشان الحركات والنقط */
+[dir="rtl"] :is(h1, h2, h3, h4) { font-weight: 600; line-height: 1.5; }
+[dir="rtl"] .logo { font-weight: 600; }
+p { text-wrap: pretty; }
+:is(h1, h2, h3) { text-wrap: balance; }
 
 button, input, textarea, select {
   font-family: inherit;

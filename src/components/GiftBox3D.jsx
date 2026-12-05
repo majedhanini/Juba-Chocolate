@@ -9,11 +9,12 @@ export default function GiftBox3D({
   message,
   sign,
   hint,
+  hero = false, // نسخة الصفحة الرئيسية: علبة أكبر بدون رسالة
 }) {
   const [play, setPlay] = useState(0); // كل ما يتغير بنعيد الحركة
 
   return (
-    <div className="gift3d-wrap">
+    <div className={`gift3d-wrap${hero ? " is-hero" : ""}`}>
       <button
         key={play}
         type="button"
@@ -63,13 +64,15 @@ export default function GiftBox3D({
         </span>
 
         {/* الرسالة بتطلع من العلبة */}
-        <span className="gift3d-note">
-          {to && <span className="gn-to">{to}</span>}
-          <span className="gn-msg">{message}</span>
-          <span className="gn-sign">{sign}</span>
-        </span>
+        {!hero && (
+          <span className="gift3d-note">
+            {to && <span className="gn-to">{to}</span>}
+            <span className="gn-msg">{message}</span>
+            <span className="gn-sign">{sign}</span>
+          </span>
+        )}
       </button>
-      <p className="gift3d-hint">{hint}</p>
+      {!hero && <p className="gift3d-hint">{hint}</p>}
     </div>
   );
 }

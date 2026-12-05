@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
-import GiftBox3D from "../components/GiftBox3D";
 import "./Home.css";
 
 export default function Home() {
@@ -33,11 +32,10 @@ export default function Home() {
         </button>
       </div>
 
-      {/* علبة جوبا بألوان الشعار بدل الصورة */}
+      {/* صورة الشوكولاتة بإطار مقوّس */}
       <div className="hero-visual" aria-hidden="true">
-        <span className="hero-ring"></span>
-        <GiftBox3D hero hint="" />
-        <span className="hero-plinth"></span>
+        <span className="hero-arch-frame"></span>
+        <img className="hero-photo" src="/images/hero-chocolate.jpg" alt="" />
       </div>
     </section>
   );

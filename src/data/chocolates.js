@@ -1,6 +1,6 @@
 export const types = ["Dark", "Milk", "White"];
 export const flavors = ["Hazelnut", "Almond", "Coconut"];
-export const categories = ["Bars", "Dates", "Printed"];
+export const categories = ["Bars", "Dates", "Printed", "Spoons"];
 
 // جمل جاهزة للحلوى المطبوعة (الزبون بيقدر يكتب غيرها)
 export const printIdeas = {
@@ -136,5 +136,24 @@ export const chocolates = [
       occasion,
     })),
     image: `/images/printed/${designs[0][0]}.jpg`,
+  })),
+  // ملاعق شوكولاتة 25 غ (حليب، داكنة، بيضاء)
+  ...[
+    ["Milk", 401, ["trio"]],
+    ["Dark", 402, ["trio"]],
+    ["White", 403, ["white", "trio"]],
+  ].map(([type, id, files]) => ({
+    id,
+    name: `${type} Chocolate Spoon`,
+    category: "Spoons",
+    type,
+    weight: 25,
+    flavors: [],
+    allergens: type === "Dark" ? [] : ["Lactose"],
+    sweetness: type === "Dark" ? 1 : type === "Milk" ? 3 : 4,
+    price: 2.0,
+    occasions: "all",
+    image: `/images/spoons/${files[0]}.jpg`,
+    designs: files.map((f) => ({ image: `/images/spoons/${f}.jpg` })),
   })),
 ];

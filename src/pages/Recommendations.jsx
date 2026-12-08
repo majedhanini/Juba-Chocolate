@@ -100,7 +100,8 @@ export default function Recommendations() {
 
   // بكجات التمر الجاهزة: مشكّلة فبتطلع مع أي نوع،
   // بس بتختفي لو فيها مكوّن ممنوع أو ما طابقت البحث
-  const packs = packages
+  // وبتطلع بس مع "الكل" أو "تمر"، مش مع الألواح أو المطبوعة
+  const packs = (!cat || cat === "Dates" ? packages : [])
     .filter((p) => !p.allergens.some((a) => prefs.avoid?.includes(a)))
     .filter((p) =>
       hit([p.name, tv(p.name), "Dates", tv("Dates"), "package", "بكج", "هدية"]),

@@ -295,6 +295,11 @@ export const arValues = {
   Rectangle: "مستطيل",
   Square: "مربع",
   Cube: "مكعب",
+  // الملاعق
+  Spoons: "ملاعق",
+  "Milk Chocolate Spoon": "ملعقة شوكولاتة بالحليب",
+  "Dark Chocolate Spoon": "ملعقة شوكولاتة داكنة",
+  "White Chocolate Spoon": "ملعقة شوكولاتة بيضاء",
   // التمر
   "Almond-Stuffed Milk Date": "تمر حليب محشي لوز",
   "White Chocolate Date": "تمر شوكولاتة بيضاء",

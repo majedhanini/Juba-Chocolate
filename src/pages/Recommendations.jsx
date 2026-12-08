@@ -53,9 +53,13 @@ export default function Recommendations() {
   // بنعرض بس النوع اللي اختاره (داكنة / بالحليب / بيضاء)
   // وبنشيل اللي فيها مكونات ممنوعة، والباقي مرتب حسب المطابقة
   const results = chocolates
-    // الحلوى المطبوعة بتطلع مع كل الأنواع لأنها عن الكلمة المطبوعة مش النوع
+    // الحلوى المطبوعة وبعض القطع (anyType) بتطلع مع كل الأنواع
     .filter(
-      (c) => !prefs.type || c.type === prefs.type || c.category === "Printed",
+      (c) =>
+        !prefs.type ||
+        c.type === prefs.type ||
+        c.category === "Printed" ||
+        c.anyType,
     )
     // أصناف خاصة بمناسبة معينة (تخرّج، مواليد) بتطلع بس فيها
     .filter((c) => c.occasions === "all" || c.occasions.includes(occasion))

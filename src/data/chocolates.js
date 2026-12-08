@@ -292,6 +292,8 @@ export const chocolates = [
     sweetness: type === "Dark" ? 1 : type === "Milk" ? 3 : 4,
     price: 1.0,
     occasions,
+    // النيوتيلا واللوز والبندق وجوز الهند والبسكويت بيطلعوا مع كل الأنواع
+    anyType: type === "Milk",
     image: `/images/pieces/${file}.jpg`,
   })),
 ];

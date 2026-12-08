@@ -131,6 +131,74 @@ const en = {
     empty: "Your box is empty",
     start: "Start Building",
   },
+  wrap: {
+    label: "{x} wrapping",
+    classic: "Juba Classic",
+    ideasLabel: "Quick ideas:",
+    Graduation: {
+      title: "Congrats, Graduate",
+      ideas: [
+        "So proud of you, the best is yet to come",
+        "All that hard work paid off",
+        "Congrats Grad",
+      ],
+    },
+    Birthday: {
+      title: "Happy Birthday",
+      ideas: [
+        "Another year sweeter",
+        "Wishing you a year full of joy",
+        "Happy Birthday 🎂",
+      ],
+    },
+    Anniversary: {
+      title: "Happy Anniversary",
+      ideas: [
+        "Here's to many more years together",
+        "Loving you more every day",
+        "You're my favorite day",
+      ],
+    },
+    "Newborn Visit": {
+      title: "Welcome, Little One",
+      ideas: [
+        "Congratulations on your little one",
+        "Welcome to the world",
+        "Wishing your family endless joy",
+      ],
+    },
+    "Get Well Visit": {
+      title: "Get Well Soon",
+      ideas: [
+        "Wishing you a speedy recovery",
+        "Sending you warm thoughts",
+        "Feel better soon",
+      ],
+    },
+    "Family Visit": {
+      title: "For Our Dear Family",
+      ideas: [
+        "A little something sweet for you",
+        "Thank you for having us",
+        "For the sweetest family",
+      ],
+    },
+    Celebrations: {
+      title: "Congratulations",
+      ideas: [
+        "Your joy is our joy",
+        "Wishing you a lifetime of happiness",
+        "Cheers to this moment",
+      ],
+    },
+    default: {
+      title: "A Gift From the Heart",
+      ideas: [
+        "Something sweet for someone sweeter",
+        "Made with love, just for you",
+      ],
+    },
+  },
   viewer: {
     open: "View {x} in 3D",
     close: "Close",

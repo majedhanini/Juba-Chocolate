@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
 import { ribbons } from "../data/ribbons";
+import { themeFor } from "../data/wrapThemes";
 import { KEYS, getStep, setStep, removeStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import ShareBox from "../components/ShareBox";
+import GiftWrap from "../components/GiftWrap";
 import "./CustomizeBox.css";
 
 const wrapFee = 1.5;
@@ -16,7 +18,13 @@ export default function CustomizeBox() {
   const { t, tv } = useSettings();
   const box = getStep(KEYS.box);
   const occasion = getStep(KEYS.occasion, "");
-  const [ribbon, setRibbon] = useState(ribbons[0]);
+  // التغليف بيتبع المناسبة: تخرج = تغليف تخرج، عيد ميلاد = عيد ميلاد...
+  const theme = themeFor(occasion);
+  const themeRibbons = theme.ribbons.map((n) =>
+    ribbons.find((r) => r.name === n),
+  );
+  const [ribbon, setRibbon] = useState(themeRibbons[0]);
+  const ideas = t(`wrap.${theme.id}.ideas`);
   const [to, setTo] = useState("");
   const [message, setMessage] = useState("");
 
@@ -52,6 +60,7 @@ export default function CustomizeBox() {
       id: newId(),
       occasion,
       ribbon: ribbon.name,
+      wrap: theme.id,
       to: to.trim(),
       message: message.trim(),
       total,
@@ -80,7 +89,7 @@ export default function CustomizeBox() {
           <div className="field">
             <span className="field-label">{t("custom.ribbon")}</span>
             <div className="ribbons">
-              {ribbons.map((r) => (
+              {themeRibbons.map((r) => (
                 <button
                   key={r.name}
                   type="button"
@@ -121,6 +130,21 @@ export default function CustomizeBox() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
+            {Array.isArray(ideas) && (
+              <div className="msg-ideas">
+                <span>{t("wrap.ideasLabel")}</span>
+                {ideas.map((x) => (
+                  <button
+                    key={x}
+                    type="button"
+                    className={message === x ? "on" : ""}
+                    onClick={() => setMessage(x)}
+                  >
+                    {x}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="summary">
@@ -163,21 +187,25 @@ export default function CustomizeBox() {
           />
         </div>
 
-        {/* المعاينة */}
-        <div className="preview">
-          <div className="gift" style={{ "--ribbon": ribbon.color }}>
-            <div className="gift-lid"></div>
-            <div className="gift-body"></div>
-            <div className="bow">
-              <span></span>
-              <span></span>
-            </div>
+        {/* المعاينة: تغليف وبطاقة بشكل المناسبة */}
+        <div
+          className="preview"
+          style={{ "--glow": theme.glow, "--accent": theme.accent }}
+        >
+          <div className="wrap-stage">
+            <GiftWrap theme={theme} ribbon={ribbon.color} />
+            <span className="wrap-chip">
+              {t("wrap.label", {
+                x: occasion ? tv(occasion) : t("wrap.classic"),
+              })}
+            </span>
           </div>
 
-          <div className="note-card">
+          <div className="note-card" key={theme.id}>
             <span className="note-occ">
               {occasion ? tv(occasion) : t("custom.forYou")}
             </span>
+            <h3 className="note-title">{t(`wrap.${theme.id}.title`)}</h3>
             <p className="note-to">{t("custom.dear", { x: to || "..." })}</p>
             <p className="note-msg">{message || t("custom.msgPreview")}</p>
             <p className="note-sign">{t("custom.sign")}</p>

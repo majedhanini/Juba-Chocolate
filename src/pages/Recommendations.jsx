@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { chocolates, categories, printIdeas } from "../data/chocolates";
 import { packages } from "../data/packages";
 import ChocolateCard from "../components/ChocolateCard";
+import ProductViewer from "../components/ProductViewer";
+import { Move3d } from "lucide-react";
 import { KEYS, getStep, setStep } from "../utils/storage";
 import {
   PiSparkleLight,
@@ -107,6 +109,7 @@ export default function Recommendations() {
       hit([p.name, tv(p.name), "Dates", tv("Dates"), "package", "بكج", "هدية"]),
     );
   const [added, setAdded] = useState([]);
+  const [viewPack, setViewPack] = useState(null);
   const addPack = (p) => {
     const cart = getStep(KEYS.cart, []);
     cart.push({
@@ -334,6 +337,14 @@ export default function Recommendations() {
                     role="img"
                     aria-label={tv(p.name)}
                   >
+                    <button
+                      type="button"
+                      className="choco-zoom"
+                      onClick={() => setViewPack(p)}
+                      aria-label={t("viewer.open", { x: tv(p.name) })}
+                    >
+                      <Move3d size={17} strokeWidth={1.7} aria-hidden="true" />
+                    </button>
                     <span className="pack-weight">
                       {t("recs.grams", { n: p.weight })}
                     </span>
@@ -363,6 +374,14 @@ export default function Recommendations() {
             })}
           </div>
         </section>
+      )}
+      {viewPack && (
+        <ProductViewer
+          title={tv(viewPack.name)}
+          views={[viewPack.image]}
+          spin={viewPack.spin}
+          onClose={() => setViewPack(null)}
+        />
       )}
     </section>
   );

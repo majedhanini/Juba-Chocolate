@@ -129,6 +129,16 @@ const en = {
     empty: "Your box is empty",
     start: "Start Building",
   },
+  viewer: {
+    open: "View {x} in 3D",
+    close: "Close",
+    hint: "Drag to move · scroll to zoom",
+    hintSpin: "Drag to spin 360°",
+    view: "View {n}",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    reset: "Reset",
+  },
   cart: {
     step: "Step 05",
     title1: "Your ",

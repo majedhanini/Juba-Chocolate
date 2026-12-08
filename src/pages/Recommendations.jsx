@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { chocolates, categories, printIdeas } from "../data/chocolates";
+import {
+  chocolates,
+  categories,
+  pieceShapes,
+  printIdeas,
+} from "../data/chocolates";
 import { packages } from "../data/packages";
 import ChocolateCard from "../components/ChocolateCard";
 import ProductViewer from "../components/ProductViewer";
@@ -90,8 +95,21 @@ export default function Recommendations() {
   // التصنيف: الكل / ألواح / تمر (بنعرض بس التصنيفات الموجودة بالنتائج)
   const cats = categories.filter((k) => results.some((c) => c.category === k));
   const [cat, setCat] = useState("");
-  const shown = results
-    .filter((c) => !cat || c.category === cat)
+  // القطع الملفوفة: بنجمعها حسب الشكل، وبنقدر نفلتر على شكل واحد
+  const [shape, setShape] = useState("");
+  const pickCat = (k) => {
+    setCat(k);
+    setShape("");
+  };
+  const inCat = results.filter((c) => !cat || c.category === cat);
+  const shapes =
+    cat === "Pieces"
+      ? pieceShapes.filter((s) => inCat.some((c) => c.shape === s))
+      : [];
+  const shapeRank = (c) =>
+    c.category === "Pieces" ? pieceShapes.indexOf(c.shape) : -1;
+  const shown = inCat
+    .filter((c) => !shape || c.shape === shape)
     .filter((c) =>
       hit([
         c.name,
@@ -100,11 +118,13 @@ export default function Recommendations() {
         tv(c.type),
         c.category,
         tv(c.category),
-        ...(c.shape ? [c.shape, tv(c.shape), "مطبوع", "print"] : []),
+        ...(c.shape ? [c.shape, tv(c.shape)] : []),
+        ...(c.category === "Printed" ? ["مطبوع", "print"] : []),
         ...c.flavors,
         ...c.flavors.map(tv),
       ]),
-    );
+    )
+    .sort((a, b) => (cat === "Pieces" ? shapeRank(a) - shapeRank(b) : 0));
 
   // بكجات التمر الجاهزة: مشكّلة فبتطلع مع أي نوع،
   // بس بتختفي لو فيها مكوّن ممنوع أو ما طابقت البحث
@@ -218,9 +238,28 @@ export default function Recommendations() {
                       type="button"
                       className={cat === k ? "on" : ""}
                       aria-pressed={cat === k}
-                      onClick={() => setCat(k)}
+                      onClick={() => pickCat(k)}
                     >
                       {k ? tv(k) : t("recs.all")}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {shapes.length > 1 && (
+                <div
+                  className="recs-cats recs-shapes"
+                  role="group"
+                  aria-label={t("recs.shape")}
+                >
+                  {["", ...shapes].map((k) => (
+                    <button
+                      key={k || "all"}
+                      type="button"
+                      className={shape === k ? "on" : ""}
+                      aria-pressed={shape === k}
+                      onClick={() => setShape(k)}
+                    >
+                      {k ? tv(k) : t("recs.allShapes")}
                     </button>
                   ))}
                 </div>

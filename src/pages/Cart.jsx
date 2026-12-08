@@ -121,6 +121,13 @@ export default function Cart() {
                         { x: tv(item.ribbon) },
                       )}`}
                 </p>
+                {Object.values(item.prints || {}).length > 0 && (
+                  <p className="ci-to">
+                    {t("cart.printed", {
+                      x: Object.values(item.prints).join(" · "),
+                    })}
+                  </p>
+                )}
                 {item.to && (
                   <p className="ci-to">{t("cart.to", { x: item.to })}</p>
                 )}

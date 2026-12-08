@@ -112,3 +112,6 @@
 [dir="rtl"] .ribbon-dot { padding: 8px 8px 8px 18px; }
 [dir="rtl"] .cart-btn:hover span { transform: translateX(-5px); }
 [dir="rtl"] .note-card { transform: rotate(1.5deg); }
+
+/* الجملة المطبوعة تحت اسم الحلوى */
+.sum-print { display: block; font-size: 0.75rem; opacity: 0.7; margin-top: 2px; }

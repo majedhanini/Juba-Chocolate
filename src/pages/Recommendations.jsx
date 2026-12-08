@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { chocolates, categories } from "../data/chocolates";
+import { chocolates, categories, printIdeas } from "../data/chocolates";
 import { packages } from "../data/packages";
 import ChocolateCard from "../components/ChocolateCard";
 import { KEYS, getStep, setStep } from "../utils/storage";
@@ -66,6 +66,10 @@ export default function Recommendations() {
     (saved?.pieces || []).filter((id) => results.some((c) => c.id === id)),
   );
 
+  // الحلوى المطبوعة: الكلمة أو الجملة لكل شكل { id: "نص" }
+  const [prints, setPrints] = useState(saved?.prints || {});
+  const ideas = printIdeas[occasion] || printIdeas.default;
+
   // البحث: بالاسم (عربي وإنجليزي)، النوع، النكهة
   const [query, setQuery] = useState("");
   const norm = (x) =>
@@ -85,6 +89,7 @@ export default function Recommendations() {
         tv(c.type),
         c.category,
         tv(c.category),
+        ...(c.shape ? [c.shape, tv(c.shape), "مطبوع", "print"] : []),
         ...c.flavors,
         ...c.flavors.map(tv),
       ]),
@@ -136,7 +141,19 @@ export default function Recommendations() {
     box.base + pieces.reduce((sum, id) => sum + (findChoco(id)?.price || 0), 0);
 
   const goNext = () => {
-    setStep(KEYS.box, { size: box.size, label: box.label, pieces, total });
+    // بنحفظ بس جمل الأشكال اللي فعلاً بالعلبة
+    const usedPrints = Object.fromEntries(
+      Object.entries(prints).filter(
+        ([id, x]) => x.trim() && pieces.includes(Number(id)),
+      ),
+    );
+    setStep(KEYS.box, {
+      size: box.size,
+      label: box.label,
+      pieces,
+      prints: usedPrints,
+      total,
+    });
     navigate("/customize");
   };
 
@@ -230,6 +247,10 @@ export default function Recommendations() {
                     full={full}
                     onAdd={() => add(c.id)}
                     onRemove={() => remove(c.id)}
+                    occasion={occasion}
+                    ideas={ideas}
+                    printText={prints[c.id] || ""}
+                    onPrintText={(x) => setPrints({ ...prints, [c.id]: x })}
                   />
                 ))}
               </div>

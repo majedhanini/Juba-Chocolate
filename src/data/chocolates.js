@@ -1,6 +1,12 @@
 export const types = ["Dark", "Milk", "White"];
 export const flavors = ["Hazelnut", "Almond", "Coconut"];
-export const categories = ["Bars", "Dates"];
+export const categories = ["Bars", "Dates", "Printed"];
+
+// جمل جاهزة للحلوى المطبوعة (الزبون بيقدر يكتب غيرها)
+export const printIdeas = {
+  Graduation: ["وتحقق ما كان بالأمس حلماً", "مبارك التخرج", "Congrats Grad"],
+  default: ["فلسطين", "غزة", "نابلس", "زعتر وزيت", "Happy Birthday"],
+};
 export const allergens = ["Nuts", "Lactose"];
 
 // منتجات جوبا: ألواح مكسرات 80 غ + تمر مغطّس بالشوكولاتة
@@ -99,4 +105,36 @@ export const chocolates = [
     occasions: "all",
     image: "/images/dates/dark.jpg",
   },
+  // حلوى مطبوعة 23 غ: أربع أشكال، وعليها الكلمة أو الجملة اللي بدك ياها
+  // designs: تصاميم جاهزة للعرض، occasion "Graduation" بيطلع أول بالتخرج
+  ...[
+    [
+      "Round",
+      301,
+      ["round-graduation", "Graduation"],
+      ["round-nablus"],
+      ["round-birthday"],
+    ],
+    ["Rectangle", 302, ["rect-graduation", "Graduation"], ["rect-palestine"]],
+    ["Square", 303, ["square-zaatar"]],
+    ["Cube", 304, ["cube-palestine"], ["cube-gaza"]],
+  ].map(([shape, id, ...designs]) => ({
+    id,
+    name: `${shape} Printed Chocolate`,
+    category: "Printed",
+    shape,
+    type: "White",
+    weight: 23,
+    flavors: [],
+    allergens: ["Lactose"],
+    sweetness: 4,
+    price: 2.0,
+    occasions: "all",
+    printable: true,
+    designs: designs.map(([file, occasion]) => ({
+      image: `/images/printed/${file}.jpg`,
+      occasion,
+    })),
+    image: `/images/printed/${designs[0][0]}.jpg`,
+  })),
 ];

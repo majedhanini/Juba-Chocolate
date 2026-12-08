@@ -295,6 +295,13 @@ export const arValues = {
   Rectangle: "مستطيل",
   Square: "مربع",
   Cube: "مكعب",
+  // الرقائق
+  Thins: "رقائق",
+  "Milk Thin": "رقاقة بالحليب",
+  "Dark Thin": "رقاقة داكنة",
+  "White Thin": "رقاقة بيضاء",
+  "Mint Thin": "رقاقة بالنعنع",
+  "Double Dark Thin": "رقاقة دبل دارك",
   // الزبيب
   Raisins: "زبيب",
   "Milk Chocolate Raisins": "زبيب بالحليب",
@@ -332,6 +339,7 @@ export const arValues = {
   Coffee: "قهوة",
   Orange: "برتقال",
   Coconut: "جوز الهند",
+  Mint: "نعنع",
   Rose: "ورد",
   // مسببات الحساسية
   Nuts: "مكسرات",

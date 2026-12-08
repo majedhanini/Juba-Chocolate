@@ -23,7 +23,9 @@ export default function Preferences() {
     );
 
   const finish = () => {
-    setStep(KEYS.preferences, { type, liked, avoid });
+    // القسم اللي طلع بالعجلة أو الاختبار بنفتح عليه صفحة الاقتراحات
+    const focus = saved.focus || "";
+    setStep(KEYS.preferences, { type, liked, avoid, focus });
     removeStep(KEYS.prefill);
     navigate("/recommendations");
   };

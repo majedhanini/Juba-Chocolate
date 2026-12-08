@@ -94,7 +94,10 @@ export default function Recommendations() {
   const hit = (words) => !q || words.some((x) => norm(x).includes(q));
   // التصنيف: الكل / ألواح / تمر (بنعرض بس التصنيفات الموجودة بالنتائج)
   const cats = categories.filter((k) => results.some((c) => c.category === k));
-  const [cat, setCat] = useState("");
+  // لو جاي من العجلة أو الاختبار، بنفتح على القسم اللي طلعله
+  const [cat, setCat] = useState(() =>
+    cats.includes(prefs.focus) ? prefs.focus : "",
+  );
   // القطع الملفوفة: بنجمعها حسب الشكل، وبنقدر نفلتر على شكل واحد
   const [shape, setShape] = useState("");
   const pickCat = (k) => {

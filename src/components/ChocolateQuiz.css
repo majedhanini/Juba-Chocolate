@@ -59,3 +59,17 @@
   .quiz-result { padding: 36px 22px 28px; }
   .quiz-answer { padding: 16px 18px; }
 }
+
+/* أصناف حقيقية من جوبا بتناسب الأجوبة */
+.qr-picks { margin-bottom: 30px; }
+.qr-picks > span { display: block; font-size: 0.78rem; opacity: 0.6; margin-bottom: 12px; }
+.qr-picks > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.qr-picks figure { margin: 0; animation: rise 0.6s ease backwards; }
+.qr-picks figure:nth-child(2) { animation-delay: 0.1s; }
+.qr-picks figure:nth-child(3) { animation-delay: 0.2s; }
+.qr-picks img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block;
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+.qr-picks figcaption { font-size: 0.82rem; margin-top: 8px; line-height: 1.4; }
+.qr-picks small { display: block; opacity: 0.55; font-size: 0.72rem; }

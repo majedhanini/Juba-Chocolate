@@ -31,6 +31,7 @@ export const chocolates = [
     price: 5.0,
     occasions: "all",
     image: "/images/bars/milk-nuts.jpg",
+    imageFront: "/images/bars/milk-front.jpg",
   },
   {
     id: 103,
@@ -43,5 +44,6 @@ export const chocolates = [
     price: 5.0,
     occasions: "all",
     image: "/images/bars/white-nuts.jpg",
+    imageFront: "/images/bars/white-front.jpg",
   },
 ];

@@ -11,7 +11,7 @@
 .choco-img {
   --img-bg: linear-gradient(160deg, #f5ebdd, #D9C3AA);
   position: relative; height: 240px; overflow: hidden;
-  background: linear-gradient(160deg, #f5ebdd, #D9C3AA) center / cover no-repeat;
+  background: linear-gradient(160deg, #f5ebdd, #D9C3AA);
 }
 .match, .qty-badge {
   position: absolute; top: 14px; padding: 6px 14px; border-radius: 50px;
@@ -43,26 +43,34 @@
 
 [data-theme="dark"] .choco-img { --img-bg: linear-gradient(160deg, #24434f, #13262e); }
 
-/* الوجه الأمامي للوح: بيبين لما تمرق على الكرت أو تركّز عليه */
-.choco-img-front {
+/* اللوح بوجهين: الأمامي سادة، والخلفي مكسرات. بيقلب بزر "اقلب" */
+.choco-img .face {
   position: absolute; inset: 0;
-  background: center / cover no-repeat;
-  opacity: 0; transition: opacity 0.5s ease;
+  background: center / cover no-repeat, var(--img-bg);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.choco-card:hover .choco-img-front,
-.choco-card:focus-within .choco-img-front,
-.choco-card:focus .choco-img-front { opacity: 1; }
+.choco-flip {
+  position: absolute; inset: 0; cursor: pointer;
+  perspective: 1200px;
+}
+.choco-flip .face { transition: transform 0.7s cubic-bezier(0.4, 0.15, 0.2, 1); }
+.choco-flip .face-back { transform: rotateY(180deg); }
+.choco-flip.is-back .face-front { transform: rotateY(-180deg); }
+.choco-flip.is-back .face-back { transform: rotateY(0deg); }
+@media (prefers-reduced-motion: reduce) {
+  .choco-flip .face { transition: none; }
+}
 
 .choco-side {
   position: absolute; bottom: 12px; inset-inline-start: 14px;
-  padding: 5px 12px; border-radius: 50px;
-  font-size: 0.7rem; background: rgba(28, 54, 64, 0.78); color: #f5ebdd;
-  backdrop-filter: blur(6px);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 50px; border: none; cursor: pointer;
+  font: inherit; font-size: 0.72rem; background: rgba(28, 54, 64, 0.8); color: #f5ebdd;
+  backdrop-filter: blur(6px); transition: background 0.25s;
 }
-.choco-side .side-front { display: none; }
-.choco-card:hover .choco-side .side-back,
-.choco-card:focus .choco-side .side-back { display: none; }
-.choco-card:hover .choco-side .side-front,
-.choco-card:focus .choco-side .side-front { display: inline; }
+.choco-side:hover { background: rgba(120, 44, 66, 0.9); }
+.choco-side svg { transition: transform 0.5s ease; }
+.choco-side:hover svg { transform: rotate(180deg); }
+.choco-side .flip-word { opacity: 0.75; }
 
 .tags .tag-weight { background: rgba(var(--ink-rgb), 0.08); font-weight: 500; }

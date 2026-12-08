@@ -90,6 +90,7 @@ const en = {
     clearSearch: "Clear search",
     sideBack: "Back · with nuts",
     sideFront: "Front",
+    flip: "Flip",
     surprise: "Surprise Me",
     chocolate: "{x} Chocolate",
   },

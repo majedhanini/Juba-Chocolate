@@ -89,6 +89,7 @@ const ar = {
     clearSearch: "مسح البحث",
     sideBack: "الخلف · مكسرات",
     sideFront: "الوجه الأمامي",
+    flip: "اقلب",
     match: "تطابق {n}%",
     surprise: "فاجئني",
     chocolate: "شوكولاتة {x}",

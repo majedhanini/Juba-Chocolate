@@ -10,7 +10,7 @@
 
 .choco-img {
   --img-bg: linear-gradient(160deg, #f5ebdd, #D9C3AA);
-  position: relative; height: 190px;
+  position: relative; height: 240px; overflow: hidden;
   background: linear-gradient(160deg, #f5ebdd, #D9C3AA) center / cover no-repeat;
 }
 .match, .qty-badge {
@@ -42,3 +42,27 @@
 .stepper button:disabled { opacity: 0.25; cursor: not-allowed; }
 
 [data-theme="dark"] .choco-img { --img-bg: linear-gradient(160deg, #24434f, #13262e); }
+
+/* الوجه الأمامي للوح: بيبين لما تمرق على الكرت أو تركّز عليه */
+.choco-img-front {
+  position: absolute; inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.choco-card:hover .choco-img-front,
+.choco-card:focus-within .choco-img-front,
+.choco-card:focus .choco-img-front { opacity: 1; }
+
+.choco-side {
+  position: absolute; bottom: 12px; inset-inline-start: 14px;
+  padding: 5px 12px; border-radius: 50px;
+  font-size: 0.7rem; background: rgba(28, 54, 64, 0.78); color: #f5ebdd;
+  backdrop-filter: blur(6px);
+}
+.choco-side .side-front { display: none; }
+.choco-card:hover .choco-side .side-back,
+.choco-card:focus .choco-side .side-back { display: none; }
+.choco-card:hover .choco-side .side-front,
+.choco-card:focus .choco-side .side-front { display: inline; }
+
+.tags .tag-weight { background: rgba(var(--ink-rgb), 0.08); font-weight: 500; }

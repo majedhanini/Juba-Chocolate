@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { flavors, chocolates } from "../data/chocolates";
+import { types, chocolates } from "../data/chocolates";
 import { KEYS, setStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "./Arrow";
@@ -8,8 +8,10 @@ import "./FlavorWheel.css";
 
 const SIZE = 320;
 const R = SIZE / 2;
-const slice = 360 / flavors.length;
-const colors = ["#1c3640", "#782c42", "#2f5361", "#D9C3AA"];
+// العجلة بتلف على أنواع ألواحنا (داكن، بالحليب، أبيض) مرتين
+const slices = [...types, ...types];
+const slice = 360 / slices.length;
+const colorOf = { Dark: "#1c3640", Milk: "#782c42", White: "#D9C3AA" };
 
 // نقطة على الدائرة (الزاوية من فوق ومع عقارب الساعة)
 const point = (deg, r = R - 6) => {
@@ -23,7 +25,7 @@ const labelAngle = (i) => {
   return a > 90 && a < 270 ? a + 180 : a;
 };
 
-const randomIndex = () => Math.floor(Math.random() * flavors.length);
+const randomIndex = () => Math.floor(Math.random() * slices.length);
 
 export default function FlavorWheel() {
   const navigate = useNavigate();
@@ -45,18 +47,16 @@ export default function FlavorWheel() {
 
   const done = () => {
     if (spinning === false) return;
-    setResult(flavors[spinning]);
+    setResult(slices[spinning]);
     setSpinning(false);
   };
 
   const buildWith = () => {
-    setStep(KEYS.prefill, { liked: [result] });
+    setStep(KEYS.prefill, { type: result });
     navigate("/occasion");
   };
 
-  const matches = result
-    ? chocolates.filter((c) => c.flavors.includes(result))
-    : [];
+  const matches = result ? chocolates.filter((c) => c.type === result) : [];
 
   return (
     <div className="wheel-box">
@@ -69,14 +69,14 @@ export default function FlavorWheel() {
           onTransitionEnd={done}
         >
           <circle cx={R} cy={R} r={R - 2} className="wheel-rim" />
-          {flavors.map((f, i) => {
+          {slices.map((f, i) => {
             const [x1, y1] = point(i * slice);
             const [x2, y2] = point((i + 1) * slice);
             const [tx, ty] = point(i * slice + slice / 2, R * 0.62);
-            const fill = colors[i % colors.length];
-            const light = i % colors.length === 3;
+            const fill = colorOf[f];
+            const light = f === "White";
             return (
-              <g key={f}>
+              <g key={`${f}-${i}`}>
                 <path
                   d={`M${R},${R} L${x1},${y1} A${R - 6},${R - 6} 0 0 1 ${x2},${y2} Z`}
                   fill={fill}

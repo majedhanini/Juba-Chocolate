@@ -3,7 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { chocolates } from "../data/chocolates";
 import ChocolateCard from "../components/ChocolateCard";
 import { KEYS, getStep, setStep } from "../utils/storage";
-import { PiSparkleLight } from "react-icons/pi";
+import {
+  PiSparkleLight,
+  PiMagnifyingGlassLight,
+  PiXLight,
+} from "react-icons/pi";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import "./Recommendations.css";
@@ -19,7 +23,7 @@ function score(item, prefs, occasion) {
   let s = item.type === prefs.type ? 40 : 0;
   const hits = item.flavors.filter((f) => prefs.liked?.includes(f)).length;
   s += prefs.liked?.length ? Math.min(hits * 30, 40) : 25;
-  if (item.occasions.includes(occasion)) s += 20;
+  if (item.occasions === "all" || item.occasions.includes(occasion)) s += 20;
   return Math.max(Math.min(s, 100), 10);
 }
 
@@ -56,6 +60,24 @@ export default function Recommendations() {
   const [pieces, setPieces] = useState(() =>
     (saved?.pieces || []).filter((id) => results.some((c) => c.id === id)),
   );
+
+  // البحث: بالاسم (عربي وإنجليزي)، النوع، النكهة
+  const [query, setQuery] = useState("");
+  const norm = (x) =>
+    String(x).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").trim();
+  const q = norm(query);
+  const shown = q
+    ? results.filter((c) =>
+        [
+          c.name,
+          tv(c.name),
+          c.type,
+          tv(c.type),
+          ...c.flavors,
+          ...c.flavors.map(tv),
+        ].some((x) => norm(x).includes(q)),
+      )
+    : results;
 
   const full = pieces.length >= box.size;
   const qtyOf = (id) => pieces.filter((x) => x === id).length;
@@ -119,20 +141,46 @@ export default function Recommendations() {
               </button>
             </div>
           ) : (
-            <div className="recs-grid">
-              {results.map((c, i) => (
-                <ChocolateCard
-                  key={c.id}
-                  item={c}
-                  match={c.match}
-                  index={i}
-                  qty={qtyOf(c.id)}
-                  full={full}
-                  onAdd={() => add(c.id)}
-                  onRemove={() => remove(c.id)}
+            <>
+              <div className="recs-search">
+                <PiMagnifyingGlassLight aria-hidden="true" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("recs.search")}
+                  aria-label={t("recs.search")}
                 />
-              ))}
-            </div>
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label={t("recs.clearSearch")}
+                  >
+                    <PiXLight />
+                  </button>
+                )}
+              </div>
+              {shown.length === 0 && (
+                <p className="recs-noresults">
+                  {t("recs.noResults", { q: query })}
+                </p>
+              )}
+              <div className="recs-grid">
+                {shown.map((c, i) => (
+                  <ChocolateCard
+                    key={c.id}
+                    item={c}
+                    match={c.match}
+                    index={i}
+                    qty={qtyOf(c.id)}
+                    full={full}
+                    onAdd={() => add(c.id)}
+                    onRemove={() => remove(c.id)}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </div>
 

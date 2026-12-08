@@ -1,6 +1,13 @@
 export const types = ["Dark", "Milk", "White"];
-export const flavors = ["Hazelnut", "Almond", "Coconut"];
-export const categories = ["Bars", "Dates", "Printed", "Spoons", "Raisins"];
+export const flavors = ["Hazelnut", "Almond", "Coconut", "Mint"];
+export const categories = [
+  "Bars",
+  "Dates",
+  "Printed",
+  "Spoons",
+  "Raisins",
+  "Thins",
+];
 
 // جمل جاهزة للحلوى المطبوعة (الزبون بيقدر يكتب غيرها)
 export const printIdeas = {
@@ -171,4 +178,32 @@ export const chocolates = [
     occasions: "all",
     image: "/images/raisins/milk.jpg",
   },
+  // رقائق 6 غ، كل نكهة بلون غلاف (حليب أزرق، داكنة بني، بيضاء بيج، نعنع فضي، دبل دارك خمري)
+  // ⚠️ السعر مؤقت
+  ...[
+    [601, "Milk Thin", "Milk", "milk", []],
+    [602, "Dark Thin", "Dark", "dark", []],
+    [603, "White Thin", "White", "white", []],
+    [604, "Mint Thin", "Dark", "mint", ["Mint"]],
+    [605, "Double Dark Thin", "Dark", "double-dark", []],
+  ].map(([id, name, type, file, flavors]) => ({
+    id,
+    name,
+    category: "Thins",
+    type,
+    weight: 6,
+    flavors,
+    allergens: type === "Dark" ? [] : ["Lactose"],
+    sweetness:
+      file === "double-dark"
+        ? 0
+        : type === "Dark"
+          ? 1
+          : type === "Milk"
+            ? 3
+            : 4,
+    price: 0.75,
+    occasions: "all",
+    image: `/images/thins/${file}.jpg`,
+  })),
 ];

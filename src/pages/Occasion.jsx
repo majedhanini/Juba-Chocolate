@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Baby, HeartPulse, House, PartyPopper, X } from "lucide-react";
+import { Baby, Cake, HeartPulse, House, PartyPopper, X } from "lucide-react";
 import OccasionCard from "../components/OccasionCard";
 import Arrow from "../components/Arrow";
 import { occasions } from "../data/occasions";
@@ -10,6 +10,7 @@ import "./Occasion.css";
 
 // أيقونة لكل خيار من خيارات "المناسبات"
 const optionIcons = {
+  Birthday: Cake,
   "Newborn Visit": Baby,
   "Get Well Visit": HeartPulse,
   "Family Visit": House,

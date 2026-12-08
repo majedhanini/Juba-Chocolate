@@ -6,7 +6,13 @@ export const occasions = [
     title: "Occasions",
     subtitle: "Visits and celebrations, a sweet box for every moment.",
     image: "/images/birthday.jpg",
-    options: ["Newborn Visit", "Get Well Visit", "Family Visit", "Celebrations"],
+    options: [
+      "Birthday",
+      "Newborn Visit",
+      "Get Well Visit",
+      "Family Visit",
+      "Celebrations",
+    ],
   },
   {
     id: "graduation",

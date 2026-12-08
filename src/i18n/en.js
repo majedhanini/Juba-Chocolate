@@ -97,6 +97,8 @@ const en = {
     design: "Design {n}",
     all: "All",
     category: "Category",
+    shape: "Shape",
+    allShapes: "All shapes",
     packsTag: "Ready to gift",
     packsTitle: "Dates Gift Packages",
     packsText:

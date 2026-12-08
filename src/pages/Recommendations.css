@@ -181,3 +181,7 @@
 }
 .pack-btn:hover { background: var(--gold); border-color: var(--gold); }
 .pack-btn.added { background: transparent; color: var(--gold); border-color: var(--gold); }
+
+/* أشكال القطع: صف أصغر تحت التصنيفات */
+.recs-shapes { margin-top: -4px; }
+.recs-shapes button { font-size: 0.82rem; padding: 5px 13px; }

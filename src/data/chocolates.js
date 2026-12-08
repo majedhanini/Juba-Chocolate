@@ -1,8 +1,9 @@
 export const types = ["Dark", "Milk", "White"];
-export const flavors = ["Hazelnut", "Almond"];
+export const flavors = ["Hazelnut", "Almond", "Coconut"];
+export const categories = ["Bars", "Dates"];
 export const allergens = ["Nuts", "Lactose"];
 
-// منتجات جوبا: ألواح مكسرات 80 غ
+// منتجات جوبا: ألواح مكسرات 80 غ + تمر مغطّس بالشوكولاتة
 // كل لوح إله وجهين: الخلفي عليه مكسرات (image) والأمامي سادة (imageFront)
 // occasions: "all" يعني بينفع لكل المناسبات
 // ⚠️ الأسعار مؤقتة لحد ما توصل الأسعار الحقيقية
@@ -10,6 +11,7 @@ export const chocolates = [
   {
     id: 101,
     name: "Dark Nut Bar",
+    category: "Bars",
     type: "Dark",
     weight: 80,
     flavors: ["Hazelnut", "Almond"],
@@ -23,6 +25,7 @@ export const chocolates = [
   {
     id: 102,
     name: "Milk Nut Bar",
+    category: "Bars",
     type: "Milk",
     weight: 80,
     flavors: ["Hazelnut", "Almond"],
@@ -36,6 +39,7 @@ export const chocolates = [
   {
     id: 103,
     name: "White Nut Bar",
+    category: "Bars",
     type: "White",
     weight: 80,
     flavors: ["Hazelnut", "Almond"],
@@ -45,5 +49,54 @@ export const chocolates = [
     occasions: "all",
     image: "/images/bars/white-nuts.jpg",
     imageFront: "/images/bars/white-front.jpg",
+  },
+  // تمر مغطّس بالشوكولاتة (قطع للعلبة)
+  {
+    id: 201,
+    name: "Almond-Stuffed Milk Date",
+    category: "Dates",
+    type: "Milk",
+    flavors: ["Almond"],
+    allergens: ["Nuts", "Lactose"],
+    sweetness: 3,
+    price: 1.5,
+    occasions: "all",
+    image: "/images/dates/milk-almond.jpg",
+  },
+  {
+    id: 202,
+    name: "White Chocolate Date",
+    category: "Dates",
+    type: "White",
+    flavors: [],
+    allergens: ["Lactose"],
+    sweetness: 4,
+    price: 1.5,
+    occasions: "all",
+    image: "/images/dates/white.jpg",
+  },
+  {
+    id: 203,
+    name: "Almond Milk Date with Coconut",
+    category: "Dates",
+    type: "Milk",
+    flavors: ["Almond", "Coconut"],
+    allergens: ["Nuts", "Lactose"],
+    sweetness: 3,
+    price: 1.5,
+    occasions: "all",
+    image: "/images/dates/milk-coconut.jpg",
+  },
+  {
+    id: 204,
+    name: "Dark Chocolate Date",
+    category: "Dates",
+    type: "Dark",
+    flavors: [],
+    allergens: [],
+    sweetness: 2,
+    price: 1.5,
+    occasions: "all",
+    image: "/images/dates/dark.jpg",
   },
 ];

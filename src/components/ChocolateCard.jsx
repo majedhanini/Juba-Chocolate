@@ -68,6 +68,9 @@ export default function ChocolateCard({
         </span>
         <h3>{tv(item.name)}</h3>
         <div className="tags">
+          {item.category === "Dates" && (
+            <span className="tag-weight">{tv("Dates")}</span>
+          )}
           {item.weight && (
             <span className="tag-weight">
               {t("recs.grams", { n: item.weight })}

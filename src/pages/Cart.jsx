@@ -95,15 +95,31 @@ export default function Cart() {
               className="cart-item"
               style={{ "--delay": `${i * 0.1}s` }}
             >
-              <div className="ci-box">
-                <span>{item.size}</span>
-                {t("cart.pcs")}
-              </div>
+              {item.kind === "package" ? (
+                <div
+                  className="ci-box ci-photo"
+                  style={{ backgroundImage: `url(${item.image})` }}
+                  aria-hidden="true"
+                ></div>
+              ) : (
+                <div className="ci-box">
+                  <span>{item.size}</span>
+                  {t("cart.pcs")}
+                </div>
+              )}
               <div className="ci-info">
-                <h3>{t("cart.box", { x: tv(item.label) })}</h3>
+                <h3>
+                  {item.kind === "package"
+                    ? tv(item.label)
+                    : t("cart.box", { x: tv(item.label) })}
+                </h3>
                 <p>
-                  {item.occasion ? tv(item.occasion) : t("cart.gift")} ·{" "}
-                  {t("cart.ribbon", { x: tv(item.ribbon) })}
+                  {item.kind === "package"
+                    ? `${t("cart.package")} · ${t("recs.grams", { n: item.weight })}`
+                    : `${item.occasion ? tv(item.occasion) : t("cart.gift")} · ${t(
+                        "cart.ribbon",
+                        { x: tv(item.ribbon) },
+                      )}`}
                 </p>
                 {item.to && (
                   <p className="ci-to">{t("cart.to", { x: item.to })}</p>

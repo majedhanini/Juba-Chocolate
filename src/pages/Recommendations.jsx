@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { chocolates } from "../data/chocolates";
+import { chocolates, categories } from "../data/chocolates";
+import { packages } from "../data/packages";
 import ChocolateCard from "../components/ChocolateCard";
 import { KEYS, getStep, setStep } from "../utils/storage";
 import {
@@ -11,6 +12,8 @@ import {
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import "./Recommendations.css";
+
+const newId = () => Date.now();
 
 const boxSizes = [
   { size: 6, label: "Petite", base: 5 },
@@ -68,18 +71,47 @@ export default function Recommendations() {
   const norm = (x) =>
     String(x).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").trim();
   const q = norm(query);
-  const shown = q
-    ? results.filter((c) =>
-        [
-          c.name,
-          tv(c.name),
-          c.type,
-          tv(c.type),
-          ...c.flavors,
-          ...c.flavors.map(tv),
-        ].some((x) => norm(x).includes(q)),
-      )
-    : results;
+  const hit = (words) => !q || words.some((x) => norm(x).includes(q));
+  // التصنيف: الكل / ألواح / تمر (بنعرض بس التصنيفات الموجودة بالنتائج)
+  const cats = categories.filter((k) => results.some((c) => c.category === k));
+  const [cat, setCat] = useState("");
+  const shown = results
+    .filter((c) => !cat || c.category === cat)
+    .filter((c) =>
+      hit([
+        c.name,
+        tv(c.name),
+        c.type,
+        tv(c.type),
+        c.category,
+        tv(c.category),
+        ...c.flavors,
+        ...c.flavors.map(tv),
+      ]),
+    );
+
+  // بكجات التمر الجاهزة: مشكّلة فبتطلع مع أي نوع،
+  // بس بتختفي لو فيها مكوّن ممنوع أو ما طابقت البحث
+  const packs = packages
+    .filter((p) => !p.allergens.some((a) => prefs.avoid?.includes(a)))
+    .filter((p) =>
+      hit([p.name, tv(p.name), "Dates", tv("Dates"), "package", "بكج", "هدية"]),
+    );
+  const [added, setAdded] = useState([]);
+  const addPack = (p) => {
+    const cart = getStep(KEYS.cart, []);
+    cart.push({
+      id: newId(),
+      kind: "package",
+      label: p.name,
+      weight: p.weight,
+      image: p.image,
+      occasion,
+      total: p.price,
+    });
+    setStep(KEYS.cart, cart);
+    setAdded([...added, p.id]);
+  };
 
   const full = pieces.length >= box.size;
   const qtyOf = (id) => pieces.filter((x) => x === id).length;
@@ -144,6 +176,25 @@ export default function Recommendations() {
             </div>
           ) : (
             <>
+              {cats.length > 1 && (
+                <div
+                  className="recs-cats"
+                  role="group"
+                  aria-label={t("recs.category")}
+                >
+                  {["", ...cats].map((k) => (
+                    <button
+                      key={k || "all"}
+                      type="button"
+                      className={cat === k ? "on" : ""}
+                      aria-pressed={cat === k}
+                      onClick={() => setCat(k)}
+                    >
+                      {k ? tv(k) : t("recs.all")}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="recs-search">
                 <PiMagnifyingGlassLight aria-hidden="true" />
                 <input
@@ -235,6 +286,59 @@ export default function Recommendations() {
           </button>
         </aside>
       </div>
+
+      {packs.length > 0 && (
+        <section className="packs" aria-labelledby="packs-title">
+          <header className="packs-head">
+            <span className="recs-step">{t("recs.packsTag")}</span>
+            <h2 id="packs-title">{t("recs.packsTitle")}</h2>
+            <p>{t("recs.packsText")}</p>
+          </header>
+          <div className="packs-grid">
+            {packs.map((p, i) => {
+              const isAdded = added.includes(p.id);
+              return (
+                <article
+                  key={p.id}
+                  className="pack-card"
+                  style={{ "--delay": `${i * 0.08}s` }}
+                >
+                  <div
+                    className="pack-img"
+                    style={{ backgroundImage: `url(${p.image})` }}
+                    role="img"
+                    aria-label={tv(p.name)}
+                  >
+                    <span className="pack-weight">
+                      {t("recs.grams", { n: p.weight })}
+                    </span>
+                  </div>
+                  <div className="pack-info">
+                    <h3>{tv(p.name)}</h3>
+                    <div className="pack-bottom">
+                      <strong className="price">${p.price.toFixed(2)}</strong>
+                      <button
+                        type="button"
+                        className={`pack-btn ${isAdded ? "added" : ""}`}
+                        onClick={() =>
+                          isAdded ? navigate("/cart") : addPack(p)
+                        }
+                        aria-label={
+                          isAdded
+                            ? t("recs.inCart")
+                            : t("recs.addPack", { x: tv(p.name) })
+                        }
+                      >
+                        {isAdded ? t("recs.inCart") : t("recs.addToCart")}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </section>
   );
 }

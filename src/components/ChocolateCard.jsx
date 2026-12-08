@@ -11,10 +11,22 @@ export default function ChocolateCard({
   onRemove,
   full,
   index = 0,
+  occasion,
+  printText = "",
+  onPrintText,
+  ideas = [],
 }) {
   const { t, tv } = useSettings();
   const [back, setBack] = useState(false);
   const flip = () => setBack((b) => !b);
+  // الحلوى المطبوعة: بنبدأ بتصميم التخرج لو المناسبة تخرّج، وغير هيك بتصميم عام
+  const designs = item.designs || [];
+  const [design, setDesign] = useState(() => {
+    const grad = occasion === "Graduation";
+    const i = designs.findIndex((d) => (d.occasion === "Graduation") === grad);
+    return Math.max(i, 0);
+  });
+  const mainImage = designs[design]?.image || item.image;
   return (
     <div
       className={`choco-card ${qty ? "on" : ""}`}
@@ -40,8 +52,23 @@ export default function ChocolateCard({
         ) : (
           <span
             className="face"
-            style={{ backgroundImage: `url(${item.image})` }}
+            style={{ backgroundImage: `url(${mainImage})` }}
           ></span>
+        )}
+        {designs.length > 1 && (
+          <span className="choco-designs">
+            {designs.map((d, i) => (
+              <button
+                key={d.image}
+                type="button"
+                className={i === design ? "on" : ""}
+                style={{ backgroundImage: `url(${d.image})` }}
+                aria-label={t("recs.design", { n: i + 1 })}
+                aria-pressed={i === design}
+                onClick={() => setDesign(i)}
+              ></button>
+            ))}
+          </span>
         )}
         {item.imageFront && (
           <button
@@ -68,6 +95,7 @@ export default function ChocolateCard({
         </span>
         <h3>{tv(item.name)}</h3>
         <div className="tags">
+          {item.shape && <span>{tv(item.shape)}</span>}
           {item.category === "Dates" && (
             <span className="tag-weight">{tv("Dates")}</span>
           )}
@@ -80,6 +108,32 @@ export default function ChocolateCard({
             <span key={f}>{tv(f)}</span>
           ))}
         </div>
+        {item.printable && (
+          <div className="print-box">
+            <label htmlFor={`print-${item.id}`}>{t("recs.printLabel")}</label>
+            <input
+              id={`print-${item.id}`}
+              type="text"
+              maxLength={40}
+              value={printText}
+              placeholder={t("recs.printPh")}
+              onChange={(e) => onPrintText?.(e.target.value)}
+            />
+            <span className="print-hint">{t("recs.printHint")}</span>
+            <div className="print-ideas">
+              {ideas.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  className={printText === x ? "on" : ""}
+                  onClick={() => onPrintText?.(x)}
+                >
+                  <bdi>{x}</bdi>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="choco-bottom">
           <strong className="price">${item.price.toFixed(2)}</strong>
           <div className="stepper">

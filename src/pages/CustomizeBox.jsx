@@ -37,6 +37,7 @@ export default function CustomizeBox() {
       const c = chocolates.find((x) => x.id === id);
       acc[id] = {
         name: c?.name || "Chocolate",
+        print: box.prints?.[id],
         qty: (acc[id]?.qty || 0) + 1,
       };
       return acc;
@@ -126,7 +127,14 @@ export default function CustomizeBox() {
             <h4>{t("custom.boxTitle", { x: tv(box.label), n: box.size })}</h4>
             {summary.map((s, i) => (
               <div key={i} className="sum-row">
-                <span>{tv(s.name)}</span>
+                <span>
+                  {tv(s.name)}
+                  {s.print && (
+                    <small className="sum-print">
+                      “<bdi>{s.print}</bdi>”
+                    </small>
+                  )}
+                </span>
                 <span>×{s.qty}</span>
               </div>
             ))}

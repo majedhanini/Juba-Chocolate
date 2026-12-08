@@ -51,7 +51,10 @@ export default function Recommendations() {
   // بنعرض بس النوع اللي اختاره (داكنة / بالحليب / بيضاء)
   // وبنشيل اللي فيها مكونات ممنوعة، والباقي مرتب حسب المطابقة
   const results = chocolates
-    .filter((c) => !prefs.type || c.type === prefs.type)
+    // الحلوى المطبوعة بتطلع مع كل الأنواع لأنها عن الكلمة المطبوعة مش النوع
+    .filter(
+      (c) => !prefs.type || c.type === prefs.type || c.category === "Printed",
+    )
     .filter((c) => !c.allergens.some((a) => prefs.avoid?.includes(a)))
     .map((c) => ({ ...c, match: score(c, prefs, occasion) }))
     .sort((a, b) => b.match - a.match);

@@ -305,6 +305,15 @@ export const arValues = {
   Rectangle: "مستطيل",
   Square: "مربع",
   Cube: "مكعب",
+  // القطع الملفوفة
+  Pieces: "قطع",
+  "Nutella Piece": "نيوتيلا",
+  "Dark Orange Piece": "داكنة بالبرتقال",
+  "White Caramel Piece": "بيضاء بالكراميل",
+  "Almond & Hazelnut Piece": "لوز وبندق",
+  "Roasted Coconut Piece": "جوز هند محمّص",
+  "It's a Boy Biscuit": "بسكويت ولد",
+  "It's a Girl Biscuit": "بسكويت بنت",
   // الرقائق
   Thins: "رقائق",
   "Milk Thin": "رقاقة بالحليب",

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Move3d } from "lucide-react";
+import ProductViewer from "./ProductViewer";
 import { useSettings } from "../settings/context";
 import "./ChocolateCard.css";
 
@@ -27,6 +28,14 @@ export default function ChocolateCard({
     return Math.max(i, 0);
   });
   const mainImage = designs[design]?.image || item.image;
+  // عارض الصور: كل وجوه المنتج (أمامي/خلفي أو التصاميم)
+  const [viewing, setViewing] = useState(false);
+  const views = item.imageFront
+    ? [item.imageFront, item.image]
+    : designs.length
+      ? designs.map((d) => d.image)
+      : [item.image];
+  const startView = item.imageFront ? (back ? 1 : 0) : design;
   return (
     <div
       className={`choco-card ${qty ? "on" : ""}`}
@@ -85,6 +94,14 @@ export default function ChocolateCard({
             <span className="flip-word">· {t("recs.flip")}</span>
           </button>
         )}
+        <button
+          type="button"
+          className="choco-zoom"
+          onClick={() => setViewing(true)}
+          aria-label={t("viewer.open", { x: tv(item.name) })}
+        >
+          <Move3d size={17} strokeWidth={1.7} aria-hidden="true" />
+        </button>
         <span className="match">{t("recs.match", { n: match })}</span>
         {qty > 0 && <span className="qty-badge">×{qty}</span>}
       </div>
@@ -155,6 +172,15 @@ export default function ChocolateCard({
           </div>
         </div>
       </div>
+      {viewing && (
+        <ProductViewer
+          title={tv(item.name)}
+          views={views}
+          start={startView}
+          spin={item.spin}
+          onClose={() => setViewing(false)}
+        />
+      )}
     </div>
   );
 }

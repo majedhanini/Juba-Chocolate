@@ -67,12 +67,47 @@ export default function Cart() {
   if (!cart.length) {
     return (
       <section className="cart-empty">
-        <span className="empty-icon">🎁</span>
-        <h2>{t("cart.emptyTitle")}</h2>
+        <span className="ce-glow" aria-hidden="true"></span>
+        {/* علبة هدية مرسومة بخط ذهبي، غطاها بيطفو فوقها */}
+        <svg className="ce-box" viewBox="0 0 160 150" aria-hidden="true">
+          <g className="ce-lid">
+            <path d="M80 34 C66 10 44 14 50 28 C54 36 70 36 80 34 Z" />
+            <path d="M80 34 C94 10 116 14 110 28 C106 36 90 36 80 34 Z" />
+            <rect x="22" y="38" width="116" height="22" rx="5" />
+            <line x1="80" y1="38" x2="80" y2="60" />
+          </g>
+          <rect x="30" y="68" width="100" height="70" rx="6" />
+          <line x1="80" y1="68" x2="80" y2="138" />
+          <circle className="ce-spark" cx="140" cy="22" r="2.5" />
+          <circle className="ce-spark s2" cx="18" cy="70" r="2" />
+          <circle className="ce-spark s3" cx="146" cy="92" r="1.6" />
+        </svg>
+        <span className="ce-tag">{t("cart.emptyTag")}</span>
+        <h2>
+          {t("cart.emptyTitle1")}
+          <em>{t("cart.emptyTitle2")}</em>
+        </h2>
         <p>{t("cart.emptyText")}</p>
-        <button onClick={() => navigate("/occasion")}>
-          {t("cart.emptyBtn")} <Arrow />
-        </button>
+        <div className="ce-actions">
+          <button className="ce-primary" onClick={() => navigate("/occasion")}>
+            {t("cart.emptyBtn")} <Arrow />
+          </button>
+          <button className="ce-ghost" onClick={() => navigate("/play")}>
+            {t("cart.emptyPlay")}
+          </button>
+        </div>
+        <ul className="ce-peek" aria-hidden="true">
+          {[
+            "/images/pieces/raffaello.jpg",
+            "/images/dates/pack-medium.jpg",
+            "/images/pieces/pistachio-butter.jpg",
+            "/images/pieces/caramel.jpg",
+          ].map((src, i) => (
+            <li key={src} style={{ "--i": i }}>
+              <img src={src} alt="" loading="lazy" />
+            </li>
+          ))}
+        </ul>
       </section>
     );
   }

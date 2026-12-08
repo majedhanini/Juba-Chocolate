@@ -110,3 +110,6 @@
   .ci-box span { font-size: 1.6rem; }
   .checkout { padding: 24px; }
 }
+
+/* صورة البكج الجاهز بدل عدد القطع */
+.ci-box.ci-photo { background: #e9ebe6 center / cover no-repeat; }

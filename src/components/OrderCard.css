@@ -12,7 +12,7 @@
   align-items: center; gap: 24px; padding: 24px 28px;
   background: none; border: none; cursor: pointer; text-align: start; color: var(--brown);
 }
-.oc-label { display: block; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.oc-label { display: block; font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
 .oc-id strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; }
 .oc-meta { display: flex; flex-direction: column; font-size: 0.85rem; opacity: 0.65; }
 .oc-status {

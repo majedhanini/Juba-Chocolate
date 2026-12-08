@@ -15,14 +15,13 @@
 
 .step-tag {
   display: inline-block;
-  font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 18px;
 }
 
 .occasion-header h1 {
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-  font-weight: 500;
+  font-size: var(--title-size);
   margin-bottom: 16px;
 }
 
@@ -51,4 +50,76 @@
 @media (max-width: 900px) {
   .occasion-grid { grid-template-columns: 1fr; max-width: 480px; }
   .occasion-page { padding: 50px 6% 80px; }
+}
+/* ===== نافذة خيارات "المناسبات" ===== */
+.occ-picker-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(10, 22, 27, 0.6);
+  backdrop-filter: blur(6px);
+  animation: occFade 0.3s ease;
+}
+.occ-picker {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 44px 36px 32px;
+  border-radius: 28px;
+  background: var(--white);
+  color: var(--brown);
+  text-align: center;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  animation: occPop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.occ-picker .step-tag { margin-bottom: 12px; }
+.occ-picker h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 10px; }
+.occ-picker > p { font-weight: 300; opacity: 0.7; margin-bottom: 28px; }
+
+.occ-picker-close {
+  position: absolute; top: 16px; inset-inline-end: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: transparent; color: var(--brown);
+  transition: background-color 0.3s ease;
+}
+.occ-picker-close:hover { background: rgba(var(--accent-rgb), 0.1); }
+
+.occ-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.occ-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.95rem; font-weight: 500;
+  text-align: start;
+  animation: occItem 0.5s ease backwards;
+  animation-delay: calc(0.08s * var(--i) + 0.1s);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+.occ-option:hover, .occ-option:focus-visible {
+  border-color: var(--gold);
+  background: rgba(var(--accent-rgb), 0.08);
+  transform: translateY(-2px);
+}
+.occ-option-icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--white);
+}
+.occ-option-label { flex: 1; }
+.occ-option-arrow { opacity: 0.45; transition: opacity 0.3s ease; }
+.occ-option:hover .occ-option-arrow { opacity: 1; }
+
+@keyframes occFade { from { opacity: 0; } }
+@keyframes occPop { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@keyframes occItem { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 480px) {
+  .occ-picker { padding: 40px 20px 24px; }
+  .occ-options { grid-template-columns: 1fr; }
 }

@@ -33,8 +33,11 @@ const en = {
     title: "What's the Occasion?",
     text: "Let's find the perfect chocolate gift for your special moment.",
     choose: "Choose",
+    pickTitle: "Which occasion?",
+    pickText: "Pick the one that fits, and we'll shape the box around it.",
+    close: "Close",
     subtitles: {
-      Birthday: "Celebrate another sweet year with a box full of joy.",
+      Occasions: "Visits and celebrations, a sweet box for every moment.",
       Graduation: "Honor their hard work with a well-deserved treat.",
       Anniversary: "Say I love you in the sweetest way possible.",
     },

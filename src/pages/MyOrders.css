@@ -1,8 +1,8 @@
 .orders { max-width: 900px; margin: 0 auto; padding: 60px 6% 100px; min-height: calc(100vh - 75px); }
 
 .orders-head { text-align: center; margin-bottom: 50px; animation: rise 0.8s ease backwards; }
-.orders-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
-.orders-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 10px 0 8px; }
+.orders-tag { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }
+.orders-head h1 { font-size: var(--title-size); margin: 10px 0 8px; }
 .orders-head h1 em { color: var(--gold); }
 .orders-head p { font-weight: 300; opacity: 0.6; }
 

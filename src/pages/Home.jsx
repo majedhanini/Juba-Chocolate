@@ -10,7 +10,6 @@ export default function Home() {
   return (
     <section className="hero">
       <div className="hero-bg"></div>
-      <div className="hero-frame"></div>
 
       <div className="sparkles">
         {Array.from({ length: 12 }).map((_, i) => (
@@ -32,9 +31,8 @@ export default function Home() {
         </button>
       </div>
 
-      {/* صورة الشوكولاتة بإطار مقوّس */}
+      {/* صورة الشوكولاتة: بتغطي الهيرو كله */}
       <div className="hero-visual" aria-hidden="true">
-        <span className="hero-arch-frame"></span>
         <img className="hero-photo" src="/images/hero-chocolate.jpg" alt="" />
       </div>
     </section>

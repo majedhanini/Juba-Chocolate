@@ -5,8 +5,8 @@
   text-align: center; padding: 60px 6% 80px;
 }
 
-.cf-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); animation: rise 0.7s ease 2.5s backwards; }
-.confirm h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; margin: 12px 0; animation: rise 0.7s ease 2.6s backwards; }
+.cf-tag { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); animation: rise 0.7s ease 2.5s backwards; }
+.confirm h1 { font-size: var(--title-size); margin: 12px 0; animation: rise 0.7s ease 2.6s backwards; }
 .confirm h1 em { color: var(--gold); }
 .cf-sub { font-weight: 300; opacity: 0.65; margin-bottom: 40px; animation: rise 0.7s ease 2.7s backwards; }
 

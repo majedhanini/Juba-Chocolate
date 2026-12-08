@@ -152,7 +152,7 @@
 .lang-btn {
   font-size: 0.8rem;
   font-weight: 500;
-  font-family: 'Tajawal', 'Poppins', sans-serif;
+  font-family: var(--font-body);
 }
 
 /* النافبار بالوضع الداكن */

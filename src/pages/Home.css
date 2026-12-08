@@ -28,44 +28,32 @@
 }
 @keyframes heroIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* الصورة: قوس طويل بإطار بيج رفيع */
+/* الصورة بتغطي الهيرو كله، وبتكبر ببطء */
 .hero-visual {
-  position: relative; z-index: 2;
-  flex: 0 0 auto;
-  width: min(400px, 32vw);
-  aspect-ratio: 9 / 14;
-  margin-inline-start: auto;
-  animation: fadeUp 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards;
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+  animation: heroIn 1.6s ease-out both;
 }
 .hero-photo {
-  position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover; object-position: center 40%;
-  border-radius: 999px 999px 18px 18px;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(217, 195, 170, 0.25);
+  object-fit: cover; object-position: center 45%;
+  animation: slowZoom 24s ease-in-out 1.6s infinite alternate;
 }
-.hero-arch-frame {
-  position: absolute; inset: -16px;
-  border: 1px solid rgba(217, 195, 170, 0.45);
-  border-radius: 999px 999px 26px 26px;
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
 }
-
-/* إطار ذهبي رفيع حوالين الهيرو */
-.hero-frame {
-  position: absolute; inset: 22px; z-index: 1; pointer-events: none;
-  border: 1px solid rgba(217, 195, 170, 0.28);
-  animation: frameIn 1.6s ease 0.4s both;
+/* طبقة كحلية أغمق من جهة الكلام عشان يضل مقروء */
+.hero-visual::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 33, 40, 0.92) 0%, rgba(15, 33, 40, 0.7) 38%, rgba(15, 33, 40, 0.15) 75%, rgba(15, 33, 40, 0.05) 100%),
+    linear-gradient(0deg, rgba(15, 33, 40, 0.5) 0%, transparent 30%);
 }
-.hero-frame::before,
-.hero-frame::after {
-  content: ""; position: absolute; width: 34px; height: 34px;
-  border: 1px solid rgba(217, 195, 170, 0.75);
-}
-.hero-frame::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
-.hero-frame::after { bottom: -5px; right: -5px; border-left: none; border-top: none; }
-@keyframes frameIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to   { opacity: 1; transform: none; }
+[dir="rtl"] .hero-visual::after {
+  background:
+    linear-gradient(270deg, rgba(15, 33, 40, 0.92) 0%, rgba(15, 33, 40, 0.7) 38%, rgba(15, 33, 40, 0.15) 75%, rgba(15, 33, 40, 0.05) 100%),
+    linear-gradient(0deg, rgba(15, 33, 40, 0.5) 0%, transparent 30%);
 }
 
 /* لمعات ذهبية خفيفة */
@@ -104,7 +92,7 @@
 /* عنوان صغير بين خطين ذهبيين */
 .hero-tag {
   display: inline-flex; align-items: center; gap: 16px;
-  font-size: 0.72rem; letter-spacing: 6px; text-transform: uppercase;
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase;
   color: #D9C3AA;
   margin-bottom: 30px;
 }
@@ -114,9 +102,9 @@
 }
 
 .hero-content h1 {
-  font-size: clamp(3rem, 6.4vw, 5.9rem);
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
   font-weight: 500;
-  line-height: 1.02; letter-spacing: -1px;
+  line-height: 1; letter-spacing: -0.01em;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
 }
 /* الجملة التانية بلون ذهبي فيه لمعة بتمرق ببطء */
@@ -150,7 +138,7 @@
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; gap: 18px;
   padding: 19px 44px;
-  font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase;
+  font-size: 0.78rem; letter-spacing: 0.22em; font-weight: 500; text-transform: uppercase;
   color: #fbf6ee;
   background: rgba(251, 246, 238, 0.06);
   backdrop-filter: blur(6px);
@@ -174,24 +162,18 @@
 .hero-btn:hover .arrow { transform: translateX(6px); }
 
 /* Responsive */
-/* موبايل وتابلت: الصورة بتصير خلفية والكلام فوقها */
+/* موبايل وتابلت: طبقة من فوق لتحت بدل الجنب */
 @media (max-width: 960px) {
-  .hero-visual {
-    position: absolute; inset: 0; z-index: 0;
-    width: auto; aspect-ratio: auto; margin: 0;
-  }
-  .hero-arch-frame { display: none; }
-  .hero-photo { border-radius: 0; box-shadow: none; opacity: 0.7; object-position: center 30%; }
-  .hero-visual::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(15, 33, 40, 0.55) 0%, rgba(15, 33, 40, 0.35) 40%, rgba(15, 33, 40, 0.85) 100%);
+  .hero-photo { object-position: center 30%; }
+  .hero-visual::after,
+  [dir="rtl"] .hero-visual::after {
+    background: linear-gradient(180deg, rgba(15, 33, 40, 0.55) 0%, rgba(15, 33, 40, 0.6) 45%, rgba(15, 33, 40, 0.9) 100%);
   }
 }
 
 @media (max-width: 768px) {
   .hero { padding: 80px 8%; text-align: center; justify-content: center; }
-  .hero-frame { inset: 14px; }
-  .hero-tag { letter-spacing: 4px; }
+  .hero-tag { letter-spacing: 0.24em; }
   .hero-tag::after {
     content: ""; width: 42px; height: 1px;
     background: linear-gradient(90deg, #D9C3AA, transparent);
@@ -211,7 +193,7 @@
 [dir="rtl"] .hero-divider { background: linear-gradient(270deg, #D9C3AA, transparent); }
 [dir="rtl"] .hero-btn::before { transform-origin: right; }
 [dir="rtl"] .hero-btn:hover .arrow { transform: translateX(-6px); }
-[dir="rtl"] .hero-content h1 { line-height: 1.35; font-weight: 700; }
+[dir="rtl"] .hero-content h1 { font-size: clamp(2.8rem, 5.6vw, 4.8rem); line-height: 1.4; font-weight: 600; }
 [dir="rtl"] .hero-content h1 em { padding-bottom: 14px; }
 [dir="rtl"] .hero-btn { font-size: 0.95rem; }
 [dir="rtl"] .hero-tag { font-size: 0.85rem; }

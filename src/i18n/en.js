@@ -166,9 +166,13 @@ const en = {
     badPhone: "Please enter a valid phone number.",
     place: "Place Order",
     cod: "Cash on delivery",
-    emptyTitle: "Your cart is empty",
-    emptyText: "Let's create something sweet for someone special.",
+    emptyTag: "Juba Cart",
+    emptyTitle1: "Your cart is ",
+    emptyTitle2: "waiting for a gift",
+    emptyText:
+      "Pick an occasion, fill a box with pieces you love, and we'll wrap it with care for someone special.",
     emptyBtn: "Start Your Box",
+    emptyPlay: "Let the wheel pick",
   },
   confirm: {
     tag: "Order Confirmed",

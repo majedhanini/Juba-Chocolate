@@ -33,8 +33,11 @@ const ar = {
     title: "ما هي المناسبة؟",
     text: "دعنا نجد هدية الشوكولاتة المثالية للحظتك المميّزة.",
     choose: "اختر",
+    pickTitle: "أي مناسبة؟",
+    pickText: "اختر المناسبة الأقرب، ونجهّز العلبة على ذوقها.",
+    close: "إغلاق",
     subtitles: {
-      Birthday: "احتفل بعام جديد حلو مع علبة مليئة بالفرح.",
+      Occasions: "زيارات وأفراح، علبة حلوة لكل لحظة.",
       Graduation: "كرّم تعبهم بهدية يستحقونها.",
       Anniversary: "قل أحبك بأحلى طريقة ممكنة.",
     },
@@ -255,6 +258,11 @@ const ar = {
 // إذا قيمة مش موجودة هون بتنعرض زي ما هي
 export const arValues = {
   // المناسبات
+  Occasions: "المناسبات",
+  "Newborn Visit": "زيارات مواليد",
+  "Get Well Visit": "زيارات مرضى",
+  "Family Visit": "زيارات عائلية",
+  Celebrations: "أفراح",
   Birthday: "عيد ميلاد",
   Graduation: "تخرّج",
   Anniversary: "ذكرى سنوية",

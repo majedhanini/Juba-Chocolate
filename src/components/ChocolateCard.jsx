@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { RefreshCw } from "lucide-react";
 import { useSettings } from "../settings/context";
 import "./ChocolateCard.css";
 
@@ -11,31 +13,50 @@ export default function ChocolateCard({
   index = 0,
 }) {
   const { t, tv } = useSettings();
+  const [back, setBack] = useState(false);
+  const flip = () => setBack((b) => !b);
   return (
     <div
       className={`choco-card ${qty ? "on" : ""}`}
-      tabIndex={item.imageFront ? 0 : undefined}
       style={{ "--delay": `${index * 0.08}s` }}
     >
-      <div
-        className="choco-img"
-        style={{
-          backgroundImage: `url(${item.image}), var(--img-bg)`,
-        }}
-      >
-        {/* الوجه الأمامي (سادة) بيبين لما تمرق على الكرت */}
-        {item.imageFront && (
-          <span
-            className="choco-img-front"
-            style={{ backgroundImage: `url(${item.imageFront})` }}
+      <div className="choco-img">
+        {item.imageFront ? (
+          /* الوجه الأمامي (سادة) أول، وزر "اقلب" بيوري الخلف مع المكسرات */
+          <div
+            className={`choco-flip ${back ? "is-back" : ""}`}
+            onClick={flip}
             aria-hidden="true"
+          >
+            <span
+              className="face face-front"
+              style={{ backgroundImage: `url(${item.imageFront})` }}
+            ></span>
+            <span
+              className="face face-back"
+              style={{ backgroundImage: `url(${item.image})` }}
+            ></span>
+          </div>
+        ) : (
+          <span
+            className="face"
+            style={{ backgroundImage: `url(${item.image})` }}
           ></span>
         )}
         {item.imageFront && (
-          <span className="choco-side">
-            <span className="side-back">{t("recs.sideBack")}</span>
-            <span className="side-front">{t("recs.sideFront")}</span>
-          </span>
+          <button
+            type="button"
+            className="choco-side"
+            onClick={flip}
+            aria-pressed={back}
+            aria-label={`${t("recs.flip")}: ${
+              back ? t("recs.sideBack") : t("recs.sideFront")
+            }`}
+          >
+            <RefreshCw size={13} strokeWidth={1.8} aria-hidden="true" />
+            <span>{back ? t("recs.sideBack") : t("recs.sideFront")}</span>
+            <span className="flip-word">· {t("recs.flip")}</span>
+          </button>
         )}
         <span className="match">{t("recs.match", { n: match })}</span>
         {qty > 0 && <span className="qty-badge">×{qty}</span>}

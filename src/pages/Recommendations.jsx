@@ -57,6 +57,8 @@ export default function Recommendations() {
     .filter(
       (c) => !prefs.type || c.type === prefs.type || c.category === "Printed",
     )
+    // أصناف خاصة بمناسبة معينة (تخرّج، مواليد) بتطلع بس فيها
+    .filter((c) => c.occasions === "all" || c.occasions.includes(occasion))
     .filter((c) => !c.allergens.some((a) => prefs.avoid?.includes(a)))
     .map((c) => ({ ...c, match: score(c, prefs, occasion) }))
     .sort((a, b) => b.match - a.match);

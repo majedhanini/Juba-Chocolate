@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { KEYS, getStep } from "../utils/storage";
 import { ribbons } from "../data/ribbons";
+import { themeFor } from "../data/wrapThemes";
 import { useSettings } from "../settings/context";
 import GiftBox3D from "../components/GiftBox3D";
 import GiftQR from "../components/GiftQR";
@@ -25,9 +26,18 @@ export default function OrderConfirmation() {
   // أول علبة فيها رسالة هي اللي بتطلع من الهدية
   const gift = order.items.find((x) => x.message) || order.items[0] || {};
   const ribbon = ribbons.find((r) => r.name === gift.ribbon)?.color;
+  // نفس تغليف المناسبة اللي اختاره (طلبات قديمة: من المناسبة)
+  const theme = themeFor(gift.wrap || gift.occasion);
 
   return (
-    <section className="confirm">
+    <section
+      className="confirm"
+      style={{
+        "--c1": theme.box[0],
+        "--c2": ribbon || "#D9C3AA",
+        "--c3": theme.accent,
+      }}
+    >
       <div className="confetti">
         {Array.from({ length: 14 }).map((_, i) => (
           <span key={i} style={{ "--i": i }}></span>
@@ -36,12 +46,16 @@ export default function OrderConfirmation() {
 
       <GiftBox3D
         ribbon={ribbon}
+        theme={theme}
         to={gift.to ? t("confirm.dear", { x: gift.to }) : ""}
         message={gift.message || t("confirm.defaultMsg")}
         sign={t("custom.sign")}
         hint={t("confirm.tapBox")}
       />
 
+      {theme.id !== "default" && (
+        <span className="cf-occ">{t(`wrap.${theme.id}.title`)}</span>
+      )}
       <span className="cf-tag">{t("confirm.tag")}</span>
       <h1>
         {t("confirm.thanks")}

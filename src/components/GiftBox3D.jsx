@@ -1,10 +1,12 @@
 import { useState } from "react";
+import Topper from "./Topper";
 import "./GiftBox3D.css";
 
 // علبة هدية ثلاثية الأبعاد: بتنزل، بتهتز، الغطا بيفتح،
 // الشوكولاتة بتبين جوا، والرسالة بتطلع منها لفوق
 export default function GiftBox3D({
   ribbon = "#D9C3AA",
+  theme,
   to,
   message,
   sign,
@@ -18,7 +20,16 @@ export default function GiftBox3D({
         key={play}
         type="button"
         className="gift3d-scene"
-        style={{ "--ribbon": ribbon }}
+        style={{
+          "--ribbon": ribbon,
+          // ألوان ونقشة تغليف المناسبة (تخرج، عيد ميلاد...)
+          ...(theme && {
+            "--box1": theme.box[0],
+            "--box2": theme.box[1],
+            "--pattern": theme.pattern,
+            "--accent": theme.accent,
+          }),
+        }}
         onClick={() => setPlay(play + 1)}
         aria-label={hint}
         title={hint}
@@ -61,6 +72,13 @@ export default function GiftBox3D({
             <span key={i} style={{ "--i": i }}></span>
           ))}
         </span>
+
+        {/* زينة المناسبة بتنط جنب العلبة */}
+        {theme?.topper && (
+          <span className={`gift3d-topper t-${theme.topper}`}>
+            <Topper type={theme.topper} />
+          </span>
+        )}
 
         {/* الرسالة بتطلع من العلبة */}
         <span className="gift3d-note">

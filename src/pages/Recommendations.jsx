@@ -45,8 +45,10 @@ export default function Recommendations() {
   const prefs = getStep(KEYS.preferences, {});
   const occasion = getStep(KEYS.occasion, "");
 
-  // مؤقتاً: بنشيل بس اللي فيها مكونات ممنوعة، والباقي مرتب حسب المطابقة
+  // بنعرض بس النوع اللي اختاره (داكنة / بالحليب / بيضاء)
+  // وبنشيل اللي فيها مكونات ممنوعة، والباقي مرتب حسب المطابقة
   const results = chocolates
+    .filter((c) => !prefs.type || c.type === prefs.type)
     .filter((c) => !c.allergens.some((a) => prefs.avoid?.includes(a)))
     .map((c) => ({ ...c, match: score(c, prefs, occasion) }))
     .sort((a, b) => b.match - a.match);

@@ -1,6 +1,6 @@
 export const types = ["Dark", "Milk", "White"];
 export const flavors = ["Hazelnut", "Almond", "Coconut"];
-export const categories = ["Bars", "Dates", "Printed", "Spoons"];
+export const categories = ["Bars", "Dates", "Printed", "Spoons", "Raisins"];
 
 // جمل جاهزة للحلوى المطبوعة (الزبون بيقدر يكتب غيرها)
 export const printIdeas = {
@@ -156,4 +156,19 @@ export const chocolates = [
     image: `/images/spoons/${files[0]}.jpg`,
     designs: files.map((f) => ({ image: `/images/spoons/${f}.jpg` })),
   })),
+  // زبيب بالحليب 11 غ (ملفوف بورق فضي)
+  // ⚠️ السعر مؤقت
+  {
+    id: 501,
+    name: "Milk Chocolate Raisins",
+    category: "Raisins",
+    type: "Milk",
+    weight: 11,
+    flavors: [],
+    allergens: ["Lactose"],
+    sweetness: 3,
+    price: 1.0,
+    occasions: "all",
+    image: "/images/raisins/milk.jpg",
+  },
 ];

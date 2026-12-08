@@ -295,6 +295,9 @@ export const arValues = {
   Rectangle: "مستطيل",
   Square: "مربع",
   Cube: "مكعب",
+  // الزبيب
+  Raisins: "زبيب",
+  "Milk Chocolate Raisins": "زبيب بالحليب",
   // الملاعق
   Spoons: "ملاعق",
   "Milk Chocolate Spoon": "ملعقة شوكولاتة بالحليب",

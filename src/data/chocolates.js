@@ -1,5 +1,15 @@
 export const types = ["Dark", "Milk", "White"];
-export const flavors = ["Hazelnut", "Almond", "Coconut", "Mint"];
+// النكهات اللي بيختار منها الزبون (كلها موجودة بمنتجاتنا)
+export const flavors = [
+  "Hazelnut",
+  "Almond",
+  "Pistachio",
+  "Coconut",
+  "Caramel",
+  "Coffee",
+  "Orange",
+  "Mint",
+];
 export const categories = [
   "Bars",
   "Dates",

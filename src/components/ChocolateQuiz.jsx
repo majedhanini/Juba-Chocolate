@@ -1,21 +1,69 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { quiz } from "../data/quiz";
+import { chocolates, flavors } from "../data/chocolates";
 import { KEYS, setStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "./Arrow";
 import "./ChocolateQuiz.css";
 
-// النوع الأكثر تكراراً بالأجوبة، والنكهات اللي اختارها
+// منتجات بتطلع لكل الناس (مش خاصة بمناسبة معينة)
+const general = chocolates.filter((c) => c.occasions === "all");
+
+// النتيجة: النوع من أول سؤال، والنكهات والأقسام من باقي الأجوبة،
+// وبعدين بنرتب منتجاتنا حسب قربها من الأجوبة
 function getResult(picks) {
-  const score = { Dark: 0, Milk: 0, White: 0 };
-  picks.forEach((a) => score[a.type]++);
-  // لو تعادل، آخر جواب بيحسم
-  const max = Math.max(...Object.values(score));
-  const tied = Object.keys(score).filter((k) => score[k] === max);
-  const type = tied.includes(picks.at(-1).type) ? picks.at(-1).type : tied[0];
-  const liked = [...new Set(picks.map((a) => a.flavor).filter(Boolean))];
-  return { type, liked: liked.slice(0, 3) };
+  const type = picks.find((a) => a.type)?.type || "Milk";
+  const liked = [...new Set(picks.flatMap((a) => a.flavors || []))];
+  const cats = picks.flatMap((a) => a.cats || []);
+  const cookie = picks.some((a) => a.cookie);
+  const plain = picks.some((a) => a.plain);
+
+  const score = (c) => {
+    let s = cats.filter((k) => k === c.category).length * 3;
+    s += c.flavors.filter((f) => liked.includes(f)).length * 2;
+    if (c.type === type) s += 2;
+    else if (c.anyType || c.category === "Printed") s += 1;
+    if (cookie && c.allergens.includes("Gluten")) s += 3;
+    if (plain && !c.flavors.length && !c.allergens.includes("Gluten")) s += 2;
+    return s;
+  };
+  const ranked = general
+    .map((c) => ({ c, s: score(c) }))
+    .sort((a, b) => b.s - a.s || a.c.id - b.c.id)
+    .map((x) => x.c);
+  // 3 اقتراحات: الأقرب أولاً، وبعدين بنتأكد إنه كل جواب إله صنف بيمثّله
+  // (النكهة، البسكويت، القسم...) وبصور مختلفة (الملاعق بتتشارك صورة)
+  const wants = [
+    ...(liked.length ? [(c) => c.flavors.some((f) => liked.includes(f))] : []),
+    ...(cookie ? [(c) => c.allergens.includes("Gluten")] : []),
+    ...[...new Set(cats)].map((k) => (c) => c.category === k),
+  ];
+  const suggestions = [ranked[0]];
+  const add = (c) => {
+    if (
+      c &&
+      suggestions.length < 3 &&
+      !suggestions.some((x) => x.image === c.image)
+    )
+      suggestions.push(c);
+  };
+  wants.forEach((ok) => {
+    if (!suggestions.some(ok))
+      add(ranked.find((c) => ok(c) && !suggestions.includes(c)));
+  });
+  ranked.forEach(add);
+
+  // القسم اللي اختاره أكثر شي، عشان نفتحله عليه بصفحة الاقتراحات
+  const focus = cats.length
+    ? cats.reduce((best, k) =>
+        cats.filter((x) => x === k).length >
+        cats.filter((x) => x === best).length
+          ? k
+          : best,
+      )
+    : "";
+  return { type, liked, suggestions, focus };
 }
 
 export default function ChocolateQuiz() {
@@ -30,7 +78,11 @@ export default function ChocolateQuiz() {
   const answer = (a) => setPicks([...picks, a]);
 
   const build = () => {
-    setStep(KEYS.prefill, result);
+    setStep(KEYS.prefill, {
+      type: result.type,
+      liked: result.liked.filter((f) => flavors.includes(f)),
+      focus: result.focus,
+    });
     navigate("/occasion");
   };
 
@@ -51,6 +103,22 @@ export default function ChocolateQuiz() {
             </div>
           </div>
         )}
+        <div className="qr-picks">
+          <span>{t("quiz.picksForYou")}</span>
+          <div>
+            {result.suggestions.map((c) => (
+              <figure key={c.id}>
+                <img src={c.imageFront || c.image} alt="" loading="lazy" />
+                <figcaption>
+                  {tv(c.name)}
+                  {c.weight && (
+                    <small>{t("recs.grams", { n: c.weight })}</small>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
         <button className="play-btn" onClick={build}>
           {t("quiz.build")} <Arrow />
         </button>
@@ -82,7 +150,7 @@ export default function ChocolateQuiz() {
               style={{ "--d": `${i * 0.08}s` }}
               onClick={() => answer(a)}
             >
-              <span className="qa-letter">{["A", "B", "C"][i]}</span>
+              <span className="qa-letter">{"ABCD"[i]}</span>
               {t(`quiz.${q.id}${a.id}`)}
             </button>
           ))}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { types, chocolates } from "../data/chocolates";
+import { categories, chocolates, flavors } from "../data/chocolates";
 import { KEYS, setStep } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "./Arrow";
@@ -8,10 +8,22 @@ import "./FlavorWheel.css";
 
 const SIZE = 320;
 const R = SIZE / 2;
-// العجلة بتلف على أنواع ألواحنا (داكن، بالحليب، أبيض) مرتين
-const slices = [...types, ...types];
+// العجلة بتلف على أقسام منتجات جوبا، وبتطلّع صنف حقيقي من القسم
+const slices = categories;
 const slice = 360 / slices.length;
-const colorOf = { Dark: "#1c3640", Milk: "#782c42", White: "#D9C3AA" };
+const palette = [
+  "#1c3640",
+  "#782c42",
+  "#D9C3AA",
+  "#2f5560",
+  "#9a4560",
+  "#b08d5b",
+  "#4a1a29",
+];
+const lightSlices = ["#D9C3AA"];
+// بس المنتجات العامة (مش الخاصة بالتخرج أو المواليد)
+const poolOf = (cat) =>
+  chocolates.filter((c) => c.category === cat && c.occasions === "all");
 
 // نقطة على الدائرة (الزاوية من فوق ومع عقارب الساعة)
 const point = (deg, r = R - 6) => {
@@ -25,7 +37,7 @@ const labelAngle = (i) => {
   return a > 90 && a < 270 ? a + 180 : a;
 };
 
-const randomIndex = () => Math.floor(Math.random() * slices.length);
+const random = (n) => Math.floor(Math.random() * n);
 
 export default function FlavorWheel() {
   const navigate = useNavigate();
@@ -35,8 +47,8 @@ export default function FlavorWheel() {
   const [result, setResult] = useState(null);
 
   const spin = () => {
-    if (spinning) return;
-    const i = randomIndex();
+    if (spinning !== false) return;
+    const i = random(slices.length);
     // بنلف 6 لفّات كاملة، وبنوقف بحيث نص الشريحة يكون تحت المؤشر
     const target = 360 - (i * slice + slice / 2);
     const current = rotation % 360;
@@ -47,16 +59,25 @@ export default function FlavorWheel() {
 
   const done = () => {
     if (spinning === false) return;
-    setResult(slices[spinning]);
+    const pool = poolOf(slices[spinning]);
+    setResult(pool[random(pool.length)]);
     setSpinning(false);
   };
 
+  // النوع بنقترحه بس لو الصنف مربوط بنوع معيّن
+  const fixedType =
+    result && !result.anyType && result.category !== "Printed"
+      ? result.type
+      : "";
+
   const buildWith = () => {
-    setStep(KEYS.prefill, { type: result });
+    setStep(KEYS.prefill, {
+      ...(fixedType && { type: fixedType }),
+      liked: result.flavors.filter((f) => flavors.includes(f)),
+      focus: result.category,
+    });
     navigate("/occasion");
   };
-
-  const matches = result ? chocolates.filter((c) => c.type === result) : [];
 
   return (
     <div className="wheel-box">
@@ -72,11 +93,10 @@ export default function FlavorWheel() {
           {slices.map((f, i) => {
             const [x1, y1] = point(i * slice);
             const [x2, y2] = point((i + 1) * slice);
-            const [tx, ty] = point(i * slice + slice / 2, R * 0.62);
-            const fill = colorOf[f];
-            const light = f === "White";
+            const [tx, ty] = point(i * slice + slice / 2, R * 0.64);
+            const fill = palette[i % palette.length];
             return (
-              <g key={`${f}-${i}`}>
+              <g key={f}>
                 <path
                   d={`M${R},${R} L${x1},${y1} A${R - 6},${R - 6} 0 0 1 ${x2},${y2} Z`}
                   fill={fill}
@@ -87,7 +107,7 @@ export default function FlavorWheel() {
                   x={tx}
                   y={ty}
                   className="wheel-label"
-                  fill={light ? "#1c3640" : "#f5ebdd"}
+                  fill={lightSlices.includes(fill) ? "#1c3640" : "#f5ebdd"}
                   transform={`rotate(${labelAngle(i)} ${tx} ${ty})`}
                 >
                   {tv(f)}
@@ -108,16 +128,26 @@ export default function FlavorWheel() {
 
       <div className="wheel-side">
         {result ? (
-          <div className="wheel-result" key={result}>
+          <div className="wheel-result" key={result.id}>
             <span className="wr-tag">{t("play.youGot")}</span>
-            <h3>{tv(result)}</h3>
-            {matches.length > 0 && (
-              <p className="wr-try">
-                {t("play.tryIn")} {matches.map((c) => tv(c.name)).join(" · ")}
-              </p>
-            )}
+            <img
+              className="wr-img"
+              src={result.imageFront || result.image}
+              alt=""
+            />
+            <h3>{tv(result.name)}</h3>
+            <p className="wr-try">
+              {[
+                tv(result.category),
+                fixedType && t("recs.chocolate", { x: tv(fixedType) }),
+                result.weight && t("recs.grams", { n: result.weight }),
+                ...result.flavors.map(tv),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
             <button className="play-btn" onClick={buildWith}>
-              {t("play.buildWith", { x: tv(result) })} <Arrow />
+              {t("play.buildWith", { x: tv(result.name) })} <Arrow />
             </button>
             <button className="play-link" onClick={spin}>
               {t("play.spinAgain")}

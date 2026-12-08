@@ -14,6 +14,7 @@ export default function ChocolateCard({
   return (
     <div
       className={`choco-card ${qty ? "on" : ""}`}
+      tabIndex={item.imageFront ? 0 : undefined}
       style={{ "--delay": `${index * 0.08}s` }}
     >
       <div
@@ -22,6 +23,20 @@ export default function ChocolateCard({
           backgroundImage: `url(${item.image}), var(--img-bg)`,
         }}
       >
+        {/* الوجه الأمامي (سادة) بيبين لما تمرق على الكرت */}
+        {item.imageFront && (
+          <span
+            className="choco-img-front"
+            style={{ backgroundImage: `url(${item.imageFront})` }}
+            aria-hidden="true"
+          ></span>
+        )}
+        {item.imageFront && (
+          <span className="choco-side">
+            <span className="side-back">{t("recs.sideBack")}</span>
+            <span className="side-front">{t("recs.sideFront")}</span>
+          </span>
+        )}
         <span className="match">{t("recs.match", { n: match })}</span>
         {qty > 0 && <span className="qty-badge">×{qty}</span>}
       </div>
@@ -32,6 +47,11 @@ export default function ChocolateCard({
         </span>
         <h3>{tv(item.name)}</h3>
         <div className="tags">
+          {item.weight && (
+            <span className="tag-weight">
+              {t("recs.grams", { n: item.weight })}
+            </span>
+          )}
           {item.flavors.map((f) => (
             <span key={f}>{tv(f)}</span>
           ))}

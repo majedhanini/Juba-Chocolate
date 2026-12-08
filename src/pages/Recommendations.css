@@ -119,3 +119,25 @@
   .box-preview { padding: 22px; }
   .recs-grid { grid-template-columns: 1fr; }
 }
+
+/* البحث */
+.recs-search {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 22px; padding: 0 16px; height: 50px;
+  border-radius: 50px; background: var(--white);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.recs-search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1); }
+.recs-search svg { font-size: 1.2rem; opacity: 0.6; flex-shrink: 0; }
+.recs-search input {
+  flex: 1; min-width: 0; height: 100%; border: none; outline: none;
+  background: transparent; color: var(--brown); font-size: 0.95rem;
+}
+.recs-search input::-webkit-search-cancel-button { display: none; }
+.recs-search button {
+  border: none; background: none; color: var(--brown);
+  display: flex; padding: 6px; border-radius: 50%;
+}
+.recs-search button:hover { background: rgba(var(--accent-rgb), 0.1); }
+.recs-noresults { opacity: 0.7; margin: 10px 4px 24px; }

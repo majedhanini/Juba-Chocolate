@@ -29,12 +29,13 @@ const en = {
     cta: "Start Your Sweet Journey",
   },
   story: {
-    label: "The Juba story",
+    label: "How Juba chocolate is made",
     scroll: "Scroll",
     cta: "Build Your Box",
+    ingredients: { cocoa: "Cocoa", milk: "Milk", sugar: "Sugar", hazelnut: "Hazelnuts" },
     chapters: [
-      { eyebrow: "The Craft", title: "Made slowly, by hand", text: "Every bar is poured, set and finished by hand in small batches, the way chocolate should be." },
-      { eyebrow: "The Ingredients", title: "Rich in every bite", text: "Roasted hazelnuts, whole almonds and the finest cocoa, layered into dark, milk and white." },
+      { eyebrow: "The Grind", title: "Stone-ground for hours", text: "Cocoa, fresh milk, sugar and roasted hazelnuts, ground slowly until the chocolate turns to silk." },
+      { eyebrow: "The Pour", title: "Poured into every mould", text: "The melted chocolate flows down and sets into the bars and pieces you'll find in every Juba box." },
       { eyebrow: "The Gift", title: "Boxed with love", text: "Choose the pieces, the wrap and the message. We'll turn it into a gift they'll remember." },
     ],
   },

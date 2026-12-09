@@ -624,7 +624,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       pc.visible = k > 0.001;
     });
     const close = seg(p, 0.86, 0.94);
-    lid.position.set(0, 0.5 + (1 - close) * 2.8, 0);
+    lid.position.set(0, 0.5 + (1 - close) * (mobile ? 1.5 : 2.8), 0); // على الموبايل ما يغطّي الكلام
     lid.rotation.set((1 - close) * -0.5, 0, (1 - close) * 0.15);
     const bowK = clamp((p - 0.92) / 0.05);
     bow.scale.setScalar(Math.max(0.001, backOut(bowK)));

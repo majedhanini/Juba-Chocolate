@@ -29,14 +29,13 @@ const en = {
     cta: "Start Your Sweet Journey",
   },
   story: {
-    label: "How a Juba box is made",
+    label: "The Juba story",
     scroll: "Scroll",
     cta: "Build Your Box",
-    scenes: [
-      { eyebrow: "The Bean", title: "It starts with cocoa", text: "Hand-picked cocoa beans, roasted slowly until they smell like home." },
-      { eyebrow: "The Melt", title: "Melted slow & smooth", text: "Ground, stirred and tempered until every drop shines like silk." },
-      { eyebrow: "The Pour", title: "Poured piece by piece", text: "Each mould is filled by hand, so every piece carries a little care." },
-      { eyebrow: "The Box", title: "Boxed with love", text: "Your favourite pieces, wrapped for the person who matters most." },
+    chapters: [
+      { eyebrow: "The Craft", title: "Made slowly, by hand", text: "Every bar is poured, set and finished by hand in small batches, the way chocolate should be." },
+      { eyebrow: "The Ingredients", title: "Rich in every bite", text: "Roasted hazelnuts, whole almonds and the finest cocoa, layered into dark, milk and white." },
+      { eyebrow: "The Gift", title: "Boxed with love", text: "Choose the pieces, the wrap and the message. We'll turn it into a gift they'll remember." },
     ],
   },
   occasion: {

@@ -1,0 +1,264 @@
+/* ===== قصة الشوكولاتة (بتتحرك مع السكرول) ===== */
+.story {
+  --nav-h: 79px;
+  --stage-bg: linear-gradient(170deg, #f7efe3 0%, #efe1cd 60%, #e8d6bd 100%);
+  --arch: rgba(255, 252, 246, 0.75);
+  --arch-edge: rgba(120, 44, 66, 0.06);
+  --drizzle: #6a3820;
+  --shadow: rgba(74, 26, 41, 0.16);
+  --bowl: #fbf6ee;
+  --bowl-edge: #e3d1b8;
+  --tray: #e7d6bf;
+  --cavity: #d6c0a3;
+  --box: #1c3640;
+  --box-in: #f5ebdd;
+  position: relative;
+  height: 420vh;
+  background: var(--stage-bg);
+}
+[data-theme="dark"] .story {
+  --stage-bg: linear-gradient(170deg, #1c3640 0%, #13262e 60%, #0f2128 100%);
+  --arch: rgba(217, 195, 170, 0.05);
+  --arch-edge: rgba(217, 195, 170, 0.08);
+  --drizzle: #b07a52;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --bowl: #24434f;
+  --bowl-edge: #35596a;
+  --tray: #24434f;
+  --cavity: #183039;
+  --box: #4a1a29;
+  --box-in: #24434f;
+}
+
+.story-stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 4%;
+  padding: 0 9%;
+}
+
+/* أقواس ناعمة ورا الرسمة */
+.story-arches { position: absolute; inset: 0; pointer-events: none; }
+.story-arches span {
+  position: absolute; bottom: -10%;
+  border-radius: 999px 999px 0 0;
+  background: var(--arch);
+  box-shadow: inset 0 0 0 1px var(--arch-edge);
+  transform: translateY(calc(var(--p, 0) * -6%));
+}
+.story-arches span:nth-child(1) { inset-inline-end: 8%;  width: 30%; height: 82%; }
+.story-arches span:nth-child(2) { inset-inline-end: 34%; width: 12%; height: 48%; transform: translateY(calc(var(--p, 0) * -14%)); }
+.story-arches span:nth-child(3) { inset-inline-start: -4%; width: 16%; height: 36%; transform: translateY(calc(var(--p, 0) * -20%)); }
+
+/* خيط شوكولاتة بينرسم مع السكرول */
+.story-drizzle {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.22;
+}
+.story-drizzle path {
+  fill: none; stroke: var(--drizzle); stroke-width: 10; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0) * 0.92 - 0.08);
+  vector-effect: non-scaling-stroke;
+}
+[dir="rtl"] .story-drizzle { transform: scaleX(-1); }
+
+/* ===== الكلام ===== */
+.story-copy-wrap { position: relative; z-index: 2; height: 60%; }
+.story-copy {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: var(--vis, 0);
+  transform: translateY(calc(var(--d, 0) * -60px));
+  filter: blur(calc((1 - var(--vis, 0)) * 6px));
+}
+.story-eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track);
+  font-weight: 500; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 22px;
+}
+.story-eyebrow b {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  font-weight: 500; letter-spacing: 0;
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+}
+/* عنوان "منفوخ" ناعم زي الشوكولاتة */
+.story-copy h2 {
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  line-height: 1.02;
+  color: var(--brown);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 30px rgba(74, 26, 41, 0.14);
+  margin-bottom: 22px;
+}
+[data-theme="dark"] .story-copy h2 { text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+.story-copy p {
+  max-width: 420px;
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+[data-theme="dark"] .story-copy p { color: rgba(245, 235, 221, 0.75); }
+.story-cta { margin-top: 34px; align-self: flex-start; }
+/* الزر هون على خلفية فاتحة */
+.story .story-cta {
+  color: var(--white);
+  background: var(--juba-burgundy);
+  border-color: var(--juba-burgundy);
+}
+[data-theme="dark"] .story .story-cta { color: var(--juba-navy-deep); background: var(--juba-beige); border-color: var(--juba-beige); }
+[data-theme="dark"] .story .story-cta:hover { color: #fbf6ee; }
+
+/* ===== الرسمة ===== */
+.story-art { position: relative; z-index: 1; height: 100%; display: grid; place-items: center; }
+.story-art svg { width: min(100%, 78vh); height: auto; overflow: visible; }
+.story-art svg * { transform-box: view-box; }
+
+.scene {
+  opacity: var(--vis, 0);
+  transform: translateY(calc(var(--d, 0) * -90px)) scale(calc(0.92 + var(--vis, 0) * 0.08));
+  transform-origin: 300px 300px;
+}
+.shadow { fill: var(--shadow); filter: blur(6px); }
+
+@keyframes csFloat {
+  0%, 100% { transform: translateY(-8px) rotate(-2deg); }
+  50%      { transform: translateY(8px) rotate(2deg); }
+}
+.float { animation: csFloat 5s ease-in-out infinite; transform-origin: 300px 300px; }
+.mini .float { animation-duration: calc(4s + var(--k) * 0.45s); animation-delay: calc(var(--k) * -0.7s); }
+.float.slow { animation-duration: 7s; }
+
+/* 1. الحبوب الصغيرة بتتفرّق، والكبيرة بتلف */
+.scene-bean .mini {
+  transform: translate(calc(var(--dx) * var(--t, 0)), calc(var(--dy) * var(--t, 0)));
+}
+.scene-bean .big {
+  transform: rotate(calc(var(--t, 0) * 30deg - 10deg)) scale(calc(0.95 + var(--t, 0) * 0.08));
+  transform-origin: 300px 300px;
+}
+
+/* 2. حبوب بتوقع بالوعاء، والشوكولاتة بتعلى */
+.bowl { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 3; }
+.bowl-rim { fill: none; stroke: var(--bowl-edge); stroke-width: 6; }
+.scene-melt .drop {
+  --fall: clamp(0, calc(var(--t, 0) * 1.6 - var(--k) * 0.18), 1);
+  transform: translateY(calc(var(--fall) * 230px - 60px));
+  opacity: calc(1.3 - var(--fall) * 1.3);
+}
+.melt-level { transform: translateY(calc((1 - var(--t, 0)) * 130px)); }
+@keyframes csSpin { to { transform: rotate(360deg); } }
+.swirl { animation: csSpin 9s linear infinite; transform-origin: 300px 330px; }
+
+/* 3. الصبّ: الخيط بينزل، والقوالب بتتعبّى وحدة وحدة */
+.jug-body { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 3; }
+.jug-rim { stroke: var(--bowl-edge); stroke-width: 5; }
+.jug-handle { fill: var(--bowl-edge); }
+/* القدر بيميل وبيصب من طرفه */
+.jug { transform: translate(-20px, 70px) rotate(calc(-18deg - var(--t, 0) * 12deg)); transform-origin: 300px -10px; }
+.stream {
+  transform: scaleY(clamp(0, calc(var(--t, 0) * 2.5), 1));
+  transform-origin: 276px 84px;
+}
+.tray { fill: var(--tray); stroke: var(--bowl-edge); stroke-width: 2; }
+.cavity { fill: var(--cavity); }
+.scene-pour .fill {
+  --f: clamp(0, calc(var(--t, 0) * 7 - var(--i) - 0.6), 1);
+  opacity: var(--f);
+  transform: scale(calc(0.4 + var(--f) * 0.6));
+  transform-box: fill-box; transform-origin: center;
+}
+
+/* 4. القطع بتنزل بالعلبة، والغطا بيطلع لفوق */
+.box-base { fill: var(--box); }
+.box-inside { fill: var(--box-in); }
+.box-lid { fill: var(--box); }
+.cup { fill: rgba(0, 0, 0, 0.12); }
+.lid { transform: translateY(calc(-40px + var(--t, 0) * -40px)) rotate(calc(var(--t, 0) * -4deg)); transform-origin: 300px 150px; }
+.scene-box .piece {
+  --in: clamp(0, calc(var(--t, 0) * 4 - var(--i) * 0.45), 1);
+  transform: translateY(calc((1 - var(--in)) * -280px)) rotate(calc((1 - var(--in)) * 40deg));
+  transform-box: fill-box; transform-origin: center;
+  opacity: clamp(0, calc(var(--in) * 3), 1);
+}
+@keyframes csTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50%      { opacity: 1; transform: scale(1.4); }
+}
+.spark {
+  fill: var(--gold);
+  animation: csTwinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 0.6s);
+  transform-box: fill-box; transform-origin: center;
+}
+
+/* ===== النقاط + "انزل" ===== */
+.story-dots {
+  position: absolute; z-index: 3;
+  inset-inline-end: 28px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.story-dot { background: none; border: 0; padding: 8px; }
+.story-dot span {
+  display: block; width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.3);
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+.story-dot.active span { background: var(--gold); transform: scale(1.6); }
+
+.story-hint {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(var(--accent-rgb), 0.8);
+  opacity: calc(1 - var(--p, 0) * 6);
+}
+.story-hint i {
+  width: 1px; height: 34px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: csHint 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes csHint {
+  0%   { transform: scaleY(0); }
+  60%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ===== موبايل: الكلام فوق والرسمة تحت ===== */
+@media (max-width: 860px) {
+  .story { height: 380vh; }
+  .story-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 42% 58%;
+    padding: 0 7%;
+    gap: 0;
+    text-align: center;
+  }
+  .story-copy-wrap { height: 100%; }
+  .story-copy { align-items: center; justify-content: flex-end; padding-bottom: 6px; }
+  .story-copy h2 { font-size: clamp(2rem, 8.5vw, 2.8rem); margin-bottom: 12px; }
+  .story-copy p { font-size: 0.95rem; }
+  .story-eyebrow { margin-bottom: 14px; }
+  .story-cta { align-self: center; margin-top: 20px; }
+  .story-art svg { width: min(92vw, 100%); max-height: 100%; }
+  .story-dots { inset-inline-end: 8px; }
+  .story-arches span:nth-child(1) { width: 60%; height: 55%; inset-inline-end: 20%; }
+  .story-hint { display: none; }
+  .story-drizzle { opacity: 0.12; }
+}
+[data-theme="dark"] .story-drizzle { opacity: 0.14; }
+
+/* ===== العربي ===== */
+[dir="rtl"] .story-copy h2 { line-height: 1.35; font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+[dir="rtl"] .story-eyebrow { font-size: 0.95rem; }
+@media (max-width: 860px) {
+  [dir="rtl"] .story-copy h2 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
+}

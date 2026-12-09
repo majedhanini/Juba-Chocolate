@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
+import ChocolateStory from "../components/ChocolateStory";
 import "./Home.css";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
   const { t } = useSettings();
 
   return (
+    <>
     <section className="hero">
       <div className="hero-bg"></div>
 
@@ -36,5 +38,8 @@ export default function Home() {
         <img className="hero-photo" src="/images/hero-chocolate.jpg" alt="" />
       </div>
     </section>
+
+    <ChocolateStory />
+    </>
   );
 }

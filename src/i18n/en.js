@@ -34,7 +34,7 @@ const en = {
     cta: "Build Your Box",
     ingredients: { cocoa: "Cocoa", milk: "Milk", sugar: "Sugar", hazelnut: "Hazelnuts" },
     chapters: [
-      { eyebrow: "The Grind", title: "Stone-ground for hours", text: "Cocoa, fresh milk, sugar and roasted hazelnuts, ground slowly until the chocolate turns to silk." },
+      { eyebrow: "The Refine", title: "Refined until silky", text: "Cocoa, fresh milk, sugar and roasted hazelnuts, refined and tempered at just the right heat until the chocolate turns to silk." },
       { eyebrow: "The Pour", title: "Poured into every mould", text: "The melted chocolate flows down and sets into the bars and pieces you'll find in every Juba box." },
       { eyebrow: "The Gift", title: "Boxed with love", text: "Choose the pieces, the wrap and the message. We'll turn it into a gift they'll remember." },
     ],

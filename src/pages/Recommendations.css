@@ -16,13 +16,33 @@
 }
 .size-card:hover { transform: translateY(-4px); border-color: var(--gold); }
 .size-card.on { background: var(--brown); color: var(--white); border-color: var(--brown); box-shadow: 0 15px 35px rgba(var(--ink-rgb), 0.25); }
-/* صورة العلبة الحقيقية */
-.size-img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
-  margin-bottom: 10px; background: #e9ebe6;
-  transition: transform 0.5s ease;
+/* العلبة 3D: منصّة ناعمة، والعلبة بتميل مع الماوس وبتطفو لما تنختار */
+.size-stage {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 10px;
+  border-radius: 16px; perspective: 700px;
+  background: radial-gradient(90% 80% at 50% 35%, #fbf6ee 0%, #ece2d2 75%);
 }
-.size-card:hover .size-img { transform: scale(1.03); }
+[data-theme="dark"] .size-stage { background: radial-gradient(90% 80% at 50% 35%, #36535e 0%, #1f3943 80%); }
+.size-card.on .size-stage { background: radial-gradient(90% 80% at 50% 35%, #2f505c 0%, #173039 80%); }
+.size-stage::after {
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 12%; height: 10%;
+  border-radius: 50%; background: rgba(var(--ink-rgb), 0.28); filter: blur(8px);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.size-img {
+  position: absolute; inset: 6% 4%; width: 92%; height: 88%; object-fit: contain; z-index: 1;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition: transform 0.35s ease;
+}
+.size-card:hover .size-img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.04); }
+.size-card:hover .size-stage::after { transform: scale(0.85); opacity: 0.7; }
+.size-card.on .size-img { animation: box-float 3.2s ease-in-out infinite; }
+.size-card.on .size-stage::after { animation: box-shadow-float 3.2s ease-in-out infinite; }
+@keyframes box-float { 50% { translate: 0 -7px; } }
+@keyframes box-shadow-float { 50% { transform: scale(0.82); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  .size-card.on .size-img, .size-card.on .size-stage::after { animation: none; }
+}
 .size-num { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; }
 .size-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 .size-price { font-size: 0.75rem; opacity: 0.6; }
@@ -112,8 +132,7 @@
 .box-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* صورة العلبة بالمعاينة + مؤشر الوزن */
-.box-photo { border-radius: 18px; overflow: hidden; background: #e9ebe6; }
-.box-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.box3d-hint { margin: 6px 0 2px; text-align: center; font-size: 0.72rem; letter-spacing: 1px; opacity: 0.5; }
 .box-meter {
   height: 8px; margin: 16px 0 6px; border-radius: 8px; overflow: hidden;
   background: rgba(var(--accent-rgb), 0.12);
@@ -159,7 +178,7 @@
 @media (max-width: 520px) {
   .size-row { gap: 10px; flex-wrap: nowrap; }
   .size-card { flex: 1; width: auto; padding: 6px 6px 14px; }
-  .size-img { border-radius: 10px; margin-bottom: 6px; }
+  .size-stage { border-radius: 10px; margin-bottom: 6px; }
   .size-num { font-size: 1.25rem; }
   .size-label { letter-spacing: 1px; font-size: 0.68rem; }
   .box-preview { padding: 22px; }

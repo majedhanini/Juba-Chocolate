@@ -89,6 +89,7 @@ const ar = {
     pieces: "{n} / {total} قطع",
     filled: "{n} من {total}",
     boxEmpty: "اضغط + على أي شوكولاتة لتعبئة علبتك.",
+    dragHint: "اسحب لتلفّ العلبة",
     kilos: "{n} كغ",
     total: "المجموع",
     continue: "متابعة",

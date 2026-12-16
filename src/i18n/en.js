@@ -89,6 +89,7 @@ const en = {
     pieces: "{n} / {total} pieces",
     filled: "{n} of {total}",
     boxEmpty: "Tap + on any chocolate to fill your box.",
+    dragHint: "Drag to turn the box",
     kilos: "{n} kg",
     total: "Total",
     continue: "Continue",

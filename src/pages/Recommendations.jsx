@@ -8,6 +8,7 @@ import {
 } from "../data/chocolates";
 import { packages } from "../data/packages";
 import { boxSizes, BOX_TOLERANCE, boxWeight, pieceWeight } from "../data/boxes";
+import Box3D from "../components/box3d/Box3D";
 import ChocolateCard from "../components/ChocolateCard";
 import ProductViewer from "../components/ProductViewer";
 import { Move3d } from "lucide-react";
@@ -207,6 +208,18 @@ export default function Recommendations() {
     navigate("/customize");
   };
 
+  // ميلان 3D خفيف للعلبة حسب مكان الماوس
+  const tilt = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 18}deg`);
+    e.currentTarget.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`);
+  };
+  const untilt = (e) => {
+    e.currentTarget.style.removeProperty("--ry");
+    e.currentTarget.style.removeProperty("--rx");
+  };
+
   return (
     <section className="recs">
       <header className="recs-head">
@@ -225,8 +238,12 @@ export default function Recommendations() {
             className={`size-card ${box.size === b.size ? "on" : ""}`}
             onClick={() => changeSize(b)}
             aria-pressed={box.size === b.size}
+            onPointerMove={tilt}
+            onPointerLeave={untilt}
           >
-            <img className="size-img" src={b.image} alt="" loading="lazy" />
+            <span className="size-stage">
+              <img className="size-img" src={b.render} alt="" loading="lazy" />
+            </span>
             <span className="size-num">{boxWeight(b.size, t)}</span>
             <span className="size-label">{tv(b.label)}</span>
             <span className="size-price">{t("recs.from", { x: b.base })}</span>
@@ -335,10 +352,14 @@ export default function Recommendations() {
             {t("recs.filled", { n: boxWeight(filled, t), total: boxWeight(box.size, t) })}
           </p>
 
-          {/* صورة العلبة + مؤشر الوزن */}
-          <div className="box-photo">
-            <img src={box.image} alt={t("recs.yourBox", { x: boxWeight(box.size, t) })} />
-          </div>
+          {/* العلبة 3D (بتلف وبتتعبّى) + مؤشر الوزن */}
+          <Box3D
+            size={box.size}
+            fill={filled / box.size}
+            fallback={box.render}
+            label={t("recs.yourBox", { x: boxWeight(box.size, t) })}
+          />
+          <p className="box3d-hint">{t("recs.dragHint")}</p>
           <div
             className={`box-meter ${full ? "full" : ""}`}
             role="progressbar"

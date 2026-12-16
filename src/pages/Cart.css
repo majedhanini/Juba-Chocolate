@@ -167,4 +167,10 @@
 }
 
 /* صورة البكج الجاهز بدل عدد القطع */
-.ci-box.ci-photo { background: #e9ebe6 center / cover no-repeat; }
+.ci-box.ci-photo { position: relative; overflow: hidden; background: #e9ebe6 center / cover no-repeat; }
+/* وزن العلبة فوق الصورة */
+.ci-photo em {
+  position: absolute; inset-inline: 0; bottom: 0; padding: 4px 0;
+  font-style: normal; font-size: 0.72rem; letter-spacing: 0.5px; text-align: center;
+  color: #fbf6ee; background: linear-gradient(transparent, rgba(15, 33, 40, 0.85));
+}

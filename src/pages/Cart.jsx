@@ -10,6 +10,7 @@ import {
 } from "../utils/storage";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
+import { findBox, boxWeight } from "../data/boxes";
 import "./Cart.css";
 
 const delivery = 3;
@@ -156,12 +157,14 @@ export default function Cart() {
               className="cart-item"
               style={{ "--delay": `${i * 0.1}s` }}
             >
-              {item.kind === "package" ? (
+              {item.kind === "package" || findBox(item.size) ? (
                 <div
                   className="ci-box ci-photo"
-                  style={{ backgroundImage: `url(${item.image})` }}
+                  style={{ backgroundImage: `url(${item.image || findBox(item.size).image})` }}
                   aria-hidden="true"
-                ></div>
+                >
+                  {item.kind !== "package" && <em>{boxWeight(item.size, t)}</em>}
+                </div>
               ) : (
                 <div className="ci-box">
                   <span>{item.size}</span>

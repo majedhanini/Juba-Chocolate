@@ -3,6 +3,7 @@ import { useSettings } from "../settings/context";
 import { STAGES, getStage } from "../utils/tracking";
 import { shareUrl } from "../utils/share";
 import { ribbons } from "../data/ribbons";
+import { findBox, boxWeight } from "../data/boxes";
 import "./OrderCard.css";
 
 export default function OrderCard({ order, index, onDelete, now }) {
@@ -69,7 +70,13 @@ export default function OrderCard({ order, index, onDelete, now }) {
         <div className="oc-inner">
           {order.items.map((item) => (
             <div key={item.id} className="oc-item">
-              <div className="oc-box">{item.size}</div>
+              {findBox(item.size) ? (
+                <div className="oc-box oc-photo" style={{ backgroundImage: `url(${findBox(item.size).image})` }}>
+                  <em>{boxWeight(item.size, t)}</em>
+                </div>
+              ) : (
+                <div className="oc-box">{item.size}</div>
+              )}
               <div className="oc-item-info">
                 <h4>{t("orders.itemBox", { x: tv(item.label) })}</h4>
                 <p>

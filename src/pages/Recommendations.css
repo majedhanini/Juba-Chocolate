@@ -10,13 +10,20 @@
 .size-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 50px; flex-wrap: wrap; }
 .size-card {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  width: 140px; padding: 20px 10px; border-radius: 22px; cursor: pointer;
+  width: 180px; padding: 10px 10px 18px; border-radius: 22px; cursor: pointer;
   background: var(--white); color: var(--brown);
   border: 1px solid rgba(var(--accent-rgb), 0.2); transition: all 0.4s ease;
 }
 .size-card:hover { transform: translateY(-4px); border-color: var(--gold); }
 .size-card.on { background: var(--brown); color: var(--white); border-color: var(--brown); box-shadow: 0 15px 35px rgba(var(--ink-rgb), 0.25); }
-.size-num { font-family: var(--font-display); font-size: 2rem; }
+/* صورة العلبة الحقيقية */
+.size-img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
+  margin-bottom: 10px; background: #e9ebe6;
+  transition: transform 0.5s ease;
+}
+.size-card:hover .size-img { transform: scale(1.03); }
+.size-num { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; }
 .size-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 .size-price { font-size: 0.75rem; opacity: 0.6; }
 .size-card.on .size-label { color: var(--juba-beige); }
@@ -104,6 +111,44 @@
 .box-btn:hover:not(:disabled) { background: var(--gold); transform: translateY(-2px); }
 .box-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* صورة العلبة بالمعاينة + مؤشر الوزن */
+.box-photo { border-radius: 18px; overflow: hidden; background: #e9ebe6; }
+.box-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.box-meter {
+  height: 8px; margin: 16px 0 6px; border-radius: 8px; overflow: hidden;
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.box-meter i {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--juba-beige), var(--gold));
+  transition: width 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.box-meter.full i { background: linear-gradient(90deg, var(--gold), #9a4560); }
+[data-theme="dark"] .box-meter.full i { background: linear-gradient(90deg, #c9a96e, var(--juba-beige)); }
+
+/* القطع اللي بالعلبة */
+.box-list { list-style: none; margin: 14px 0 0; max-height: 240px; overflow-y: auto; }
+.box-list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 2px; font-size: 0.88rem;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.1);
+  animation: drop 0.4s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.box-list.surprised li { animation-delay: calc(var(--i, 0) * 0.05s); animation-fill-mode: backwards; }
+.box-list li.box-list-empty { border: 0; opacity: 0.6; font-size: 0.85rem; justify-content: center; text-align: center; animation: none; }
+.box-list .dot { flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.25); }
+.box-list .dot.dark  { background: radial-gradient(circle at 35% 30%, #6b4235, #2b1b18); }
+.box-list .dot.milk  { background: radial-gradient(circle at 35% 30%, #c08a62, #7a4e35); }
+.box-list .dot.white { background: radial-gradient(circle at 35% 30%, #fffaf0, #e3d0b2); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+.box-list .name { flex: 1; }
+.box-list .qty { color: var(--gold); font-weight: 500; }
+.box-list button {
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: transparent; color: inherit; opacity: 0.6; transition: all 0.25s ease;
+}
+.box-list button:hover { opacity: 1; border-color: var(--pink-dark); color: var(--pink-dark); }
+
 @keyframes drop { from { transform: translateY(-20px) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 @media (max-width: 950px) {
@@ -113,8 +158,9 @@
 
 @media (max-width: 520px) {
   .size-row { gap: 10px; flex-wrap: nowrap; }
-  .size-card { flex: 1; width: auto; padding: 16px 6px; }
-  .size-num { font-size: 1.6rem; }
+  .size-card { flex: 1; width: auto; padding: 6px 6px 14px; }
+  .size-img { border-radius: 10px; margin-bottom: 6px; }
+  .size-num { font-size: 1.25rem; }
   .size-label { letter-spacing: 1px; font-size: 0.68rem; }
   .box-preview { padding: 22px; }
   .recs-grid { grid-template-columns: 1fr; }

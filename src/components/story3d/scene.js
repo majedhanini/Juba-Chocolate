@@ -18,26 +18,12 @@ const mixV = (a, b, k, out = new THREE.Vector3()) => out.copy(a).lerp(b, k);
 
 /* ---------- الألوان حسب الثيم ---------- */
 const THEMES = {
-  light: { prop: "#efe3d2", prop2: "#e6d5bf", cream: "#f4ebde", shadow: 0.2, hemiSky: "#fff6ea", hemiGround: "#c9b49a", key: 2.6 },
-  dark: { prop: "#24434f", prop2: "#1c3640", cream: "#cdb89e", shadow: 0.45, hemiSky: "#b9d0d8", hemiGround: "#2a1a12", key: 2.2 },
+  light: { prop: "#efe3d2", prop2: "#e6d5bf", cream: "#f4ebde", machine: "#1c3640", shadow: 0.2, hemiSky: "#fff6ea", hemiGround: "#c9b49a", key: 2.6 },
+  dark: { prop: "#24434f", prop2: "#1c3640", cream: "#cdb89e", machine: "#ece2d4", shadow: 0.45, hemiSky: "#b9d0d8", hemiGround: "#2a1a12", key: 2.2 },
 };
 
 /* ---------- المواد ---------- */
 function makeMaterials() {
-  const speck = document.createElement("canvas");
-  speck.width = speck.height = 256;
-  const g = speck.getContext("2d");
-  g.fillStyle = "#4c4845";
-  g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 2600; i++) {
-    const v = 35 + Math.random() * 85;
-    g.fillStyle = `rgb(${v},${v - 4},${v - 8})`;
-    g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1 + Math.random() * 2);
-  }
-  const granite = new THREE.CanvasTexture(speck);
-  granite.colorSpace = THREE.SRGBColorSpace;
-  granite.wrapS = granite.wrapT = THREE.RepeatWrapping;
-
   // دوّامة على سطح الشوكولاتة السايحة
   const sw = document.createElement("canvas");
   sw.width = sw.height = 512;
@@ -69,7 +55,13 @@ function makeMaterials() {
     nut: new THREE.MeshPhysicalMaterial({ color: "#8c5527", roughness: 0.5, clearcoat: 0.3 }),
     nutCap: new THREE.MeshStandardMaterial({ color: "#c79d6c", roughness: 0.8 }),
     steel: new THREE.MeshStandardMaterial({ color: "#dfe1e4", metalness: 1, roughness: 0.2 }),
-    granite: new THREE.MeshStandardMaterial({ map: granite, color: "#9a948e", roughness: 0.85 }),
+    machine: new THREE.MeshPhysicalMaterial({ color: THEMES.light.machine, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 }),
+    glass: new THREE.MeshPhysicalMaterial({
+      color: "#ffffff", roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
+      transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false,
+    }),
+    led: new THREE.MeshStandardMaterial({ color: "#f3d29b", emissive: "#ffc66e", emissiveIntensity: 1, roughness: 0.4 }),
+    panel: new THREE.MeshPhysicalMaterial({ color: "#0c1418", roughness: 0.15, clearcoat: 1 }),
     cream: new THREE.MeshStandardMaterial({ color: "#f4ebde", roughness: 0.75 }),
     wood: new THREE.MeshStandardMaterial({ color: "#d6b088", roughness: 0.55, side: THREE.DoubleSide }),
     mould: new THREE.MeshStandardMaterial({ color: "#efe4d6", roughness: 0.65 }),
@@ -339,45 +331,127 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     addIng(makeNut(m), new THREE.Vector3(...s), 0.7, i === 0 ? "hazelnut" : "nut-x"),
   );
 
-  /* --- 2. الطاحونة --- */
+  /* --- 2. ماكينة التنعيم الحديثة --- */
   const grinder = new THREE.Group();
   const BOWL_Y = -0.55; // قاع الطاسة
-  const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, BOWL_Y - FLOOR, 64), m.cream);
-  pedestal.position.y = FLOOR + (BOWL_Y - FLOOR) / 2;
-  pedestal.castShadow = pedestal.receiveShadow = true;
+  const BODY_H = BOWL_Y - FLOOR;
+  // جسم الماكينة: مخروط ناعم لامع، أعرض من فوق
+  const bodyR = (y) => 1.34 + 0.28 * clamp((y - 0.1) / (BODY_H - 0.26));
+  const body = new THREE.Mesh(
+    lathe([[0, 0], [1.26, 0], [1.32, 0.03], [1.34, 0.1], [bodyR(BODY_H - 0.16), BODY_H - 0.16], [1.66, BODY_H - 0.07], [1.6, BODY_H], [0, BODY_H]], 96),
+    m.machine,
+  );
+  body.position.y = FLOOR;
+  body.castShadow = body.receiveShadow = true;
+  // خط ذهبي تحت، وحلقة ضو فوق
+  const trim = new THREE.Mesh(new THREE.TorusGeometry(bodyR(0.26), 0.022, 12, 96), m.gold);
+  trim.rotation.x = Math.PI / 2;
+  trim.position.y = FLOOR + 0.26;
+  const ledRing = new THREE.Mesh(new THREE.TorusGeometry(1.655, 0.028, 12, 96), m.led);
+  ledRing.rotation.x = Math.PI / 2;
+  ledRing.position.y = BOWL_Y - 0.1;
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.46, 1.5, 0.08, 72), m.steel);
+  plate.position.y = BOWL_Y - 0.03;
+  // الشاشة: بتعرض الحرارة وهي بتطلع وتنزل (تمبرنغ)
+  const tilt = Math.atan(0.28 / (BODY_H - 0.26));
+  const SCREEN_Y = 1.42;
+  const panel = new THREE.Mesh(new RoundedBoxGeometry(1.12, 0.56, 0.08, 4, 0.04), m.panel);
+  panel.position.set(0, FLOOR + SCREEN_Y, bodyR(SCREEN_Y) - 0.005);
+  panel.rotation.x = tilt;
+  const scr = document.createElement("canvas");
+  scr.width = 256;
+  scr.height = 112;
+  const sctx = scr.getContext("2d");
+  const scrTex = new THREE.CanvasTexture(scr);
+  scrTex.colorSpace = THREE.SRGBColorSpace;
+  m.screen = new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.44), m.screen);
+  screen.position.z = 0.042;
+  panel.add(screen);
+  let screenKey = "";
+  const drawScreen = (temp, speed, flip) => {
+    const k = `${temp}|${Math.round(speed * 10)}|${flip}`;
+    if (k === screenKey) return;
+    screenKey = k;
+    const W = scr.width, H = scr.height;
+    sctx.setTransform(flip ? -1 : 1, 0, 0, 1, flip ? W : 0, 0); // بالعربي الكانفس مقلوب، فبنقلب الكتابة كمان
+    sctx.fillStyle = "#0c1418";
+    sctx.fillRect(0, 0, W, H);
+    sctx.fillStyle = "#f3d29b";
+    sctx.font = "600 58px system-ui, sans-serif";
+    sctx.textBaseline = "middle";
+    sctx.fillText(`${temp}°`, 18, 50);
+    const tw = sctx.measureText(`${temp}°`).width;
+    sctx.font = "500 22px system-ui, sans-serif";
+    sctx.fillStyle = "rgba(243,210,155,0.6)";
+    sctx.fillText("C", 22 + tw, 34);
+    // عمدان السرعة
+    for (let i = 0; i < 6; i++) {
+      sctx.fillStyle = i < Math.round(speed * 6) ? "#f3d29b" : "rgba(243,210,155,0.18)";
+      sctx.fillRect(168 + i * 13, 70 - i * 7, 8, 18 + i * 7);
+    }
+    sctx.fillStyle = "rgba(243,210,155,0.35)";
+    sctx.fillRect(18, 94, 220, 3);
+    sctx.fillStyle = "#f3d29b";
+    sctx.fillRect(18, 94, 220 * clamp((temp - 26) / 19), 3);
+    scrTex.needsUpdate = true;
+  };
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.12, 40), m.gold);
+  knob.rotation.x = Math.PI / 2 + tilt;
+  knob.position.set(0, FLOOR + 0.72, bodyR(0.72) + 0.04);
+  // الطاسة: إزاز شفاف بحافة ستيل
   const bowl = new THREE.Mesh(
-    lathe([[0, 0], [1.28, 0], [1.42, 0.12], [1.5, 0.9], [1.58, 1.02], [1.52, 1.06], [1.42, 0.98], [1.36, 0.2], [1.24, 0.1], [0, 0.1]], 72),
-    m.steel,
+    lathe([[1.28, 0], [1.42, 0.12], [1.5, 0.9], [1.58, 1.02]], 96),
+    m.glass,
   );
   bowl.position.y = BOWL_Y;
-  bowl.castShadow = bowl.receiveShadow = true;
-  bowl.material.side = THREE.DoubleSide;
-  const stone = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.24, 0.12, 64), m.granite);
-  stone.position.y = BOWL_Y + 0.14;
-  const liquid = new THREE.Mesh(new THREE.CylinderGeometry(1.36, 1.3, 1, 72), m.melted);
+  const bowlRim = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.045, 12, 96), m.steel);
+  bowlRim.rotation.x = Math.PI / 2;
+  bowlRim.position.y = BOWL_Y + 1.03;
+  const floorDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.36, 1.3, 0.16, 72), m.steel);
+  floorDisc.position.y = BOWL_Y + 0.08;
+  floorDisc.receiveShadow = true;
+  const liquid = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.32, 1, 72), m.melted);
   liquid.geometry.translate(0, 0.5, 0);
-  liquid.position.y = BOWL_Y + 0.18;
+  liquid.position.y = BOWL_Y + 0.16;
   liquid.scale.y = 0.001;
-  const wheels = new THREE.Group();
-  wheels.position.y = BOWL_Y + 0.62;
-  const wheelGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.34, 48);
-  wheelGeo.rotateZ(Math.PI / 2);
-  const wheelMeshes = [];
-  [-1, 1].forEach((sgn) => {
-    const w = new THREE.Mesh(wheelGeo, m.granite);
-    w.position.x = sgn * 0.62;
-    w.castShadow = true;
-    wheels.add(w);
-    wheelMeshes.push(w);
-  });
-  const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.9, 16), m.steel);
-  axle.position.y = 0.5;
-  const arm = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.12, 0.16, 3, 0.05), m.steel);
-  wheels.add(axle, arm);
-  const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), m.cap);
-  capTop.position.y = 1.45;
-  wheels.add(capTop);
-  grinder.add(pedestal, bowl, stone, liquid, wheels);
+  // الشفرات واللولب اللي بيلفّوا جوّا
+  const blades = new THREE.Group();
+  blades.position.y = BOWL_Y + 0.16;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.86, 20), m.steel);
+  shaft.position.y = 0.43;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.1, 32), m.steel);
+  hub.position.y = 0.06;
+  blades.add(shaft, hub);
+  const bladeGeo = new RoundedBoxGeometry(0.78, 0.03, 0.16, 2, 0.012);
+  bladeGeo.translate(0.42, 0, 0);
+  for (let i = 0; i < 4; i++) {
+    const b = new THREE.Mesh(bladeGeo, m.steel);
+    b.position.y = 0.1 + (i % 2) * 0.06;
+    b.rotation.set(0.38, (i * Math.PI) / 2, i % 2 ? 0.16 : -0.1);
+    b.castShadow = true;
+    blades.add(b);
+  }
+  const helixPts = [];
+  for (let i = 0; i <= 60; i++) {
+    const t = i / 60, a = t * Math.PI * 3;
+    helixPts.push(new THREE.Vector3(Math.cos(a) * 0.62, 0.2 + t * 0.62, Math.sin(a) * 0.62));
+  }
+  const helix = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helixPts), 120, 0.035, 10), m.steel);
+  helix.castShadow = true;
+  const armGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.62, 10);
+  armGeo.rotateZ(Math.PI / 2);
+  armGeo.translate(0.31, 0, 0);
+  const armTop = new THREE.Mesh(armGeo, m.steel);
+  armTop.position.y = 0.82;
+  armTop.rotation.y = -Math.PI * 3;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.steel);
+  dome.position.y = 0.86;
+  const domeRing = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.02, 8, 32), m.gold);
+  domeRing.rotation.x = Math.PI / 2;
+  domeRing.position.y = 0.86;
+  blades.add(helix, armTop, dome, domeRing);
+  grinder.add(body, trim, ledRing, plate, panel, knob, floorDisc, liquid, blades, bowlRim, bowl);
   scene.add(grinder);
 
   /* --- 3. المزلقة والقالب --- */
@@ -531,6 +605,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     m.prop.color.set(t.prop);
     m.prop2.color.set(t.prop2);
     m.cream.color.set(t.cream);
+    m.machine.color.set(t.machine);
     m.mould.color.set(t.cream).offsetHSL(0, 0, 0.03);
     shadowMat.opacity = t.shadow;
     hemi.color.set(t.hemiSky);
@@ -565,13 +640,16 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       ing.obj.visible = s > 0.002;
     });
 
-    // 2. الطاحونة بتطلع من تحت، والعجلات بتلف، والشوكولاتة بتعلى
+    // 2. الماكينة بتطلع من تحت، والشفرات بتلف، والحرارة بتطلع وبتنزل، والشوكولاتة بتعلى
     const rise = seg(p, 0.1, 0.22);
     grinder.position.y = -7 * (1 - rise);
     grinder.visible = rise > 0.001;
-    const grindSpeed = 0.4 + seg(p, 0.22, 0.3) * 1.6;
-    wheels.rotation.y = idle * grindSpeed + p * 30;
-    wheelMeshes.forEach((w) => (w.rotation.x = -(idle * grindSpeed + p * 30) * 2.2));
+    const run = seg(p, 0.2, 0.3) * (1 - seg(p, 0.6, 0.7) * 0.7);
+    const grindSpeed = 0.4 + run * 2.2;
+    blades.rotation.y = -(idle * grindSpeed + p * 40);
+    m.led.emissiveIntensity = 0.35 + run * 1.1 + Math.sin(idle * 3) * 0.15 * run;
+    const temp = Math.round(28 + 17 * seg(p, 0.2, 0.4) - 14 * seg(p, 0.42, 0.56));
+    if (grinder.visible) drawScreen(temp, run, mirror);
     const level = seg(p, 0.24, 0.42) * (1 - seg(p, 0.56, 0.66) * 0.55);
     liquid.scale.y = Math.max(0.001, level * 0.62);
     liquid.visible = level > 0.002;

@@ -21,7 +21,7 @@ const CHAPTERS = [
   { from: 0.78, to: 1.01 },
 ];
 const STOPS = [0, 0.33, 0.62, 0.98]; // وين بتوديك النقاط
-const LABELS = ["cocoa", "milk", "sugar", "hazelnut"];
+const LABELS = ["butter", "milk", "sugar", "hazelnut"];
 
 function Words({ text }) {
   const words = text.split(" ");

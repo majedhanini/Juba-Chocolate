@@ -32,9 +32,9 @@ const en = {
     label: "How Juba chocolate is made",
     scroll: "Scroll",
     cta: "Build Your Box",
-    ingredients: { cocoa: "Cocoa", milk: "Milk", sugar: "Sugar", hazelnut: "Hazelnuts" },
+    ingredients: { butter: "Cocoa butter", milk: "Milk", sugar: "Sugar", hazelnut: "Hazelnuts" },
     chapters: [
-      { eyebrow: "The Refine", title: "Refined until silky", text: "Cocoa, fresh milk, sugar and roasted hazelnuts, refined and tempered at just the right heat until the chocolate turns to silk." },
+      { eyebrow: "The Refine", title: "Refined until silky", text: "Cocoa, cocoa butter, fresh milk, sugar and roasted hazelnuts, refined and tempered at just the right heat until the chocolate turns to silk." },
       { eyebrow: "The Pour", title: "Poured into every mould", text: "The melted chocolate flows down and sets into the bars and pieces you'll find in every Juba box." },
       { eyebrow: "The Gift", title: "Boxed with love", text: "Choose the pieces, the wrap and the message. We'll turn it into a gift they'll remember." },
     ],

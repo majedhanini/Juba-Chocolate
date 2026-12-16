@@ -10,10 +10,6 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
 const lin = (p, a, b) => clamp((p - a) / (b - a));
-const backOut = (x) => {
-  const c1 = 1.70158, c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-};
 const mixV = (a, b, k, out = new THREE.Vector3()) => out.copy(a).lerp(b, k);
 
 /* ---------- الألوان حسب الثيم ---------- */
@@ -46,8 +42,7 @@ function makeMaterials() {
     melted: new THREE.MeshPhysicalMaterial({ map: swirl, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12 }),
     milkChoc: new THREE.MeshPhysicalMaterial({ color: "#6e3a22", roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
     bean: new THREE.MeshPhysicalMaterial({ color: "#5c2f19", roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.5 }),
-    pod: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.25 }),
-    podInside: new THREE.MeshStandardMaterial({ color: "#f3e6cf", roughness: 0.8 }),
+    butter: new THREE.MeshPhysicalMaterial({ color: "#e9c56f", roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: new THREE.Color("#fff0c0") }),
     milk: new THREE.MeshPhysicalMaterial({ color: "#fbf8f2", roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 }),
     cap: new THREE.MeshPhysicalMaterial({ color: "#782c42", roughness: 0.35, clearcoat: 0.6 }),
     label: new THREE.MeshStandardMaterial({ color: "#1c3640", roughness: 0.6 }),
@@ -66,9 +61,8 @@ function makeMaterials() {
     wood: new THREE.MeshStandardMaterial({ color: "#d6b088", roughness: 0.55, side: THREE.DoubleSide }),
     mould: new THREE.MeshStandardMaterial({ color: "#efe4d6", roughness: 0.65 }),
     mouldHole: new THREE.MeshStandardMaterial({ color: "#a88d70", roughness: 0.85 }),
-    navy: new THREE.MeshPhysicalMaterial({ color: "#1c3640", roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.4 }),
     insert: new THREE.MeshStandardMaterial({ color: "#f5ebdd", roughness: 0.9 }),
-    ribbon: new THREE.MeshPhysicalMaterial({ color: "#6e2239", roughness: 0.3, clearcoat: 0.8, sheen: 0.25, sheenColor: new THREE.Color("#9a4560") }),
+    charcoal: new THREE.MeshPhysicalMaterial({ color: "#2a2d2b", roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
     gold: new THREE.MeshStandardMaterial({ color: "#d4b27a", metalness: 1, roughness: 0.25 }),
     silver: new THREE.MeshStandardMaterial({ color: "#d9dadc", metalness: 1, roughness: 0.3 }),
     foilNavy: new THREE.MeshStandardMaterial({ color: "#1d3c8a", metalness: 0.8, roughness: 0.35 }),
@@ -97,30 +91,19 @@ function beanGeometry() {
   return geo;
 }
 
-function podGeometry() {
-  const pts = [];
-  const L = 2.5;
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    const r = 0.66 * Math.pow(Math.sin(Math.PI * t), 0.75) * (1 - 0.12 * t);
-    pts.push(new THREE.Vector2(Math.max(r, 0.001), t * L - L / 2));
-  }
-  const geo = new THREE.LatheGeometry(pts, 72);
+// قطعة زبدة كاكاو مكسورة: بلوك كريمي، طرفه مكسّر وسطحه مش مستوي تماماً
+function butterGeometry() {
+  const geo = new RoundedBoxGeometry(1.7, 0.72, 1.1, 8, 0.1);
   const pos = geo.attributes.position;
-  const colors = [];
-  const c1 = new THREE.Color("#c98a34"), c2 = new THREE.Color("#a24f22"), c3 = new THREE.Color("#5e2c14");
-  const tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const a = Math.atan2(z, x);
-    const k = 1 + 0.07 * Math.pow(Math.abs(Math.cos(5 * a)), 3) + 0.015 * Math.sin(y * 9 + a * 3);
-    pos.setXYZ(i, x * k, y, z * k);
-    const t = (y + L / 2) / L;
-    tmp.copy(c1).lerp(c2, Math.abs(t - 0.5) * 1.6);
-    tmp.lerp(c3, Math.pow(Math.abs(t - 0.5) * 2, 4));
-    colors.push(tmp.r, tmp.g, tmp.b);
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    // الطرف اليمين مكسور بشكل غير منتظم
+    const edge = 0.62 + 0.1 * Math.sin(y * 9 + z * 4) + 0.07 * Math.sin(z * 13) - 0.12 * y;
+    if (x > edge) x = edge + (x - edge) * 0.15;
+    // تموّج خفيف على السطح
+    const n = 0.018 * Math.sin(x * 7 + z * 5) + 0.012 * Math.sin(z * 11 - y * 6);
+    pos.setXYZ(i, x + n, y + n * 0.6, z + n);
   }
-  geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geo.computeVertexNormals();
   return geo;
 }
@@ -306,11 +289,23 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     ingredients.push({ obj, home: home.clone(), spin, kind, rot: new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6), seed: Math.random() * 10 });
   };
 
-  const pod = new THREE.Group();
-  const podMesh = new THREE.Mesh(podGeometry(), m.pod);
-  pod.add(podMesh);
-  addIng(pod, new THREE.Vector3(0.1, 1.0, 0), 0.25, "cocoa");
-  ingredients[0].rot.set(0.3, 0, -1.05);
+  // زبدة الكاكاو: بلوك كبير وقطعتين صغار مكسورين منه
+  const butter = new THREE.Group();
+  const butterGeo = butterGeometry();
+  butter.add(new THREE.Mesh(butterGeo, m.butter));
+  // شقف صغيرة منكسرة جنبها
+  [[1.25, -0.3, 0.55, 0.36, [0.4, 2.4, 0.5]], [1.05, 0.15, -0.75, 0.3, [-0.6, 1.1, 2.6]]].forEach(([x, y, z, sc, r]) => {
+    const chip = new THREE.Mesh(butterGeo, m.butter);
+    chip.scale.setScalar(sc);
+    chip.position.set(x, y, z);
+    chip.rotation.set(...r);
+    butter.add(chip);
+  });
+  butter.position.x = -0.2;
+  const butterWrap = new THREE.Group();
+  butterWrap.add(butter);
+  addIng(butterWrap, new THREE.Vector3(0.1, 1.0, 0), 0.25, "butter");
+  ingredients[0].rot.set(0.35, -0.5, 0.12);
 
   const beanSpots = [
     [-1.6, 2.1, 0.4], [1.7, 2.3, -0.3], [2.4, 0.6, 0.8], [-2.3, -0.1, 0.9], [1.2, -0.5, 1.4],
@@ -507,40 +502,33 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
   const boxPed = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, BOX.y - FLOOR - 0.35, 64), m.cream);
   boxPed.position.y = -(BOX.y - FLOOR) / 2 - 0.17;
   boxPed.castShadow = boxPed.receiveShadow = true;
-  const boxBase = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.7, 1.6, 4, 0.06), m.navy);
+  // علبة جوبا المربّعة (500 غرام): أسود فحمي، والغطا عليه رسمة الجبال واللوغو
+  const boxBase = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.45, 1.8, 4, 0.04), m.charcoal);
+  boxBase.position.y = -0.12; // علبة رفيعة زي الأصلية
   boxBase.castShadow = boxBase.receiveShadow = true;
-  const insert = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.02, 1.46), m.insert);
-  insert.position.y = 0.351;
+  const insert = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.02, 1.68), m.insert);
+  insert.position.y = 0.106;
   insert.receiveShadow = true;
-  const baseRibbon = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.71, 1.62), m.ribbon);
   const lid = new THREE.Group();
-  const lidMesh = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.32, 1.68, 4, 0.06), m.navy);
+  const lidMesh = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.36, 1.88, 4, 0.03), m.charcoal);
   lidMesh.castShadow = true;
-  const r1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.33, 0.2), m.ribbon);
-  const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.33, 1.7), m.ribbon);
-  const bow = new THREE.Group();
-  const loopGeo = new THREE.TorusGeometry(0.28, 0.07, 16, 48);
-  [-1, 1].forEach((sgn) => {
-    const l = new THREE.Mesh(loopGeo, m.ribbon);
-    l.scale.set(1, 0.6, 1);
-    l.position.set(sgn * 0.27, 0.12, 0);
-    l.rotation.set(0, 0, sgn * 0.35);
-    l.castShadow = true;
-    bow.add(l);
-  });
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), m.ribbon);
-  knot.position.y = 0.1;
-  bow.add(knot);
-  bow.position.y = 0.17;
-  lid.add(lidMesh, r1, r2, bow);
-  boxGroup.add(boxPed, boxBase, insert, baseRibbon, lid);
+  const lidTex = new THREE.TextureLoader().load("/images/boxes/lid-3d.webp");
+  lidTex.colorSpace = THREE.SRGBColorSpace;
+  lidTex.anisotropy = 8;
+  m.lidTop = new THREE.MeshPhysicalMaterial({ map: lidTex, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.5 });
+  const lidTop = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 1.85), m.lidTop);
+  lidTop.rotation.x = -Math.PI / 2;
+  lidTop.position.y = 0.181;
+  lidTop.receiveShadow = true;
+  lid.add(lidMesh, lidTop);
+  boxGroup.add(boxPed, boxBase, insert, lid);
   boxGroup.position.copy(BOX);
   scene.add(boxGroup);
 
   const PIECE_KINDS = ["truffle", "navy", "dome", "red", "truffle", "silver"];
   const pieces = PIECE_KINDS.map((k, i) => {
     const pc = makePiece(m, k);
-    const slot = new THREE.Vector3(-0.62 + (i % 3) * 0.62, 0.36, 0.38 + Math.floor(i / 3) * 0.0);
+    const slot = new THREE.Vector3(-0.62 + (i % 3) * 0.62, 0.116, 0.38 + Math.floor(i / 3) * 0.0);
     slot.x = -0.75 + i * 0.3;
     slot.z = 0.42;
     pc.userData.slot = slot;
@@ -565,8 +553,8 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     { p: 0.43, pos: [0.5, 3.5, 7.3], at: [0.4, -0.35, 0] },
     { p: 0.56, pos: [6.0, 1.2, 8.0], at: [2.3, -0.9, 0.2] },
     { p: 0.68, pos: [5.2, 0.2, 6.8], at: [2.3, -1.8, 0.9] },
-    { p: 0.8, pos: [-2.6, 1.1, 9.6], at: [-3.5, -1.4, 1.9] },
-    { p: 1.0, pos: [-3.0, 1.0, 8.6], at: [-3.6, -1.45, 2.0] },
+    { p: 0.8, pos: [-2.6, 1.9, 9.4], at: [-3.5, -1.4, 1.9] },
+    { p: 1.0, pos: [-3.1, 3.3, 7.6], at: [-3.6, -1.3, 2.0] },
   ].map((k) => ({ p: k.p, pos: new THREE.Vector3(...k.pos), at: new THREE.Vector3(...k.at) }));
   const camPos = new THREE.Vector3(), camAt = new THREE.Vector3();
   const cameraAt = (p) => {
@@ -595,6 +583,10 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     offY = layout.offsetY * h;
     zoom = layout.zoom;
     mirror = !!layout.mirror;
+    // بالعربي الكانفس مقلوب، فبنقلب رسمة الغطا عشان اللوغو ينقرا صح
+    lidTex.wrapS = THREE.RepeatWrapping;
+    lidTex.repeat.x = mirror ? -1 : 1;
+    lidTex.offset.x = mirror ? 1 : 0;
     camera.fov = 34 / zoom;
     camera.setViewOffset(w, h, -offX, -offY, w, h);
     camera.updateProjectionMatrix();
@@ -635,7 +627,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       ing.obj.position.y += Math.sin(Math.PI * k) * 1.4;
       const spin = idle * ing.spin * (1 - k) + k * 4;
       ing.obj.rotation.set(ing.rot.x + spin * 0.6, ing.rot.y + spin, ing.rot.z + spin * 0.3);
-      const s = (1 - seg(p, start + 0.06, start + 0.085)) * (ing.kind === "cocoa" ? 1 - k * 0.4 : 1) * clamp(intro * 1.2);
+      const s = (1 - seg(p, start + 0.06, start + 0.085)) * (ing.kind === "butter" ? 1 - k * 0.4 : 1) * clamp(intro * 1.2);
       ing.obj.scale.setScalar(Math.max(s, 0.0001));
       ing.obj.visible = s > 0.002;
     });
@@ -683,7 +675,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       // من القالب لجوّا العلبة (بالإحداثيات العامة)
       const from = tmpV.copy(MOULD).add(new THREE.Vector3(0, 0.02, 0));
       boxGroup.updateMatrixWorld();
-      const to = new THREE.Vector3(-0.05, 0.36, -0.28).applyMatrix4(boxGroup.matrixWorld);
+      const to = new THREE.Vector3(-0.05, 0.116, -0.28).applyMatrix4(boxGroup.matrixWorld);
       const pos = from.clone().lerp(to, travel);
       pos.y += Math.sin(Math.PI * travel) * 2.0;
       mouldGroup.updateMatrixWorld();
@@ -702,10 +694,8 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       pc.visible = k > 0.001;
     });
     const close = seg(p, 0.86, 0.94);
-    lid.position.set(0, 0.5 + (1 - close) * (mobile ? 1.5 : 2.8), 0); // على الموبايل ما يغطّي الكلام
+    lid.position.set(0, 0.235 + (1 - close) * (mobile ? 1.5 : 2.8), 0); // على الموبايل ما يغطّي الكلام
     lid.rotation.set((1 - close) * -0.5, 0, (1 - close) * 0.15);
-    const bowK = clamp((p - 0.92) / 0.05);
-    bow.scale.setScalar(Math.max(0.001, backOut(bowK)));
     sparkMat.opacity = seg(p, 0.9, 0.97) * (0.6 + Math.sin(idle * 3) * 0.3);
     sparks.rotation.y = idle * 0.15;
 
@@ -716,7 +706,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
   function labelPositions() {
     const out = {};
     ingredients.forEach((ing) => {
-      if (!["cocoa", "milk", "sugar", "hazelnut"].includes(ing.kind)) return;
+      if (!["butter", "milk", "sugar", "hazelnut"].includes(ing.kind)) return;
       tmpV.copy(ing.obj.position);
       tmpV.project(camera);
       out[ing.kind] = {

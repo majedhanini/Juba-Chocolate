@@ -30,6 +30,9 @@ function makeMaterials(loader) {
     white: new THREE.MeshPhysicalMaterial({ color: "#efe0c4", roughness: 0.4, clearcoat: 0.4 }),
     foil: new THREE.MeshStandardMaterial({ color: "#d4b27a", metalness: 1, roughness: 0.28 }),
     date: new THREE.MeshPhysicalMaterial({ color: "#4a2414", roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.25 }),
+    foilNavy: new THREE.MeshStandardMaterial({ color: "#1d3c8a", metalness: 0.85, roughness: 0.3 }),
+    foilSilver: new THREE.MeshStandardMaterial({ color: "#d9dadc", metalness: 1, roughness: 0.28 }),
+    foilRed: new THREE.MeshStandardMaterial({ color: "#8e2a2a", metalness: 0.85, roughness: 0.3 }),
     lid500: new THREE.MeshStandardMaterial({ map: tex("/images/boxes/lid-3d.webp"), roughness: 0.75 }),
     lid1000: new THREE.MeshStandardMaterial({ map: tex("/images/boxes/lid-3d-1kg.webp"), roughness: 0.75 }),
     top250: new THREE.MeshPhysicalMaterial({ map: tex("/images/boxes/box250-top.webp"), roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5 }),
@@ -65,7 +68,18 @@ const pieceGeos = {
   })(),
   round: new THREE.SphereGeometry(0.12, 24, 16),
   date: new THREE.SphereGeometry(0.15, 24, 16).scale(1.35, 0.6, 0.75),
+  bar: new RoundedBoxGeometry(0.3, 0.07, 0.22, 3, 0.025),
+  thin: new RoundedBoxGeometry(0.28, 0.035, 0.28, 2, 0.012),
+  wrapped: new RoundedBoxGeometry(0.26, 0.15, 0.2, 3, 0.05),
 };
+// كل شكل قديش بيرتفع عن أرضية العلبة
+const LIFT = { square: 0.06, dome: 0, round: 0.11, date: 0.08, bar: 0.035, thin: 0.018, wrapped: 0.075 };
+// بنلبّس الخانة شكل ولون القطعة
+function dress(mesh, m, spec) {
+  mesh.geometry = pieceGeos[spec.shape] || pieceGeos.square;
+  mesh.material = m[spec.mat] || m.milk;
+  mesh.userData.lift = LIFT[spec.shape] ?? 0.06;
+}
 const PATTERN = [
   ["square", "dark"], ["dome", "milk"], ["round", "foil"], ["square", "milk"],
   ["dome", "white"], ["square", "dark"], ["round", "milk"], ["dome", "dark"],
@@ -78,13 +92,15 @@ function makePieces(m, cols, rows, pitch, y, kind) {
     for (let c = 0; c < cols; c++) {
       const i = r * cols + c;
       const [shape, mat] = kind === "date" ? ["date", "date"] : PATTERN[(i * 5 + r) % PATTERN.length];
-      const mesh = new THREE.Mesh(pieceGeos[shape], m[mat]);
+      const mesh = new THREE.Mesh();
+      dress(mesh, m, { shape, mat });
+      mesh.userData.fallback = { shape, mat };
       const x = (c - (cols - 1) / 2) * pitch.x;
       const z = (r - (rows - 1) / 2) * pitch.z;
-      mesh.position.set(x, y + (shape === "round" ? 0.11 : shape === "square" ? 0.06 : shape === "date" ? 0.08 : 0), z);
-      mesh.rotation.y = shape === "date" ? 0 : (i % 3) * 0.3;
+      mesh.position.set(x, y, z);
+      mesh.userData.floor = y;
+      mesh.rotation.y = kind === "date" ? 0 : (i % 3) * 0.3;
       mesh.castShadow = true;
-      mesh.userData.home = mesh.position.y;
       mesh.visible = false;
       g.add(mesh);
       list.push(mesh);
@@ -224,6 +240,16 @@ export function createBoxViewer(canvas, { size = 500, interactive = true, still 
     camera.lookAt(0, current.height * 0.4 + lift * span * 0.22, -lift * span * 0.12);
   }
 
+  // القطع الحقيقية اللي بالعلبة: كل خانة بتاخد شكل ولون من الاختيارات (بالتناسب)
+  let picks = [];
+  function dressSlots() {
+    const n = current.pieces.length;
+    const used = Math.max(1, Math.round(fill * n));
+    current.pieces.forEach((p, i) => {
+      const spec = picks.length ? picks[Math.floor((i * picks.length) / used) % picks.length] : p.userData.fallback;
+      dress(p, m, spec);
+    });
+  }
   function applyFill(dt, instant) {
     fillShown = instant ? fill : damp(fillShown, fill, 6, dt);
     const n = current.pieces.length;
@@ -231,9 +257,29 @@ export function createBoxViewer(canvas, { size = 500, interactive = true, still 
     current.pieces.forEach((p, i) => {
       const k = clamp(shown - i);
       p.visible = k > 0.01;
-      p.position.y = p.userData.home + (1 - k) * 0.6;
+      p.position.y = p.userData.floor + p.userData.lift + (1 - k) * 0.6;
       p.scale.setScalar(0.4 + 0.6 * k);
     });
+  }
+
+  // "جرّبها بالعلبة": القطعة بتطفو فوق العلبة وبتلف تحت ضو
+  const preview = new THREE.Group();
+  const previewMesh = new THREE.Mesh();
+  previewMesh.castShadow = true;
+  preview.add(previewMesh);
+  const spot = new THREE.PointLight("#ffe7c2", 0, 4, 1.6);
+  spot.position.set(0.6, 0.9, 1.2);
+  preview.add(spot);
+  scene.add(preview);
+  let previewOn = 0, previewTarget = 0;
+  function applyPreview(dt, instant) {
+    previewOn = instant ? previewTarget : damp(previewOn, previewTarget, 6, dt);
+    preview.visible = previewOn > 0.01;
+    const top = current.height + (current.standing ? 0.55 : 0.75);
+    preview.position.set(0, top + Math.sin(t * 2) * 0.05 + (1 - previewOn) * 0.4, current.standing ? 0.15 : 0.2);
+    previewMesh.rotation.set(0.35, t * 1.1, 0);
+    preview.scale.setScalar(Math.max(0.001, previewOn * 2.6));
+    spot.intensity = previewOn * 3;
   }
 
   function render(dt, instant = false) {
@@ -251,6 +297,7 @@ export function createBoxViewer(canvas, { size = 500, interactive = true, still 
     current.setOpen(open);
     frameCamera();
     applyFill(dt, instant);
+    applyPreview(dt, instant);
     renderer.render(scene, camera);
   }
 
@@ -302,12 +349,25 @@ export function createBoxViewer(canvas, { size = 500, interactive = true, still 
       current = next;
       current.group.visible = true;
       swap = 0;
+      dressSlots();
       frameCamera();
+    },
+    // [{shape, mat}] بترتيب العلبة
+    setPicks(list) {
+      picks = list || [];
+      dressSlots();
+    },
+    // قطعة للتجربة فوق العلبة، أو null لإخفائها
+    setPreview(spec) {
+      if (spec) dress(previewMesh, m, spec);
+      previewTarget = spec ? 1 : 0;
+      openTarget = spec || fill < 0.999 ? 1 : 0;
     },
     // k من 0 لـ 1، والغطا بيضل مفتوح لحد ما تتعبّى
     setFill(k, { openWhenNotFull = true } = {}) {
       fill = clamp(k);
-      openTarget = openWhenNotFull && fill < 0.999 ? 1 : 0;
+      openTarget = (openWhenNotFull && fill < 0.999) || previewTarget ? 1 : 0;
+      dressSlots();
     },
     setView({ yaw: y, open: o, fill: f } = {}) {
       if (y !== undefined) yaw = yawTarget = y;

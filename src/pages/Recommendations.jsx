@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   chocolates,
@@ -9,6 +9,9 @@ import {
 import { packages } from "../data/packages";
 import { boxSizes, BOX_TOLERANCE, boxWeight, pieceWeight } from "../data/boxes";
 import Box3D from "../components/box3d/Box3D";
+import { pieceSpec } from "../components/box3d/pieceSpec";
+import { useFavorites } from "../utils/favorites";
+import { Heart, Gift } from "lucide-react";
 import ChocolateCard from "../components/ChocolateCard";
 import ProductViewer from "../components/ProductViewer";
 import { Move3d } from "lucide-react";
@@ -105,7 +108,12 @@ export default function Recommendations() {
     setCat(k);
     setShape("");
   };
-  const inCat = results.filter((c) => !cat || c.category === cat);
+  // المفضّلة: فلتر خاص بالقلوب اللي حفظها الزبون
+  const favs = useFavorites();
+  const favCount = results.filter((c) => favs.includes(c.id)).length;
+  const inCat = results.filter((c) =>
+    cat === "__fav" ? favs.includes(c.id) : !cat || c.category === cat,
+  );
   const shapes =
     cat === "Pieces"
       ? pieceShapes.filter((s) => inCat.some((c) => c.shape === s))
@@ -173,6 +181,24 @@ export default function Recommendations() {
     const i = pieces.lastIndexOf(id);
     if (i > -1) setPieces(pieces.filter((_, k) => k !== i));
   };
+  // "جرّبها بالعلبة" (زي غرفة القياس): القطعة بتطلع فوق العلبة الـ 3D قبل ما تضيفها
+  const [trying, setTrying] = useState(null);
+  const [placing, setPlacing] = useState(false);
+  const panelRef = useRef(null);
+  const placeTimer = useRef(0);
+  const tryOn = (id) => {
+    if (trying === id) return setTrying(null);
+    setTrying(id);
+    setPlacing(true);
+    clearTimeout(placeTimer.current);
+    placeTimer.current = setTimeout(() => setPlacing(false), 900);
+    // على الموبايل العلبة تحت، فبننزل عليها
+    if (window.matchMedia("(max-width: 900px)").matches)
+      panelRef.current?.querySelector(".box3d")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  useEffect(() => () => clearTimeout(placeTimer.current), []);
+  const tried = trying ? findChoco(trying) : null;
+  const picks = pieces.map((id) => pieceSpec(findChoco(id) || {}));
   const [surprised, setSurprised] = useState(0); // لتشغيل الحركة
   const surprise = () => {
     setPieces(surpriseBox(results, box.size));
@@ -262,7 +288,7 @@ export default function Recommendations() {
             </div>
           ) : (
             <>
-              {cats.length > 1 && (
+              {(cats.length > 1 || favCount > 0) && (
                 <div
                   className="recs-cats"
                   role="group"
@@ -279,6 +305,17 @@ export default function Recommendations() {
                       {k ? tv(k) : t("recs.all")}
                     </button>
                   ))}
+                  {(favCount > 0 || cat === "__fav") && (
+                    <button
+                      type="button"
+                      className={`fav-chip ${cat === "__fav" ? "on" : ""}`}
+                      aria-pressed={cat === "__fav"}
+                      onClick={() => pickCat(cat === "__fav" ? "" : "__fav")}
+                    >
+                      <Heart size={13} strokeWidth={2} fill="currentColor" aria-hidden="true" />
+                      {t("recs.fav")} <span className="fav-n">{favCount}</span>
+                    </button>
+                  )}
                 </div>
               )}
               {shapes.length > 1 && (
@@ -339,6 +376,8 @@ export default function Recommendations() {
                     ideas={ideas}
                     printText={prints[c.id] || ""}
                     onPrintText={(x) => setPrints({ ...prints, [c.id]: x })}
+                    onTry={() => tryOn(c.id)}
+                    trying={trying === c.id}
                   />
                 ))}
               </div>
@@ -346,7 +385,7 @@ export default function Recommendations() {
           )}
         </div>
 
-        <aside className="box-preview">
+        <aside className="box-preview" ref={panelRef}>
           <h3>{t("recs.yourBox", { x: boxWeight(box.size, t) })}</h3>
           <p className="box-count">
             {t("recs.filled", { n: boxWeight(filled, t), total: boxWeight(box.size, t) })}
@@ -356,10 +395,72 @@ export default function Recommendations() {
           <Box3D
             size={box.size}
             fill={filled / box.size}
+            picks={picks}
+            preview={tried && !placing ? pieceSpec(tried) : null}
             fallback={box.render}
             label={t("recs.yourBox", { x: boxWeight(box.size, t) })}
-          />
-          <p className="box3d-hint">{t("recs.dragHint")}</p>
+          >
+            {placing && (
+              <div className="box3d-placing" role="status">
+                <span className="spin" aria-hidden="true"></span>
+                <strong>{t("recs.placing")}</strong>
+                <small>{tried && tv(tried.name)}</small>
+              </div>
+            )}
+          </Box3D>
+          {tried ? (
+            <div className="try-card" key={tried.id}>
+              <span className="try-img" style={{ backgroundImage: `url(${tried.imageFront || tried.image})` }}></span>
+              <span className="try-text">
+                <small>{t("recs.trying")}</small>
+                <strong>{tv(tried.name)}</strong>
+                <em>{t("recs.grams", { n: pieceWeight(tried) })} · ${tried.price.toFixed(2)}</em>
+              </span>
+              <button
+                type="button"
+                className="try-add"
+                disabled={!fits(tried)}
+                onClick={() => {
+                  add(tried.id);
+                  setTrying(null);
+                }}
+              >
+                {fits(tried) ? t("recs.tryAdd") : t("recs.tryFull")}
+              </button>
+              <button type="button" className="try-x" onClick={() => setTrying(null)} aria-label={t("recs.tryClose")}>
+                <PiXLight />
+              </button>
+            </div>
+          ) : (
+            <p className="box3d-hint">
+              {t("recs.dragHint")} · <Gift size={12} strokeWidth={1.8} aria-hidden="true" /> {t("recs.tryHint")}
+            </p>
+          )}
+
+          {/* اختياراتك: صور صغيرة للقطع اللي بالعلبة، بتضغط عليها بتشوفها فوق العلبة */}
+          {pieces.length > 0 && (
+            <div className="your-picks">
+              <span className="your-picks-title">{t("recs.picks")}</span>
+              <div className="your-picks-row">
+                {[...new Set(pieces)].map((id) => {
+                  const c = findChoco(id);
+                  if (!c) return null;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={trying === id ? "on" : ""}
+                      style={{ backgroundImage: `url(${c.imageFront || c.image})` }}
+                      onClick={() => tryOn(id)}
+                      aria-label={t("recs.tryIt", { x: tv(c.name) })}
+                    >
+                      <i>×{qtyOf(id)}</i>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div
             className={`box-meter ${full ? "full" : ""}`}
             role="progressbar"

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { RefreshCw, Move3d } from "lucide-react";
+import { RefreshCw, Move3d, Heart, Gift } from "lucide-react";
+import { toggleFavorite, useFavorites } from "../utils/favorites";
 import ProductViewer from "./ProductViewer";
 import { useSettings } from "../settings/context";
 import "./ChocolateCard.css";
@@ -16,8 +17,16 @@ export default function ChocolateCard({
   printText = "",
   onPrintText,
   ideas = [],
+  onTry,
+  trying = false,
 }) {
   const { t, tv } = useSettings();
+  const favs = useFavorites();
+  const fav = favs.includes(item.id);
+  const [burst, setBurst] = useState(0); // لتشغيل حركة القلوب
+  const love = () => {
+    if (toggleFavorite(item.id)) setBurst((b) => b + 1);
+  };
   const [back, setBack] = useState(false);
   const flip = () => setBack((b) => !b);
   // الحلوى المطبوعة: بنبدأ بتصميم التخرج لو المناسبة تخرّج، وغير هيك بتصميم عام
@@ -104,6 +113,37 @@ export default function ChocolateCard({
         </button>
         <span className="match">{t("recs.match", { n: match })}</span>
         {qty > 0 && <span className="qty-badge">×{qty}</span>}
+        {/* قلب للمفضّلة + "جرّبها بالعلبة" (زي غرفة القياس) */}
+        <span className="choco-tools">
+          <button
+            type="button"
+            className={`choco-fav ${fav ? "on" : ""}`}
+            onClick={love}
+            aria-pressed={fav}
+            aria-label={t(fav ? "recs.favRemove" : "recs.favAdd", { x: tv(item.name) })}
+          >
+            <Heart size={17} strokeWidth={1.8} fill={fav ? "currentColor" : "none"} aria-hidden="true" />
+            {burst > 0 && (
+              <span key={burst} className="fav-burst" aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <i key={i} style={{ "--a": `${i * 60}deg` }}></i>
+                ))}
+              </span>
+            )}
+          </button>
+          {onTry && (
+            <button
+              type="button"
+              className={`choco-try ${trying ? "on" : ""}`}
+              onClick={onTry}
+              aria-pressed={trying}
+              aria-label={t("recs.tryIt", { x: tv(item.name) })}
+              title={t("recs.tryIt", { x: tv(item.name) })}
+            >
+              <Gift size={16} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          )}
+        </span>
       </div>
 
       <div className="choco-info">

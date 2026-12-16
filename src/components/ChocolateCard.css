@@ -18,7 +18,40 @@
   font-size: 0.72rem; letter-spacing: 1px; backdrop-filter: blur(6px);
 }
 .match { inset-inline-start: 14px; background: rgba(251, 246, 238, 0.9); color: #1c3640; }
-.qty-badge { inset-inline-end: 14px; background: var(--gold); color: var(--white); animation: popIn 0.35s ease; }
+.qty-badge { inset-inline-start: 14px; top: 50px; background: var(--gold); color: var(--white); animation: popIn 0.35s ease; }
+
+/* أدوات الكرت: قلب المفضّلة وزر "جرّبها بالعلبة" */
+.choco-tools {
+  position: absolute; top: 12px; inset-inline-end: 12px; z-index: 2;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.choco-tools button {
+  position: relative; width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(251, 246, 238, 0.92); color: #1c3640; backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.choco-tools button:hover { transform: scale(1.1); }
+.choco-try { opacity: 0; transform: translateY(-6px); }
+.choco-card:hover .choco-try, .choco-try:focus-visible, .choco-try.on { opacity: 1; transform: none; }
+@media (hover: none) { .choco-try { opacity: 1; transform: none; } }
+.choco-try.on { background: #782c42; color: #fbf6ee; }
+.choco-fav.on { color: #c2334f; animation: favPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes favPop { 0% { transform: scale(0.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.fav-burst { position: absolute; inset: 0; pointer-events: none; }
+.fav-burst i {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%;
+  background: #c2334f; animation: favBurst 0.6s ease-out forwards;
+  transform: rotate(var(--a)) translateY(0);
+}
+@keyframes favBurst {
+  to { transform: rotate(var(--a)) translateY(-24px) scale(0.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choco-fav.on, .fav-burst i { animation: none; }
+  .fav-burst { display: none; }
+}
 
 .choco-info { padding: 20px 22px 22px; }
 .choco-type { font-size: var(--eyebrow-size); letter-spacing: var(--eyebrow-track); font-weight: 500; text-transform: uppercase; color: var(--gold); }

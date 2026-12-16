@@ -42,8 +42,7 @@ function makeMaterials() {
     melted: new THREE.MeshPhysicalMaterial({ map: swirl, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12 }),
     milkChoc: new THREE.MeshPhysicalMaterial({ color: "#6e3a22", roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
     bean: new THREE.MeshPhysicalMaterial({ color: "#5c2f19", roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.5 }),
-    pod: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.25 }),
-    podInside: new THREE.MeshStandardMaterial({ color: "#f3e6cf", roughness: 0.8 }),
+    butter: new THREE.MeshPhysicalMaterial({ color: "#e9c56f", roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: new THREE.Color("#fff0c0") }),
     milk: new THREE.MeshPhysicalMaterial({ color: "#fbf8f2", roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 }),
     cap: new THREE.MeshPhysicalMaterial({ color: "#782c42", roughness: 0.35, clearcoat: 0.6 }),
     label: new THREE.MeshStandardMaterial({ color: "#1c3640", roughness: 0.6 }),
@@ -92,30 +91,19 @@ function beanGeometry() {
   return geo;
 }
 
-function podGeometry() {
-  const pts = [];
-  const L = 2.5;
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    const r = 0.66 * Math.pow(Math.sin(Math.PI * t), 0.75) * (1 - 0.12 * t);
-    pts.push(new THREE.Vector2(Math.max(r, 0.001), t * L - L / 2));
-  }
-  const geo = new THREE.LatheGeometry(pts, 72);
+// قطعة زبدة كاكاو مكسورة: بلوك كريمي، طرفه مكسّر وسطحه مش مستوي تماماً
+function butterGeometry() {
+  const geo = new RoundedBoxGeometry(1.7, 0.72, 1.1, 8, 0.1);
   const pos = geo.attributes.position;
-  const colors = [];
-  const c1 = new THREE.Color("#c98a34"), c2 = new THREE.Color("#a24f22"), c3 = new THREE.Color("#5e2c14");
-  const tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const a = Math.atan2(z, x);
-    const k = 1 + 0.07 * Math.pow(Math.abs(Math.cos(5 * a)), 3) + 0.015 * Math.sin(y * 9 + a * 3);
-    pos.setXYZ(i, x * k, y, z * k);
-    const t = (y + L / 2) / L;
-    tmp.copy(c1).lerp(c2, Math.abs(t - 0.5) * 1.6);
-    tmp.lerp(c3, Math.pow(Math.abs(t - 0.5) * 2, 4));
-    colors.push(tmp.r, tmp.g, tmp.b);
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    // الطرف اليمين مكسور بشكل غير منتظم
+    const edge = 0.62 + 0.1 * Math.sin(y * 9 + z * 4) + 0.07 * Math.sin(z * 13) - 0.12 * y;
+    if (x > edge) x = edge + (x - edge) * 0.15;
+    // تموّج خفيف على السطح
+    const n = 0.018 * Math.sin(x * 7 + z * 5) + 0.012 * Math.sin(z * 11 - y * 6);
+    pos.setXYZ(i, x + n, y + n * 0.6, z + n);
   }
-  geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geo.computeVertexNormals();
   return geo;
 }
@@ -301,11 +289,23 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
     ingredients.push({ obj, home: home.clone(), spin, kind, rot: new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6), seed: Math.random() * 10 });
   };
 
-  const pod = new THREE.Group();
-  const podMesh = new THREE.Mesh(podGeometry(), m.pod);
-  pod.add(podMesh);
-  addIng(pod, new THREE.Vector3(0.1, 1.0, 0), 0.25, "cocoa");
-  ingredients[0].rot.set(0.3, 0, -1.05);
+  // زبدة الكاكاو: بلوك كبير وقطعتين صغار مكسورين منه
+  const butter = new THREE.Group();
+  const butterGeo = butterGeometry();
+  butter.add(new THREE.Mesh(butterGeo, m.butter));
+  // شقف صغيرة منكسرة جنبها
+  [[1.25, -0.3, 0.55, 0.36, [0.4, 2.4, 0.5]], [1.05, 0.15, -0.75, 0.3, [-0.6, 1.1, 2.6]]].forEach(([x, y, z, sc, r]) => {
+    const chip = new THREE.Mesh(butterGeo, m.butter);
+    chip.scale.setScalar(sc);
+    chip.position.set(x, y, z);
+    chip.rotation.set(...r);
+    butter.add(chip);
+  });
+  butter.position.x = -0.2;
+  const butterWrap = new THREE.Group();
+  butterWrap.add(butter);
+  addIng(butterWrap, new THREE.Vector3(0.1, 1.0, 0), 0.25, "butter");
+  ingredients[0].rot.set(0.35, -0.5, 0.12);
 
   const beanSpots = [
     [-1.6, 2.1, 0.4], [1.7, 2.3, -0.3], [2.4, 0.6, 0.8], [-2.3, -0.1, 0.9], [1.2, -0.5, 1.4],
@@ -627,7 +627,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
       ing.obj.position.y += Math.sin(Math.PI * k) * 1.4;
       const spin = idle * ing.spin * (1 - k) + k * 4;
       ing.obj.rotation.set(ing.rot.x + spin * 0.6, ing.rot.y + spin, ing.rot.z + spin * 0.3);
-      const s = (1 - seg(p, start + 0.06, start + 0.085)) * (ing.kind === "cocoa" ? 1 - k * 0.4 : 1) * clamp(intro * 1.2);
+      const s = (1 - seg(p, start + 0.06, start + 0.085)) * (ing.kind === "butter" ? 1 - k * 0.4 : 1) * clamp(intro * 1.2);
       ing.obj.scale.setScalar(Math.max(s, 0.0001));
       ing.obj.visible = s > 0.002;
     });
@@ -706,7 +706,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
   function labelPositions() {
     const out = {};
     ingredients.forEach((ing) => {
-      if (!["cocoa", "milk", "sugar", "hazelnut"].includes(ing.kind)) return;
+      if (!["butter", "milk", "sugar", "hazelnut"].includes(ing.kind)) return;
       tmpV.copy(ing.obj.position);
       tmpV.project(camera);
       out[ing.kind] = {

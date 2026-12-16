@@ -8,6 +8,7 @@ import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import ShareBox from "../components/ShareBox";
 import GiftWrap from "../components/GiftWrap";
+import { boxWeight } from "../data/boxes";
 import "./CustomizeBox.css";
 
 const wrapFee = 1.5;
@@ -148,7 +149,7 @@ export default function CustomizeBox() {
           </div>
 
           <div className="summary">
-            <h4>{t("custom.boxTitle", { x: tv(box.label), n: box.size })}</h4>
+            <h4>{t("custom.boxTitle", { x: tv(box.label), n: boxWeight(box.size, t) })}</h4>
             {summary.map((s, i) => (
               <div key={i} className="sum-row">
                 <span>

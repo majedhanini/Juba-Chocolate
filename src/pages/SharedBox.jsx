@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { decodeData } from "../utils/share";
 import { chocolates } from "../data/chocolates";
 import { ribbons } from "../data/ribbons";
+import { findBox, boxWeight } from "../data/boxes";
 import { useSettings } from "../settings/context";
 import Arrow from "../components/Arrow";
 import "./SharedBox.css";
@@ -27,6 +28,8 @@ export default function SharedBox() {
 
   const find = (id) => chocolates.find((c) => c.id === id);
   const ribbon = ribbons.find((r) => r.name === box.ribbon);
+  // العلب الجديدة بالوزن إلها صورة؛ الروابط القديمة (بعدد القطع) بتضل بالشبكة
+  const kind = findBox(box.size);
   // نجمع القطع المتشابهة
   const counts = box.pieces.reduce((acc, id) => {
     acc[id] = (acc[id] || 0) + 1;
@@ -43,7 +46,7 @@ export default function SharedBox() {
           {t("share.title1")}
           <em>{t("share.title2")}</em>
         </h1>
-        <p>{t("share.sub", { x: tv(box.label), n: box.size })}</p>
+        <p>{t("share.sub", { n: kind ? boxWeight(box.size, t) : `${box.size} ${t("cart.pcs")}` })}</p>
       </header>
 
       <div className="sh-layout">
@@ -51,6 +54,9 @@ export default function SharedBox() {
           className="sh-box"
           style={{ "--ribbon": ribbon?.color || "#D9C3AA" }}
         >
+          {kind ? (
+            <img className="sh-photo" src={kind.image} alt="" />
+          ) : (
           <div className={`box-grid size-${box.size}`}>
             {Array.from({ length: box.size }).map((_, i) => {
               const c = find(box.pieces[i]);
@@ -64,6 +70,7 @@ export default function SharedBox() {
               );
             })}
           </div>
+          )}
           {ribbon && (
             <span className="sh-ribbon">
               <i></i> {t("share.ribbon", { x: tv(ribbon.name) })}

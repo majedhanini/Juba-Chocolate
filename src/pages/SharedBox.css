@@ -16,6 +16,7 @@
   animation: rise 0.8s ease 0.1s backwards;
 }
 .sh-box .box-grid { border-top: 6px solid var(--ribbon); }
+.sh-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; border-top: 6px solid var(--ribbon); }
 .sh-box .slot.filled { animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; cursor: default; }
 .sh-box .slot.filled:hover { transform: none; opacity: 1; }
 .sh-ribbon { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; font-size: 0.85rem; opacity: 0.75; }

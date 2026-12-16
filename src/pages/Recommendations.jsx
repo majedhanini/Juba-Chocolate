@@ -7,6 +7,7 @@ import {
   printIdeas,
 } from "../data/chocolates";
 import { packages } from "../data/packages";
+import { boxSizes, BOX_TOLERANCE, boxWeight, pieceWeight } from "../data/boxes";
 import ChocolateCard from "../components/ChocolateCard";
 import ProductViewer from "../components/ProductViewer";
 import { Move3d } from "lucide-react";
@@ -22,11 +23,6 @@ import "./Recommendations.css";
 
 const newId = () => Date.now();
 
-const boxSizes = [
-  { size: 6, label: "Petite", base: 5 },
-  { size: 9, label: "Classic", base: 7 },
-  { size: 12, label: "Grand", base: 9 },
-];
 
 // نسبة المطابقة: النوع 40، النكهات لحد 40، المناسبة 20
 function score(item, prefs, occasion) {
@@ -37,14 +33,18 @@ function score(item, prefs, occasion) {
   return Math.max(Math.min(s, 100), 10);
 }
 
-// "فاجئني": بنعبّي العلبة عشوائياً، بس الأنسب إله فرصة أكبر
+// "فاجئني": بنعبّي العلبة عشوائياً لحد ما يكمل وزنها، بس الأنسب إله فرصة أكبر
 function surpriseBox(results, size) {
   const picks = [];
-  const total = results.reduce((s, c) => s + c.match ** 2, 0);
-  for (let i = 0; i < size; i++) {
+  let room = size + BOX_TOLERANCE;
+  for (let guard = 0; guard < 300; guard++) {
+    const fit = results.filter((c) => pieceWeight(c) <= room);
+    if (!fit.length || room <= BOX_TOLERANCE) break;
+    const total = fit.reduce((s, c) => s + c.match ** 2, 0);
     let r = Math.random() * total;
-    const pick = results.find((c) => (r -= c.match ** 2) <= 0) || results[0];
+    const pick = fit.find((c) => (r -= c.match ** 2) <= 0) || fit[0];
     picks.push(pick.id);
+    room -= pieceWeight(pick);
   }
   return picks;
 }
@@ -154,9 +154,20 @@ export default function Recommendations() {
     setAdded([...added, p.id]);
   };
 
-  const full = pieces.length >= box.size;
+  // العلبة بتتعبّى بالوزن: كل قطعة إلها وزنها
+  const findChoco = (id) => chocolates.find((c) => c.id === id);
+  const weightOf = (list) => list.reduce((sum, id) => sum + pieceWeight(findChoco(id)), 0);
+  const filled = weightOf(pieces);
+  const room = box.size + BOX_TOLERANCE - filled;
+  const fits = (c) => pieceWeight(c) <= room;
+  // مليانة لما يضل أقل من هامش صغير، أو ما في ولا قطعة بتساع
+  const full = box.size - filled <= BOX_TOLERANCE || (pieces.length > 0 && !results.some(fits));
+  const left = Math.max(0, box.size - filled);
   const qtyOf = (id) => pieces.filter((x) => x === id).length;
-  const add = (id) => !full && setPieces([...pieces, id]);
+  const add = (id) => {
+    const c = findChoco(id);
+    if (c && fits(c)) setPieces([...pieces, id]);
+  };
   const remove = (id) => {
     const i = pieces.lastIndexOf(id);
     if (i > -1) setPieces(pieces.filter((_, k) => k !== i));
@@ -167,12 +178,14 @@ export default function Recommendations() {
     setSurprised(surprised + 1);
   };
 
+  // لو صغّر العلبة، بنشيل من آخر القطع لحد ما تساع
   const changeSize = (b) => {
     setBox(b);
-    setPieces(pieces.slice(0, b.size));
+    const kept = [...pieces];
+    while (kept.length && weightOf(kept) > b.size + BOX_TOLERANCE) kept.pop();
+    setPieces(kept);
   };
 
-  const findChoco = (id) => chocolates.find((c) => c.id === id);
   const total =
     box.base + pieces.reduce((sum, id) => sum + (findChoco(id)?.price || 0), 0);
 
@@ -186,6 +199,7 @@ export default function Recommendations() {
     setStep(KEYS.box, {
       size: box.size,
       label: box.label,
+      image: box.image,
       pieces,
       prints: usedPrints,
       total,
@@ -210,8 +224,10 @@ export default function Recommendations() {
             key={b.size}
             className={`size-card ${box.size === b.size ? "on" : ""}`}
             onClick={() => changeSize(b)}
+            aria-pressed={box.size === b.size}
           >
-            <span className="size-num">{b.size}</span>
+            <img className="size-img" src={b.image} alt="" loading="lazy" />
+            <span className="size-num">{boxWeight(b.size, t)}</span>
             <span className="size-label">{tv(b.label)}</span>
             <span className="size-price">{t("recs.from", { x: b.base })}</span>
           </button>
@@ -299,7 +315,7 @@ export default function Recommendations() {
                     match={c.match}
                     index={i}
                     qty={qtyOf(c.id)}
-                    full={full}
+                    full={!fits(c)}
                     onAdd={() => add(c.id)}
                     onRemove={() => remove(c.id)}
                     occasion={occasion}
@@ -314,34 +330,48 @@ export default function Recommendations() {
         </div>
 
         <aside className="box-preview">
-          <h3>{t("recs.yourBox", { x: tv(box.label) })}</h3>
+          <h3>{t("recs.yourBox", { x: boxWeight(box.size, t) })}</h3>
           <p className="box-count">
-            {t("recs.pieces", { n: pieces.length, total: box.size })}
+            {t("recs.filled", { n: boxWeight(filled, t), total: boxWeight(box.size, t) })}
           </p>
 
+          {/* صورة العلبة + مؤشر الوزن */}
+          <div className="box-photo">
+            <img src={box.image} alt={t("recs.yourBox", { x: boxWeight(box.size, t) })} />
+          </div>
           <div
-            key={surprised}
-            className={`box-grid size-${box.size} ${surprised ? "surprised" : ""}`}
+            className={`box-meter ${full ? "full" : ""}`}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={box.size}
+            aria-valuenow={Math.min(filled, box.size)}
+            aria-label={t("recs.filled", { n: boxWeight(filled, t), total: boxWeight(box.size, t) })}
           >
-            {Array.from({ length: box.size }).map((_, i) => {
-              const c = pieces[i] && findChoco(pieces[i]);
+            <i style={{ width: `${Math.min(100, (filled / box.size) * 100)}%` }}></i>
+          </div>
+
+          {/* القطع اللي بالعلبة (متجمّعة) */}
+          <ul key={surprised} className={`box-list ${surprised ? "surprised" : ""}`}>
+            {pieces.length === 0 && <li className="box-list-empty">{t("recs.boxEmpty")}</li>}
+            {[...new Set(pieces)].map((id, i) => {
+              const c = findChoco(id);
+              if (!c) return null;
               return (
-                <button
-                  key={i}
-                  type="button"
-                  className={`slot ${c ? "filled " + c.type.toLowerCase() : ""}`}
-                  title={c ? tv(c.name) : t("recs.emptySlot")}
-                  aria-label={
-                    c
-                      ? t("recs.removePiece", { x: tv(c.name) })
-                      : t("recs.emptySlot")
-                  }
-                  disabled={!c}
-                  onClick={() => remove(c.id)}
-                ></button>
+                <li key={id} style={{ "--i": i }}>
+                  <span className={`dot ${c.type.toLowerCase()}`}></span>
+                  <span className="name">{tv(c.name)}</span>
+                  <span className="qty">×{qtyOf(id)}</span>
+                  <button
+                    type="button"
+                    onClick={() => remove(id)}
+                    aria-label={t("recs.removePiece", { x: tv(c.name) })}
+                  >
+                    <PiXLight />
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           <div className="box-total">
             <span>{t("recs.total")}</span>
@@ -357,7 +387,7 @@ export default function Recommendations() {
           <button className="box-btn" disabled={!full} onClick={goNext}>
             {full
               ? t("recs.continue")
-              : t("recs.addMore", { n: box.size - pieces.length })}{" "}
+              : t("recs.addMore", { n: boxWeight(left, t) })}{" "}
             <Arrow />
           </button>
         </aside>

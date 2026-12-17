@@ -62,7 +62,7 @@ function makeMaterials() {
     mould: new THREE.MeshStandardMaterial({ color: "#efe4d6", roughness: 0.65 }),
     mouldHole: new THREE.MeshStandardMaterial({ color: "#a88d70", roughness: 0.85 }),
     insert: new THREE.MeshStandardMaterial({ color: "#f5ebdd", roughness: 0.9 }),
-    charcoal: new THREE.MeshPhysicalMaterial({ color: "#2a2d2b", roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
+    charcoal: new THREE.MeshPhysicalMaterial({ color: "#16262c", roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
     gold: new THREE.MeshStandardMaterial({ color: "#d4b27a", metalness: 1, roughness: 0.25 }),
     silver: new THREE.MeshStandardMaterial({ color: "#d9dadc", metalness: 1, roughness: 0.3 }),
     foilNavy: new THREE.MeshStandardMaterial({ color: "#1d3c8a", metalness: 0.8, roughness: 0.35 }),
@@ -502,7 +502,7 @@ export function createChocolateScene(canvas, { mobile = false } = {}) {
   const boxPed = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, BOX.y - FLOOR - 0.35, 64), m.cream);
   boxPed.position.y = -(BOX.y - FLOOR) / 2 - 0.17;
   boxPed.castShadow = boxPed.receiveShadow = true;
-  // علبة جوبا المربّعة (500 غرام): أسود فحمي، والغطا عليه رسمة الجبال واللوغو
+  // علبة جوبا المربّعة (500 غرام): جوانب خضرا غامقة، والغطا الكريمي عليه رسمة الجبال واللوغو
   const boxBase = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.45, 1.8, 4, 0.04), m.charcoal);
   boxBase.position.y = -0.12; // علبة رفيعة زي الأصلية
   boxBase.castShadow = boxBase.receiveShadow = true;

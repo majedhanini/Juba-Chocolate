@@ -1,5 +1,5 @@
 // علب جوبا الثلاثة كموديلات 3D (three.js)
-// 250 غ: علبة جرّار نبيذية بدُرج ذهبي · 500 غ و 1 كغ: علبة مربّعة فحمية عليها رسمة الجبال
+// 250 غ: علبة جرّار نبيذية بدُرج بيج · 500 غ: علبة مربّعة كريمية بجوانب خضرا غامقة · 1 كغ: علبة الجبال النبيذية بقاعدة نبيذية
 // العارض: بيلف لحاله شوي، بينسحب بالماوس/الإصبع، والغطا بينفتح والقطع بتعبّي حسب الوزن
 
 import * as THREE from "three";
@@ -22,7 +22,12 @@ function makeMaterials(loader) {
     charcoalIn: new THREE.MeshStandardMaterial({ color: "#3a3d3b", roughness: 0.85 }),
     cream: new THREE.MeshStandardMaterial({ color: "#e4d6bd", roughness: 0.9 }),
     cup: new THREE.MeshStandardMaterial({ color: "#3b2418", roughness: 0.8 }),
-    burgundy: new THREE.MeshPhysicalMaterial({ color: "#331012", roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5 }),
+    burgundy: new THREE.MeshPhysicalMaterial({ color: "#4a1220", roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5 }),
+    // ألوان العلب الحقيقية: أخضر غامق (حواف الغطا وقاعدة الـ500) + نبيذي (قاعدة الكيلو) + بيج (دُرج الـ250)
+    green: new THREE.MeshPhysicalMaterial({ color: "#16262c", roughness: 0.6, clearcoat: 0.15, clearcoatRoughness: 0.5 }),
+    wine: new THREE.MeshPhysicalMaterial({ color: "#4f1424", roughness: 0.6, clearcoat: 0.15, clearcoatRoughness: 0.5 }),
+    beige: new THREE.MeshStandardMaterial({ color: "#d2b28c", roughness: 0.8 }),
+    beigeIn: new THREE.MeshStandardMaterial({ color: "#efe3cf", roughness: 0.9 }),
     gold: new THREE.MeshStandardMaterial({ color: "#c9a865", metalness: 0.85, roughness: 0.32 }),
     goldIn: new THREE.MeshStandardMaterial({ color: "#b8975a", metalness: 0.7, roughness: 0.45 }),
     dark: new THREE.MeshPhysicalMaterial({ color: "#3e1f12", roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
@@ -115,7 +120,7 @@ function makePieces(m, cols, rows, pitch, y, kind) {
 function squareBox(m, big) {
   const W = big ? 2.4 : 2.0, D = big ? 2.15 : 1.8, BH = big ? 0.36 : 0.32, LH = big ? 0.3 : 0.26;
   const group = new THREE.Group();
-  const base = tray(W, BH, D, 0.04, m.charcoal, m.cream);
+  const base = tray(W, BH, D, 0.04, big ? m.wine : m.green, m.cream);
   group.add(base);
   // كاسات ورق للقطع
   const cols = big ? 5 : 4, rows = big ? 4 : 4;
@@ -132,7 +137,7 @@ function squareBox(m, big) {
   group.add(pieces.group);
   // الغطا: أكبر شوي من القاعدة، فوقه الرسمة
   const lid = new THREE.Group();
-  const lidBox = new THREE.Mesh(new RoundedBoxGeometry(W + 0.06, LH, D + 0.06, 4, 0.025), m.charcoal);
+  const lidBox = new THREE.Mesh(new RoundedBoxGeometry(W + 0.06, LH, D + 0.06, 4, 0.025), m.green);
   lidBox.castShadow = lidBox.receiveShadow = true;
   const art = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.035, D + 0.035), big ? m.lid1000 : m.lid500);
   art.rotation.x = -Math.PI / 2;
@@ -155,7 +160,7 @@ function squareBox(m, big) {
 function drawerBox(m) {
   const L = 2.7, Wd = 0.82, H = 0.32;
   const group = new THREE.Group();
-  const drawer = tray(L - 0.08, H - 0.07, Wd - 0.06, 0.025, m.gold, m.goldIn);
+  const drawer = tray(L - 0.08, H - 0.07, Wd - 0.06, 0.025, m.beige, m.beigeIn);
   drawer.position.y = 0.035;
   const pieces = makePieces(m, 6, 1, { x: (L - 0.4) / 6, z: 0 }, 0.06, "date");
   drawer.add(pieces.group);
